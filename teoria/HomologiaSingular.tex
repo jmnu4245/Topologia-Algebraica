@@ -1,0 +1,673 @@
+\textbf{18/11/2026 (Clase 17)}
+\section{Homología singular}
+\indicetema{t7}
+
+% El PDF de contenidos de clase solo llega a la clase 16 (13/11, sin contenido): la estructura y los
+% nombres de este tema salen únicamente del manuscrito (papel/2026-11-18_clase17 ... 2026-12-02_clase20).
+
+\subsection{El $n$-símplex estándar y sus caras}
+
+Cuando hablábamos de $\pi_1(X)$, el papel del conjunto de lazos de $X$ era esencial. En homología el papel de los lazos lo harán las aplicaciones continuas de los \emph{símplices estándar} en $X$.
+
+\begin{definicion}{Coordenadas en $\mathbb{R}^n$ [C17.1]}{hs_coordenadas}
+Si $n \geq 1$, escribimos
+\[ \mathbb{R}^n = \{(x_0, x_1, \dots, x_{n-1}) : x_i \in \mathbb{R}\}, \]
+numerando las coordenadas desde $0$. La base canónica de $\mathbb{R}^n$ es $e_0^n, e_1^n, \dots, e_{n-1}^n$, de forma que si $x \in \mathbb{R}^n$,
+\[ x = (x_0, x_1, \dots, x_{n-1}) = x_0 e_0^n + x_1 e_1^n + \dots + x_{n-1} e_{n-1}^n. \]
+\end{definicion}
+
+\begin{definicion}{El $n$-símplex estándar [C17.2] \marcaC}{hs_simplex}
+Si $n \in \mathbb{Z}_{\geq 0}$, el \textbf{$n$-símplex estándar} es
+\begin{align*}
+\Delta_n &:= \operatorname{Conv}\{e_0^{n+1}, \dots, e_n^{n+1}\} \\
+&\phantom{:}= \{(x_0, \dots, x_n) \in \mathbb{R}^{n+1}_{\geq 0} : x_0 + \dots + x_n = 1\} \subseteq \mathbb{R}^{n+1}_{\geq 0}.
+\end{align*}
+\begin{enumerate}
+    \item[a)] $\Delta_0 = \{1\} \subseteq \mathbb{R}_{\geq 0}$.
+    \item[b)] $\Delta_1 = \{(x_0, x_1) \in \mathbb{R}^2_{\geq 0} : x_0 + x_1 = 1\}$, el segmento de $(1,0)$ a $(0,1)$.
+    \item[c)] $\Delta_2 = \{(x_0, x_1, x_2) \in \mathbb{R}^3_{\geq 0} : x_0 + x_1 + x_2 = 1\}$, el triángulo de vértices $(1,0,0)$, $(0,1,0)$ y $(0,0,1)$.
+\end{enumerate}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[thick, every node/.style={font=\small}]
+  % Delta_0
+  \draw[->, thin] (-0.4,0) -- (1.6,0);
+  \fill (0,0) circle (1pt) node[below] {$0$};
+  \fill[blue!70!black] (1,0) circle (2pt) node[below] {$1$};
+  \node at (0.6,-0.9) {$\Delta_0$};
+  % Delta_1
+  \begin{scope}[xshift=3cm]
+    \draw[->, thin] (-0.3,0) -- (1.6,0);
+    \draw[->, thin] (0,-0.3) -- (0,1.6);
+    \draw[blue!70!black, very thick] (1.2,0) -- (0,1.2);
+    \fill (1.2,0) circle (1.6pt) node[below] {$(1,0)$};
+    \fill (0,1.2) circle (1.6pt) node[left] {$(0,1)$};
+    \node at (0.6,-0.9) {$\Delta_1$};
+  \end{scope}
+  % Delta_2
+  \begin{scope}[xshift=7.2cm, yshift=0.2cm]
+    \draw[->, thin] (0,0) -- (0,1.8) node[above] {$x_2$};
+    \draw[->, thin] (0,0) -- (1.9,-0.3) node[right] {$x_1$};
+    \draw[->, thin] (0,0) -- (-1,-0.9) node[left] {$x_0$};
+    \draw[blue!70!black, fill=blue!12] (-0.8,-0.72) -- (1.5,-0.24) -- (0,1.3) -- cycle;
+    \node[left] at (0,1.3) {$e_2$};
+    \node[below] at (-0.8,-0.72) {$e_0$};
+    \node[below] at (1.5,-0.24) {$e_1$};
+    \node at (0.3,-1.25) {$\Delta_2$};
+  \end{scope}
+\end{tikzpicture}
+\captionof{figure}{Los símplices estándar $\Delta_0$, $\Delta_1$ y $\Delta_2$.}
+\end{minipage}
+\end{center}
+\end{definicion}
+
+\begin{observacion}{Dimensión de $\Delta_n$ [C17.3]}{hs_dimension}
+Se define
+\[ \dim(\Delta_n) := \min\left\{\dim(F) : \begin{array}{l} F \text{ subespacio afín de } \mathbb{R}^{n+1} \\ \text{que contiene a } \Delta_n \end{array}\right\} = n, \]
+es decir, la dimensión del único subespacio afín minimal que contiene a $\Delta_n$ (el hiperplano $x_0 + \dots + x_n = 1$). Así, $\dim(\Delta_0) = 0$, $\dim(\Delta_1) = 1$, $\dim(\Delta_2) = 2$, \dots, $\dim(\Delta_n) = n$.
+\end{observacion}
+
+\begin{definicion}{Aplicaciones cara [C17.4] \marcaC}{hs_caras}
+Sea $n \in \mathbb{Z}_{\geq 1}$ y sea $i \in \{0, 1, \dots, n\}$. Definimos la \textbf{$i$-ésima aplicación cara}
+\begin{align*}
+d_n^i \colon \Delta_{n-1} &\to \Delta_n, \\
+(x_0, x_1, \dots, x_{n-1}) &\mapsto (x_0, \dots, x_{i-1}, 0, x_i, \dots, x_{n-1}),
+\end{align*}
+que inserta un $0$ en la posición $i$ (contando desde $0$; la $(i+1)$-ésima componente): las $i$ primeras componentes se quedan como estaban y el resto se desplaza un lugar. En particular,
+\begin{align*}
+d_n^0(x_0, \dots, x_{n-1}) &= (0, x_0, \dots, x_{n-1}), \\
+d_n^n(x_0, \dots, x_{n-1}) &= (x_0, \dots, x_{n-1}, 0).
+\end{align*}
+\end{definicion}
+% REVISAR: en la primera página del manuscrito d_n^0 y d_n^n aparecen al revés
+% (d_n^0 = (x_0,...,x_{n-1},0), d_n^n = (0,x_0,...)). Se sigue la fórmula general y los ejemplos
+% de la página siguiente y de la clase 18, que dan d_n^0 = (0, x_0, ...).
+
+\begin{proposicion}{Las caras forman la frontera de $\Delta_n$ [C17.5]}{hs_frontera_simplex}
+Si $n \geq 1$, entonces $\bigcup_{i=0}^{n} \operatorname{Im}(d_n^i)$ es la frontera de $\Delta_n$ en el único subespacio afín minimal (de dimensión $n$, en $\mathbb{R}^{n+1}$) que contiene a $\Delta_n$.
+\end{proposicion}
+
+\begin{observacion}{Ejemplos de aplicaciones cara [C17.6]}{hs_ej_caras}
+Para $n = 1$ hay dos caras, $d_1^0, d_1^1$; para $n = 2$, tres, $d_2^0, d_2^1, d_2^2$; para $n = 3$, cuatro, $d_3^0, \dots, d_3^3$.
+\begin{itemize}
+    \item $n = 1$: $d_1^0 \colon \Delta_0 \to \Delta_1$, $1 \mapsto (0,1)$, y $d_1^1 \colon \Delta_0 \to \Delta_1$, $1 \mapsto (1,0)$. Las imágenes son los dos extremos del segmento $\Delta_1$: su frontera dentro de la recta que lo contiene (la clausura menos el interior relativo).
+    \item $n = 2$: $d_2^0, d_2^1, d_2^2 \colon \Delta_1 \to \Delta_2$,
+    \[ d_2^0(x_0,x_1) = (0, x_0, x_1), \quad d_2^1(x_0,x_1) = (x_0, 0, x_1), \] \[ d_2^2(x_0,x_1) = (x_0, x_1, 0): \]
+    las imágenes son los tres lados del triángulo $\Delta_2$.
+    \item $n = 3$: $d_3^0, \dots, d_3^3 \colon \Delta_2 \to \Delta_3$,
+    \begin{align*}
+d_3^0(x_0,x_1,x_2) &= (0,x_0,x_1,x_2), & d_3^1(x_0,x_1,x_2) &= (x_0,0,x_1,x_2), \\
+d_3^2(x_0,x_1,x_2) &= (x_0,x_1,0,x_2), & d_3^3(x_0,x_1,x_2) &= (x_0,x_1,x_2,0):
+\end{align*}
+    las imágenes son las cuatro caras del tetraedro $\Delta_3$.
+\end{itemize}
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[thick, every node/.style={font=\small}]
+  \draw[->, thin] (0,0) -- (0,2) node[above] {$x_2$};
+  \draw[->, thin] (0,0) -- (2.2,-0.35) node[right] {$x_1$};
+  \draw[->, thin] (0,0) -- (-1.2,-1.1) node[left] {$x_0$};
+  \fill[blue!10] (-0.9,-0.81) -- (1.7,-0.27) -- (0,1.5) -- cycle;
+  \draw[red!75!black, very thick] (1.7,-0.27) -- (0,1.5) node[midway, above right] {$\operatorname{Im}(d_2^0)$};
+  \draw[green!50!black, very thick] (-0.9,-0.81) -- (0,1.5) node[midway, left] {$\operatorname{Im}(d_2^1)$};
+  \draw[orange!85!black, very thick] (-0.9,-0.81) -- (1.7,-0.27) node[midway, below] {$\operatorname{Im}(d_2^2)$};
+\end{tikzpicture}
+\captionof{figure}{Las tres caras de $\Delta_2$: $\operatorname{Im}(d_2^0) = \{x_0 = 0\}$, $\operatorname{Im}(d_2^1) = \{x_1 = 0\}$ y $\operatorname{Im}(d_2^2) = \{x_2 = 0\}$.}
+\end{minipage}
+\end{center}
+\end{observacion}
+
+\subsection{Símplices y cadenas singulares}
+
+\begin{definicion}{$n$-símplices singulares [C17.7]}{hs_simplices_singulares}
+Sea $X$ un espacio topológico y sea $n \geq 0$. Un \textbf{$n$-símplex singular} de $X$ es una aplicación continua $\sigma \colon \Delta_n \to X$. Escribimos
+\[ \Delta_n(X) := \{\sigma \colon \Delta_n \to X : \sigma \text{ continua}\}. \]
+\end{definicion}
+
+\begin{observacion}{$\Delta_0(X)$ y $\Delta_1(X)$ [C17.8]}{hs_delta0_delta1}
+\begin{itemize}
+    \item Como $\Delta_1$ y $[0,1]$ son homeomorfos, $\Delta_1(X)$ está en biyección con el conjunto de arcos en $X$, es decir, de aplicaciones continuas $[0,1] \to X$.
+    \item Como $\Delta_0 = \{1\}$, $\Delta_0(X)$ está en biyección con $X$: a cada $p \in X$ le corresponde la aplicación $\sigma_p \colon \{1\} \to X$, $1 \mapsto p$, y escribiremos simplemente $p$ en lugar de $\sigma_p$.
+\end{itemize}
+\end{observacion}
+
+\begin{definicion}{Grupo de $n$-cadenas singulares [C17.9] \marcaC}{hs_cadenas}
+Sea $X$ un espacio topológico y sea $n \geq 0$. Definimos $S_n(X)$ como el grupo abeliano libre generado por $\Delta_n(X)$ (\cref{def:svk_abeliano_libre}):
+\[ S_n(X) = \left\{a_1\sigma_1 + \dots + a_r\sigma_r : \begin{array}{l} r \geq 0,\ a_1, \dots, a_r \in \mathbb{Z}, \\ \sigma_1, \dots, \sigma_r \in \Delta_n(X) \end{array}\right\}, \]
+el conjunto de $\mathbb{Z}$-combinaciones lineales finitas \emph{formales} de elementos de $\Delta_n(X)$. Sus elementos se llaman \textbf{$n$-cadenas singulares} (o $\mathbb{Z}$-cadenas singulares). Por \cref{obs:hs_delta0_delta1}, $S_0(X)$ es el grupo abeliano libre generado por los puntos de $X$, $S_0(X) \cong F_0(X)$.
+\end{definicion}
+
+\begin{observacion}{Recordatorio: grupo libre y grupo abeliano libre [C17.10]}{hs_recordatorio_libres}
+Si $S$ es un conjunto cualquiera, $F(S)$ es el conjunto de palabras reducidas en $S$ con la operación «yuxtaponer y reducir»: el grupo libre generado por $S$ (\cref{def:svk_grupo_libre}).
+\begin{enumerate}
+    \item[a)] $S = \{a\}$: $F(S) = \{\dots, a^{-2}, a^{-1}, 1, a, a^2, \dots\} \cong \mathbb{Z}$.
+    \item[b)] $S = \{a,b\}$: por ejemplo $a b^3 b^{-1} a^{-1} a^4 b = a b^2 a^3 b$. Aquí $F(S) = \mathbb{Z} * \mathbb{Z} \not\cong \mathbb{Z} \times \mathbb{Z}$, mientras que $F_0(S) \cong \mathbb{Z} \times \mathbb{Z}$ (\cref{obs:svk_F_F0}).
+\end{enumerate}
+\end{observacion}
+
+\subsection{El operador frontera}
+
+\begin{definicion}{Operador frontera [C17.11] \marcaC}{hs_frontera}
+Sea $X$ un espacio topológico y sea $n \in \mathbb{Z}_{\geq 1}$. El \textbf{operador frontera} $\partial_n \colon S_n(X) \to S_{n-1}(X)$ se define así:
+\begin{enumerate}
+    \item[a)] Si $\sigma \in \Delta_n(X)$, es decir, $\sigma \colon \Delta_n \to X$ continua,
+    \[ \partial_n(\sigma) := \sum_{i=0}^{n} (-1)^i\, (\sigma \circ d_n^i), \qquad \Delta_{n-1} \xrightarrow{\ d_n^i\ } \Delta_n \xrightarrow{\ \sigma\ } X, \]
+    donde cada $\sigma \circ d_n^i \in \Delta_{n-1}(X)$.
+    \item[b)] La definición se extiende de manera lineal a todo $S_n(X)$:
+    \[ \partial_n(a_1\sigma_1 + \dots + a_r\sigma_r) := a_1\partial_n(\sigma_1) + \dots + a_r\partial_n(\sigma_r). \]
+\end{enumerate}
+Luego $\partial_n$ es un homomorfismo de grupos. Definimos también $\partial_0 \colon S_0(X) \to \{0\}$ de la manera obvia. Por tanto, para cualquier espacio topológico $X$ tenemos el diagrama
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=small]
+\cdots \arrow[r, "\partial_{n+1}"] & S_n(X) \arrow[r, "\partial_n"] & S_{n-1}(X) \arrow[r, "\partial_{n-1}"] & \cdots \arrow[r, "\partial_3"] & S_2(X) \arrow[r, "\partial_2"] & S_1(X) \arrow[r, "\partial_1"] & S_0(X) \arrow[r, "\partial_0"] & 0.
+\end{tikzcd}
+\end{diagramaancho}
+\end{definicion}
+% En el margen del manuscrito: "(Cohomología de de Rham)", como referencia de una construcción análoga.
+
+\begin{observacion}{El operador frontera para $n = 1$ [C17.12]}{hs_frontera_n1}
+$\partial_1 \colon S_1(X) \to S_0(X)$, donde $S_0(X)$ es el conjunto de $\mathbb{Z}$-combinaciones lineales de los elementos de $X$. Si $\sigma \in \Delta_1(X)$, $\sigma \colon \Delta_1 \to X$,
+\[ \partial_1(\sigma) = \sum_{i=0}^{1} (-1)^i (\sigma \circ d_1^i) = \sigma \circ d_1^0 - \sigma \circ d_1^1 = \sigma(0,1) - \sigma(1,0), \]
+porque $\sigma \circ d_1^0 \colon \Delta_0 \to X$ es $1 \mapsto \sigma(d_1^0(1)) = \sigma(0,1)$, y $\sigma \circ d_1^1$ es $1 \mapsto \sigma(1,0)$. Es decir: «punto final menos punto inicial» del arco, recorrido de $(1,0)$ a $(0,1)$.
+\end{observacion}
+
+\begin{observacion}{El operador frontera para $n = 2$ [C17.13]}{hs_frontera_n2}
+Si $\sigma \in \Delta_2(X)$,
+\[ \partial_2(\sigma) = \sum_{i=0}^{2} (-1)^i (\sigma \circ d_2^i) = \sigma \circ d_2^0 - \sigma \circ d_2^1 + \sigma \circ d_2^2, \]
+con
+\begin{align*}
+(\sigma \circ d_2^0)(x_0,x_1) &= \sigma(0,x_0,x_1), \\
+(\sigma \circ d_2^1)(x_0,x_1) &= \sigma(x_0,0,x_1), \\
+(\sigma \circ d_2^2)(x_0,x_1) &= \sigma(x_0,x_1,0).
+\end{align*}
+Por ejemplo, si $X = \mathbb{R}^3$ y $\sigma \colon \Delta_2 \to \mathbb{R}^3$ es la inclusión, parametrizando $\Delta_1$ por $(t, 1-t)$, $t \in I$:
+\[ \sigma \circ d_2^0 = (0, t, 1-t), \qquad \sigma \circ d_2^1 = (t, 0, 1-t), \qquad \sigma \circ d_2^2 = (t, 1-t, 0), \]
+que son los tres lados del triángulo $\Delta_2$, recorridos de forma que $\partial_2(\sigma)$ es el borde orientado del triángulo: \emph{$\partial_2$ codifica algo geométrico}.
+
+Comprobemos que $\partial_1 \circ \partial_2 = 0$ sobre $\sigma$. Usando la linealidad de $\partial_1$ y \cref{obs:hs_frontera_n1},
+\begin{align*}
+(\partial_1 \circ \partial_2)(\sigma) &= \partial_1(\sigma \circ d_2^0) - \partial_1(\sigma \circ d_2^1) + \partial_1(\sigma \circ d_2^2) \\
+&= \big[(\sigma \circ d_2^0)(0,1) - (\sigma \circ d_2^0)(1,0)\big] \\
+&\quad - \big[(\sigma \circ d_2^1)(0,1) - (\sigma \circ d_2^1)(1,0)\big] \\
+&\quad + \big[(\sigma \circ d_2^2)(0,1) - (\sigma \circ d_2^2)(1,0)\big] \\
+&= \sigma(0,0,1) - \sigma(0,1,0) - \sigma(0,0,1) \\
+&\quad + \sigma(1,0,0) + \sigma(0,1,0) - \sigma(1,0,0) = 0.
+\end{align*}
+\end{observacion}
+
+\begin{proposicion}{Lema: relación entre las caras [C17.14]}{hs_lema_caras}
+Para todo $n \geq 1$ y todos $i, j$ con $0 \leq j < i \leq n+1$,
+\[ d_{n+1}^i \circ d_n^j = d_{n+1}^j \circ d_n^{i-1} \colon \Delta_{n-1} \to \Delta_{n+1}. \]
+\end{proposicion}
+% Referencias del manuscrito: "D. Crowley, p. 170" y Hatcher.
+
+\begin{proof}
+(Completada; en clase se remitió a la bibliografía: Crowley, p.~170, y Hatcher.)\par Ambos lados insertan dos ceros en $(x_0, \dots, x_{n-1})$. El lado izquierdo inserta primero un $0$ en la posición $j$ y después otro en la posición $i > j$; como $j < i$, el primer cero queda en la posición $j$. El lado derecho inserta primero un $0$ en la posición $i-1 \geq j$ y después otro en la posición $j$, que desplaza el anterior a la posición $i$. En los dos casos el resultado tiene ceros en las posiciones $j$ e $i$ y las $x_k$ en orden en las demás.
+\end{proof}
+
+\begin{teorema}{$\partial \circ \partial = 0$ [C17.15] \marcaT}{hs_dd0}
+Para todo $n \geq 1$, $\partial_n \circ \partial_{n+1} = 0$. (Para $n = 0$ es trivial, pues $\partial_0 = 0$.)
+\end{teorema}
+
+\begin{proof}
+(No va a examen; es consecuencia del \cref{prop:hs_lema_caras}. Los detalles están completados.) Por linealidad basta comprobarlo sobre $\sigma \in \Delta_{n+1}(X)$:
+\[ (\partial_n \circ \partial_{n+1})(\sigma) = \sum_{i=0}^{n+1} \sum_{j=0}^{n} (-1)^{i+j}\, \sigma \circ d_{n+1}^i \circ d_n^j. \]
+Separamos los términos con $j < i$ y con $j \geq i$. Por el \cref{prop:hs_lema_caras}, el término $(i,j)$ con $j < i$ es igual a $(-1)^{i+j}\,\sigma \circ d_{n+1}^j \circ d_n^{i-1}$, que es el término $(i', j') = (j, i-1)$, con $j' \geq i'$, pero con el signo contrario, $(-1)^{i'+j'} = (-1)^{i+j-1}$. La correspondencia $(i,j) \mapsto (j, i-1)$ es una biyección entre los pares con $j < i$ y los pares con $j' \geq i'$, así que todos los términos se cancelan dos a dos.
+\end{proof}
+
+\begin{observacion}{Ejercicio: $\partial_2 \circ \partial_3 = 0$ [C17.16] \marcaE}{hs_ej_d2d3}
+Es el caso $n = 2$ del \cref{thm:hs_dd0}. Explícitamente, si $\sigma \in \Delta_3(X)$, $(\partial_2 \circ \partial_3)(\sigma) = \sum_{i=0}^{3}\sum_{j=0}^{2} (-1)^{i+j} \sigma \circ d_3^i \circ d_2^j$ tiene $12$ términos, que se cancelan en los $6$ pares
+\begin{gather*}
+(1,0)\leftrightarrow(0,0),\quad (2,0)\leftrightarrow(0,1),\quad (3,0)\leftrightarrow(0,2), \\
+(2,1)\leftrightarrow(1,1),\quad (3,1)\leftrightarrow(1,2),\quad (3,2)\leftrightarrow(2,2),
+\end{gather*}
+pues, por ejemplo, $d_3^1 \circ d_2^0 = d_3^0 \circ d_2^0$, ambas $(x_0,x_1) \mapsto (0,0,x_0,x_1)$, y aparecen con signos $-$ y $+$. (Solución propia.)
+\end{observacion}
+
+\subsection{Grupos de homología singular}
+
+Por el \cref{thm:hs_dd0}, si $n \in \mathbb{Z}_{\geq 1}$, automáticamente $\operatorname{Im}(\partial_{n+1}) \subseteq \ker(\partial_n)$:
+\begin{diagramaancho}
+\begin{tikzcd}
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}"] & S_n(X) \arrow[r, "\partial_n"] & S_{n-1}(X) \arrow[r] & \cdots
+\end{tikzcd}
+\end{diagramaancho}
+si $a \in S_{n+1}(X)$, entonces $\partial_n(\partial_{n+1}(a)) = (\partial_n \circ \partial_{n+1})(a) = 0$. Como todos los grupos son abelianos, $\operatorname{Im}(\partial_{n+1})$ es un subgrupo normal de $\ker(\partial_n)$ y podemos hablar del grupo cociente.
+
+\begin{definicion}{Homología singular [C17.17] \marcaC}{hs_homologia}
+Sea $X$ un espacio topológico y sea $n \geq 0$. El \textbf{$n$-ésimo grupo de homología} (singular) de $X$ es
+\[ H_n(X) := \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})}. \]
+La \textbf{homología} u \textbf{homología singular} de $X$ es la familia de grupos abelianos $H_*(X) := \{H_n(X)\}_{n \geq 0}$.
+\end{definicion}
+
+\textbf{20/11/2026 (Clase 18)}
+
+\begin{observacion}{Recapitulación [C18.1]}{hs_recap18}
+Si $X$ es un espacio topológico tenemos el complejo
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=small]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}"] & S_n(X) \arrow[r, "\partial_n"] & S_{n-1}(X) \arrow[r, "\partial_{n-1}"] & \cdots \arrow[r] & S_2(X) \arrow[r, "\partial_2"] & S_1(X) \arrow[r, "\partial_1"] & S_0(X) \arrow[r] & 0,
+\end{tikzcd}
+\end{diagramaancho}
+donde $S_n(X)$ es el grupo abeliano libre generado por $\Delta_n(X) = \{f \colon \Delta_n \to X \text{ continua}\}$ (\cref{def:hs_cadenas}), $\Delta_n = \operatorname{Conv}\{e_0^{n+1}, \dots, e_n^{n+1}\} \subseteq \mathbb{R}^{n+1}$, y $S_0(X)$ coincide con el grupo abeliano libre generado por $X$, pues $\Delta_0 = \{1\}$ y una $f \colon \{1\} \to X$ es lo mismo que el punto $p = f(1) \in X$. Además $\partial_n(\sigma) = \sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)$ (\cref{def:hs_frontera}), $\partial_1(\sigma) = \sigma(0,1) - \sigma(1,0)$ (\cref{obs:hs_frontera_n1}), $\partial_n \circ \partial_{n+1} = 0$ para todo $n \geq 0$ (\cref{thm:hs_dd0}) y, como consecuencia, $H_n(X) = \ker(\partial_n)/\operatorname{Im}(\partial_{n+1})$ para todo $n \geq 0$ (\cref{def:hs_homologia}).
+
+Veremos que la homología es un invariante topológico y homotópico (\cref{cor:hs_homeo_iso,cor:hs_invariancia}):
+\begin{align*}
+X \cong Y &\Rightarrow H_n(X) \cong H_n(Y) \ \ \forall n \geq 0, \\
+X \simeq Y &\Rightarrow H_n(X) \cong H_n(Y) \ \ \forall n \geq 0.
+\end{align*}
+\end{observacion}
+
+\begin{observacion}{Las clases de $H_n(X)$ [C18.2]}{hs_clases}
+Recordemos que si $G$ es un grupo y $N \trianglelefteq G$, el cociente $G/N$ es $G/\!\sim$ con $g_1 \sim g_2 \iff g_1 g_2^{-1} \in N$ (\cref{thm:svk_cociente}); en notación aditiva, $g_1 \sim g_2 \iff g_1 - g_2 \in N$. Para $\partial_n \colon S_n(X) \to S_{n-1}(X)$ y $a, b \in \ker(\partial_n)$:
+\[ a \sim b \iff a - b \in \operatorname{Im}(\partial_{n+1}) \iff \exists\, c \in S_{n+1}(X) : a - b = \partial_{n+1}(c). \]
+\end{observacion}
+
+\begin{definicion}{Ciclos y bordes [C18.3] \marcaC}{hs_ciclos_bordes}
+Sea $X$ un espacio topológico y sea $n \geq 0$.
+\begin{itemize}
+    \item A los elementos de $S_n(X)$ se les llama \textbf{cadenas singulares} o $\mathbb{Z}$-cadenas singulares.
+    \item A los elementos de $\ker(\partial_n)$ se les llama \textbf{$n$-ciclos}: $Z_n(X) := \ker(\partial_n)$.
+    \item A los elementos de $\operatorname{Im}(\partial_{n+1})$ se les llama \textbf{$n$-bordes} (o $n$-fronteras): $B_n(X) := \operatorname{Im}(\partial_{n+1})$.
+\end{itemize}
+Así, $H_n(X) = Z_n(X)/B_n(X)$.
+\end{definicion}
+
+\begin{observacion}{Interpretación geométrica de $H_1$ [C18.4]}{hs_interpretacion_H1}
+En \cref{obs:hs_frontera_n2} hemos tomado $\sigma$ la inclusión, pero a $\sigma$ solo se le exige continuidad, así que en general $\sigma \colon \Delta_2 \to X = \mathbb{R}^3$ es algo así como una superficie parametrizada, en la que pueden aparecer singularidades (de ahí el nombre \emph{homología singular}). Consideremos
+\[ H_1(X) = \frac{\ker(\partial_1)}{\operatorname{Im}(\partial_2)}. \]
+¿Cuándo serán equivalentes dos $1$-símplices $\tau, \tau' \colon \Delta_1 \to X$?
+\[ \tau \sim \tau' \iff \tau - \tau' \in \operatorname{Im}(\partial_2) \iff \exists\, c \in S_2(X) : \tau - \tau' = \partial_2(c). \]
+Si $c = \sum_j \sigma_j$ y $R_j$ es la imagen de $\sigma_j \colon \Delta_2 \to X$, en $\partial_2(c) = \sum_j \big(\sigma_j \circ d_2^0 - \sigma_j \circ d_2^1 + \sigma_j \circ d_2^2\big)$ los lados interiores, comunes a dos regiones $R_j$ y recorridos en sentidos opuestos, se cancelan, y solo queda el borde de la región $\bigcup_j R_j$: $\tau - \tau'$ es un borde si $\tau$ y $\tau'$ «encierran» una región rellenable por triángulos singulares.
+
+Ojo: $\ker(\partial_1) \subseteq S_1(X)$, pero $\ker(\partial_1) \not\subseteq \Delta_1(X)$. Si $\tau_1$ y $\tau_2$ son dos arcos con los mismos extremos, $\tau_1, \tau_2 \notin \ker(\partial_1)$, pero $\tau_1 - \tau_2 \in \ker(\partial_1)$.
+
+Ejemplo: en un disco con dos agujeros, sea $\alpha$ el borde exterior y $\beta$, $\gamma$ los bordes de los agujeros. Entonces
+\begin{align*}
+\alpha \sim \beta + \gamma &\iff \alpha - (\beta + \gamma) \in \operatorname{Im}(\partial_2) \\
+&\iff \exists\, c \in S_2(X) : \alpha - (\beta + \gamma) = \partial_2(c),
+\end{align*}
+y se ve dividiendo la región entre $\alpha$ y $\beta \cup \gamma$ en triángulos con las orientaciones compatibles. En clase se dibujaron dos triangulaciones: la primera no vale (las orientaciones de los lados interiores no se cancelan) y la segunda sí, y da $\alpha - (\beta + \gamma) = \partial_2(c)$ con $c \in S_2(X)$.
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[thick, every node/.style={font=\small},
+  flecha/.style={postaction={decorate}, decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}}}]
+  \fill[blue!8, even odd rule] (0,0) circle (2) (-0.8,0.2) circle (0.5) (0.8,-0.2) circle (0.5);
+  \draw[flecha] (0,0) circle (2);
+  \draw[flecha, red!75!black] (-0.8,0.2) circle (0.5);
+  \draw[flecha, green!50!black] (0.8,-0.2) circle (0.5);
+  \node at (1.5,1.6) {$\alpha$};
+  \node[red!75!black] at (-0.8,0.95) {$\beta$};
+  \node[green!50!black] at (0.8,-0.95) {$\gamma$};
+\end{tikzpicture}
+\captionof{figure}{Disco con dos agujeros: $\alpha - (\beta + \gamma)$ es el borde de la región sombreada, luego $\alpha \sim \beta + \gamma$ en $H_1$.}
+\end{minipage}
+\end{center}
+\end{observacion}
+% REVISAR: en el manuscrito las dos triangulaciones del disco con dos agujeros están dibujadas pero no se
+% detalla por qué la primera "no vale"; se ha resumido como un problema de orientaciones.
+
+\subsection{Homología de un punto}
+
+\begin{teorema}{Homología de un punto [C18.5] \marcaT}{hs_punto}
+Sea $X = \{p\}$. Entonces
+\[ H_n(X) = \begin{cases} \mathbb{Z} & n = 0, \\ 0 & n \geq 1. \end{cases} \]
+\end{teorema}
+
+\begin{proof}
+Sea $n \geq 0$. $\Delta_n(X) = \{f \colon \Delta_n \to X \text{ continua}\} = \{c_p^n\}$, donde $c_p^n \colon \Delta_n \to \{p\}$, $x \mapsto p$, es la constante. Como $\Delta_n(X)$ tiene un solo elemento, $S_n(X) = \{a\,c_p^n : a \in \mathbb{Z}\} \cong \mathbb{Z}$ para todo $n$, y el complejo es
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=small]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}"] & S_n(X) \arrow[r, "\partial_n"] & S_{n-1}(X) \arrow[r] & \cdots \arrow[r] & S_1(X) \arrow[r, "\partial_1"] & S_0(X) \arrow[r, "\partial_0"] & 0 \\[-18pt]
+& \mathbb{Z} & \mathbb{Z} & \mathbb{Z} & & \mathbb{Z} & \mathbb{Z} &
+\end{tikzcd}
+\end{diagramaancho}
+
+\emph{Caso $n = 0$.} $\partial_1(a\,c_p^1) = a\,\partial_1(c_p^1) = a\big(c_p^1(0,1) - c_p^1(1,0)\big) = a(p - p) = 0$, y $\ker(\partial_0) = S_0(X)$, pues $\partial_0 = 0$. Luego
+\[ H_0(X) = \frac{\ker(\partial_0)}{\operatorname{Im}(\partial_1)} = \frac{\mathbb{Z}}{\{0\}} \cong \mathbb{Z}. \]
+
+\emph{Caso $n \geq 1$.} Sea $\sigma = c_p^n \in \Delta_n(X)$. Como $c_p^n \circ d_n^i = c_p^{n-1}$ para todo $i$,
+\[ \partial_n(\sigma) = \sum_{i=0}^n (-1)^i (c_p^n \circ d_n^i) = c_p^{n-1} \sum_{i=0}^{n} (-1)^i = \begin{cases} c_p^{n-1} & n \text{ par}, \\ 0 & n \text{ impar}, \end{cases} \]
+pues la suma $1 - 1 + \dots \pm 1$ de $n+1$ términos vale $1$ si $n$ es par y $0$ si es impar. Por tanto,
+\[ \partial_n(S_n(X)) = \begin{cases} S_{n-1}(X) & n \text{ par}, \\ 0 & n \text{ impar}. \end{cases} \]
+\begin{enumerate}
+    \item[(1)] Supongamos $n$ par, $n \geq 2$. Todo elemento de $S_n(X)$ es de la forma $a\,c_p^n$ con $a \in \mathbb{Z}$, y
+    \[ \partial_n(a\,c_p^n) = 0 \iff a\,c_p^{n-1} = 0 \iff a = 0, \]
+    pues $c_p^{n-1} \neq 0$ (es el generador del grupo). Luego $\ker(\partial_n) = 0$ (grupo trivial) y $H_n(X) = \ker(\partial_n)/\operatorname{Im}(\partial_{n+1}) = 0$.
+    \item[(2)] Supongamos $n$ impar. Entonces $\partial_n = 0$, luego $\ker(\partial_n) = S_n(X)$; y como $n+1$ es par, $\operatorname{Im}(\partial_{n+1}) = \partial_{n+1}(S_{n+1}(X)) = S_n(X)$. Luego
+    \[ H_n(X) = \frac{S_n(X)}{S_n(X)} = 0 \quad (\text{grupo trivial}). \qedhere \]
+\end{enumerate}
+\end{proof}
+
+\subsection{Homomorfismos inducidos en homología}
+
+\begin{definicion}{Homomorfismo inducido entre cadenas [C18.6] \marcaC}{hs_Sn_f}
+Sean $X$, $Y$ espacios topológicos, sea $f \colon X \to Y$ continua y sea $n \geq 0$. Definimos
+\[ S_n(f) \colon S_n(X) \to S_n(Y), \qquad \sum_{i=1}^r a_i \sigma_i \longmapsto \sum_{i=1}^r a_i (f \circ \sigma_i), \]
+con $a_1, \dots, a_r \in \mathbb{Z}$ y $\sigma_1, \dots, \sigma_r \in \Delta_n(X)$, $\sigma_i \colon \Delta_n \to X$. Es un homomorfismo de grupos. Obtenemos el diagrama
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=small]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] \arrow[d, "S_{n+1}(f)"'] & S_n(X) \arrow[r, "\partial_n^X"] \arrow[d, "S_n(f)"] & \cdots \arrow[r] & S_2(X) \arrow[r, "\partial_2^X"] \arrow[d] & S_1(X) \arrow[r, "\partial_1^X"] \arrow[d, "S_1(f)"] & S_0(X) \arrow[r] \arrow[d, "S_0(f)"] & 0 \\
+\cdots \arrow[r] & S_{n+1}(Y) \arrow[r, "\partial_{n+1}^Y"'] & S_n(Y) \arrow[r, "\partial_n^Y"'] & \cdots \arrow[r] & S_2(Y) \arrow[r, "\partial_2^Y"'] & S_1(Y) \arrow[r, "\partial_1^Y"'] & S_0(Y) \arrow[r] & 0
+\end{tikzcd}
+\end{diagramaancho}
+Ejercicio: probar que cada uno de estos cuadrados conmuta (se hace en \cref{prop:hs_conmuta}).
+\end{definicion}
+
+\textbf{27/11/2026 (Clase 19)}
+
+\begin{definicion}{Complejo de cadenas singulares [C19.1]}{hs_complejo_singular}
+Sea $X$ un espacio topológico. El \textbf{complejo de cadenas singulares} asociado a $X$ es la sucesión $S_*(X)$:
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=small]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] & S_n(X) \arrow[r, "\partial_n^X"] & S_{n-1}(X) \arrow[r, "\partial_{n-1}^X"] & \cdots \arrow[r] & S_1(X) \arrow[r, "\partial_1^X"] & S_0(X) \arrow[r, "\partial_0"] & 0.
+\end{tikzcd}
+\end{diagramaancho}
+Si $f \colon X \to Y$ es continua, $S_n(f) \colon S_n(X) \to S_n(Y)$ lleva cada $\sigma \in \Delta_n(X)$ en $f \circ \sigma \in \Delta_n(Y)$ y se extiende de manera lineal a todo $S_n(X)$ (\cref{def:hs_Sn_f}):
+\[ S_n(f)\Big(\sum_{i=1}^r \alpha_i \sigma_i\Big) = \sum_{i=1}^r \alpha_i\, S_n(f)(\sigma_i) = \sum_{i=1}^r \alpha_i\, (f \circ \sigma_i) \in S_n(Y). \]
+\end{definicion}
+
+\begin{proposicion}{$S_*(f)$ conmuta con la frontera [C19.2] \marcaE}{hs_conmuta}
+Sea $f \colon X \to Y$ continua. Para todo $n \geq 1$,
+\[ S_{n-1}(f) \circ \partial_n^X = \partial_n^Y \circ S_n(f). \]
+Es decir, todos los cuadrados del diagrama de \cref{def:hs_Sn_f} conmutan.
+\end{proposicion}
+% En el manuscrito el enunciado pone "S_{n+1}(f) o d_n^X", pero en la demostración se usa S_{n-1}(f), que es lo correcto.
+
+\begin{proof}
+Por linealidad basta comprobarlo sobre $\sigma \in \Delta_n(X)$:
+\begin{align*}
+(S_{n-1}(f) \circ \partial_n^X)(\sigma) &= S_{n-1}(f)\Big(\sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)\Big) = \sum_{i=0}^n (-1)^i (f \circ \sigma \circ d_n^i), \\
+(\partial_n^Y \circ S_n(f))(\sigma) &= \partial_n^Y(f \circ \sigma) = \sum_{i=0}^n (-1)^i (f \circ \sigma \circ d_n^i). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{observacion}{Objetivo [C19.3]}{hs_objetivo}
+Recordemos que la homología de $X$ es $\{H_n(X)\}_{n \geq 0}$, con $H_n(X) = \ker(\partial_n)/\operatorname{Im}(\partial_{n+1})$ (\cref{def:hs_homologia}). El objetivo es probar que si $X \simeq Y$, entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
+\end{observacion}
+
+\begin{definicion}{Homomorfismo inducido en homología [C19.4] \marcaC}{hs_Hn_f}
+Sea $f \colon X \to Y$ continua y sea $n \geq 0$. Definimos
+\[ H_n(f) \colon H_n(X) \to H_n(Y), \qquad \overline{c} \longmapsto \overline{S_n(f)(c)}. \]
+\end{definicion}
+
+\begin{proposicion}{$H_n(f)$ está bien definido [C19.5]}{hs_Hn_f_bien}
+Sea $f \colon X \to Y$ continua. Para todo $n \geq 0$:
+\begin{enumerate}
+    \item[1)] $H_n(f)$ está bien definido;
+    \item[2)] $H_n(f)$ es un homomorfismo de grupos.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+1) Primero, si $c \in \ker(\partial_n^X)$, entonces $S_n(f)(c) \in \ker(\partial_n^Y)$, pues por la \cref{prop:hs_conmuta}, $\partial_n^Y(S_n(f)(c)) = S_{n-1}(f)(\partial_n^X(c)) = 0$ (este paso está completado). Sean ahora $c, c' \in \ker(\partial_n^X)$ dos ciclos con $c - c' \in \operatorname{Im}(\partial_{n+1}^X)$. Entonces existe $a \in S_{n+1}(X)$ con $\partial_{n+1}^X(a) = c - c'$, y
+\begin{align*}
+\partial_{n+1}^Y\big(S_{n+1}(f)(a)\big) &= (\partial_{n+1}^Y \circ S_{n+1}(f))(a) = (S_n(f) \circ \partial_{n+1}^X)(a) \\
+&= S_n(f)(c - c') = S_n(f)(c) - S_n(f)(c'),
+\end{align*}
+luego $S_n(f)(c) - S_n(f)(c') \in \operatorname{Im}(\partial_{n+1}^Y)$ y $\overline{S_n(f)(c)} = \overline{S_n(f)(c')}$.
+
+2) \begin{align*}
+H_n(f)(\overline{c_1} + \overline{c_2}) &= H_n(f)(\overline{c_1 + c_2}) = \overline{S_n(f)(c_1 + c_2)} = \overline{S_n(f)(c_1) + S_n(f)(c_2)} \\
+&= \overline{S_n(f)(c_1)} + \overline{S_n(f)(c_2)} = H_n(f)(\overline{c_1}) + H_n(f)(\overline{c_2}). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{teorema}{Funtorialidad de $H_n$ [C19.6] \marcaE}{hs_funtorial}
+$H_n$ es funtorial para todo $n \geq 0$:
+\begin{enumerate}
+    \item[1)] $H_n(1_X) = 1_{H_n(X)}$;
+    \item[2)] si $X \xrightarrow{\ g\ } Y \xrightarrow{\ f\ } Z$ son continuas, $H_n(f \circ g) = H_n(f) \circ H_n(g)$.
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+(En clase se dejó como ejercicio; solución propia.) Sobre cadenas: $S_n(1_X)(\sigma) = 1_X \circ \sigma = \sigma$, luego $S_n(1_X) = 1_{S_n(X)}$; y $S_n(f \circ g)(\sigma) = (f \circ g) \circ \sigma = f \circ (g \circ \sigma) = S_n(f)(S_n(g)(\sigma))$, luego $S_n(f \circ g) = S_n(f) \circ S_n(g)$ (por linealidad basta verlo sobre los generadores). Pasando a clases, $H_n(1_X)(\overline{c}) = \overline{c}$ y
+\[ H_n(f \circ g)(\overline{c}) = \overline{S_n(f)(S_n(g)(c))} = H_n(f)\big(\overline{S_n(g)(c)}\big) = H_n(f)\big(H_n(g)(\overline{c})\big). \qedhere \]
+\end{proof}
+
+\begin{corolario}{Invariancia topológica de la homología [C19.7] \marcaC}{hs_homeo_iso}
+Sean $X$ e $Y$ homeomorfos (\cref{def:def_homeomorfismo}). Entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
+\end{corolario}
+
+\begin{proof}
+Sean $f \colon X \to Y$, $g \colon Y \to X$ continuas con $f \circ g = 1_Y$ y $g \circ f = 1_X$. Por el \cref{thm:hs_funtorial}, $H_n(f) \circ H_n(g) = H_n(f \circ g) = H_n(1_Y) = 1_{H_n(Y)}$ para todo $n \geq 0$. Análogamente, $g \circ f = 1_X$ da $H_n(g) \circ H_n(f) = H_n(1_X) = 1_{H_n(X)}$. Luego $H_n(f)$ es un homomorfismo biyectivo, es decir, un isomorfismo.
+\end{proof}
+
+\subsection{Complejos de cadenas y homotopías de cadenas}
+
+\begin{definicion}{Complejo de cadenas [C19.8] \marcaC}{hs_complejo}
+Un \textbf{complejo de cadenas} es una sucesión de grupos abelianos conectados a través de homomorfismos de forma que la composición de dos homomorfismos consecutivos es igual a $0$:
+\begin{diagramaancho}
+\begin{tikzcd}
+M\colon \ \cdots \arrow[r] & M_n \arrow[r, "\partial_n"] & M_{n-1} \arrow[r, "\partial_{n-1}"] & \cdots \arrow[r] & M_1 \arrow[r, "\partial_1"] & M_0 \arrow[r, "\partial_0"] & 0,
+\end{tikzcd}
+\end{diagramaancho}
+\[ \qquad \partial_n \circ \partial_{n+1} = 0. \]
+Llamamos \textbf{homología} de $M$ a
+\[ H_n(M) := \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})}, \qquad \forall n \geq 0, \]
+que tiene sentido porque dos homomorfismos seguidos dan $0$. Por ejemplo, $S_*(X)$ es un complejo de cadenas (\cref{thm:hs_dd0}) y $H_n(S_*(X)) = H_n(X)$.
+\end{definicion}
+
+\begin{definicion}{Homomorfismo de complejos de cadenas [C19.9]}{hs_hom_complejos}
+Sean $M$ y $N$ complejos de cadenas. Un \textbf{homomorfismo} entre $M$ y $N$, que denotaremos por $\phi \colon M \to N$, es una familia de homomorfismos $\{\phi_n \colon M_n \to N_n\}_{n \geq 0}$ tal que el diagrama
+\begin{diagramaancho}
+\begin{tikzcd}
+M_n \arrow[r, "\partial_n^M"] \arrow[d, "\phi_n"'] & M_{n-1} \arrow[d, "\phi_{n-1}"] \\
+N_n \arrow[r, "\partial_n^N"'] & N_{n-1}
+\end{tikzcd}
+\end{diagramaancho}
+conmuta para todo $n \geq 1$, es decir, $\phi_{n-1} \circ \partial_n^M = \partial_n^N \circ \phi_n$. Por la \cref{prop:hs_conmuta}, si $f \colon X \to Y$ es continua, $S_*(f) := \{S_n(f)\}_{n \geq 0}$ es un homomorfismo de complejos $S_*(X) \to S_*(Y)$.
+\end{definicion}
+
+\begin{definicion}{Homotopía de cadenas [C19.10] \marcaC}{hs_homotopia_cadenas}
+Sean $\phi, \psi \colon M \to N$ dos homomorfismos de complejos de cadenas. Diremos que $\phi$ y $\psi$ son \textbf{homotópicos}, $\phi \simeq \psi$, cuando existen homomorfismos de grupos abelianos $D_n \colon M_n \to N_{n+1}$, $n \geq 0$, tales que
+\[ \phi_n - \psi_n = \partial_{n+1}^N \circ D_n + D_{n-1} \circ \partial_n^M, \qquad \forall n \geq 0, \]
+con $D_{-1} = 0$:
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=large, row sep=large]
+\cdots \arrow[r] & M_{n+1} \arrow[r, "\partial_{n+1}^M"] \arrow[d, shift right, "\phi_{n+1}"'] \arrow[d, shift left, "\psi_{n+1}"] & M_n \arrow[r, "\partial_n^M"] \arrow[d, shift right, "\phi_n"'] \arrow[d, shift left, "\psi_n"] \arrow[dl, "D_n"'] & M_{n-1} \arrow[r] \arrow[d, shift right, "\phi_{n-1}"'] \arrow[d, shift left, "\psi_{n-1}"] \arrow[dl, "D_{n-1}"'] & \cdots \\
+\cdots \arrow[r] & N_{n+1} \arrow[r, "\partial_{n+1}^N"'] & N_n \arrow[r, "\partial_n^N"'] & N_{n-1} \arrow[r] & \cdots
+\end{tikzcd}
+\end{diagramaancho}
+\end{definicion}
+
+\begin{proposicion}{Homomorfismo inducido en homología por un homomorfismo de complejos [C19.11]}{hs_Hn_phi}
+Si $\phi \colon M \to N$ es un homomorfismo de complejos de cadenas, se define
+\[ H_n(\phi) \colon H_n(M) \to H_n(N), \qquad \overline{c} \longmapsto \overline{\phi_n(c)}, \qquad c \in \ker(\partial_n^M), \]
+y $H_n(\phi)$ está bien definido.
+\end{proposicion}
+
+\begin{proof}
+Si $c \in \ker(\partial_n^M)$, entonces $\partial_n^N(\phi_n(c)) = \phi_{n-1}(\partial_n^M(c)) = 0$, luego $\phi_n(c) \in \ker(\partial_n^N)$ (paso completado). Si $c - c' \in \operatorname{Im}(\partial_{n+1}^M)$, existe $a \in M_{n+1}$ con $c - c' = \partial_{n+1}^M(a)$, y
+\begin{align*}
+\phi_n(c) - \phi_n(c') &= \phi_n(\partial_{n+1}^M(a)) = (\phi_n \circ \partial_{n+1}^M)(a) = (\partial_{n+1}^N \circ \phi_{n+1})(a) \\
+&= \partial_{n+1}^N(\phi_{n+1}(a)) \in \operatorname{Im}(\partial_{n+1}^N). \qedhere
+\end{align*}
+\end{proof}
+
+\begin{teorema}{Homomorfismos homotópicos inducen lo mismo en homología [C19.12] \marcaT}{hs_homotopia_cadenas_Hn}
+Sean $\phi, \psi \colon M \to N$ homomorfismos entre complejos de cadenas. Si $\phi \simeq \psi$, entonces $H_n(\phi) = H_n(\psi)$ para todo $n \geq 0$.
+\end{teorema}
+
+\begin{proof}
+Supongamos $\phi \simeq \psi$ y sea $n \geq 0$. Los homomorfismos $H_n(\phi)$ y $H_n(\psi)$ van de $H_n(M)$ en $H_n(N)$ y vienen dados por $\overline{c} \mapsto \overline{\phi_n(c)}$ y $\overline{c} \mapsto \overline{\psi_n(c)}$. Queda probar que si $\overline{c} \in H_n(M)$ (donde implícitamente decimos que $c \in \ker(\partial_n^M)$), entonces \[ \overline{\phi_n(c)} = \overline{\psi_n(c)}, \] es decir, que $\phi_n(c) - \psi_n(c)$ está en $\operatorname{Im}(\partial_{n+1}^N)$. Y en efecto,
+\begin{align*}
+\phi_n(c) - \psi_n(c) &= (\partial_{n+1}^N \circ D_n)(c) + D_{n-1}\big(\underbrace{\partial_n^M(c)}_{0}\big) \\
+&= \partial_{n+1}^N(D_n(c)) \in \operatorname{Im}(\partial_{n+1}^N). \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Invariancia homotópica de la homología}
+
+\begin{teorema}{Lema del prisma [C19.13] \marcaC}{hs_prisma}
+Sea $X$ un espacio topológico y sean
+\[ i_0 \colon X \to X \times I, \ x \mapsto (x, 0), \qquad i_1 \colon X \to X \times I, \ x \mapsto (x, 1). \]
+Entonces los homomorfismos de complejos $S_*(i_0) = \{S_n(i_0)\}_{n \geq 0}$ y $S_*(i_1) = \{S_n(i_1)\}_{n \geq 0}$ de $S_*(X)$ en $S_*(X \times I)$ son homotópicos: $S_*(i_0) \simeq S_*(i_1)$.
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=normal]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r] \arrow[d, shift right, "S_{n+1}(i_0)"'] \arrow[d, shift left, "S_{n+1}(i_1)"] & S_n(X) \arrow[r] \arrow[d, shift right] \arrow[d, shift left] & S_{n-1}(X) \arrow[r] \arrow[d, shift right] \arrow[d, shift left] & \cdots \\
+\cdots \arrow[r] & S_{n+1}(X \times I) \arrow[r] & S_n(X \times I) \arrow[r] & S_{n-1}(X \times I) \arrow[r] & \cdots
+\end{tikzcd}
+\end{diagramaancho}
+Como consecuencia (\cref{thm:hs_homotopia_cadenas_Hn}), $H_n(S_*(i_0)) = H_n(S_*(i_1))$ para todo $n \geq 0$.
+\end{teorema}
+
+\begin{proof}
+No se hizo en clase: está en los textos de Deo y Hatcher, y se prueba por inducción.
+\end{proof}
+
+\begin{observacion}{Notación [C19.14]}{hs_notacion}
+Si $f \colon X \to Y$ es continua, $H_n(S_*(f))$ (\cref{prop:hs_Hn_phi}) es justamente $H_n(f)$ (\cref{def:hs_Hn_f}). Por ejemplo, $H_n(S_*(i_0)) = H_n(i_0)$.
+\end{observacion}
+
+\begin{teorema}{Aplicaciones homótopas inducen lo mismo en homología [C19.15] \marcaT}{hs_homotopas}
+Sean $f, g \colon X \to Y$ continuas y homotópicas (\cref{def:def_homotopia}). Entonces $H_n(f) = H_n(g)$ para todo $n \geq 0$.
+\end{teorema}
+
+\begin{proof}
+Como $f \simeq g$, existe $F \colon X \times I \to Y$ continua con $F_0 = f$ y $F_1 = g$. Para todo $x \in X$,
+\[ F_0(x) = F(x, 0) = (F \circ i_0)(x), \qquad F_1(x) = F(x, 1) = (F \circ i_1)(x), \]
+luego $f = F_0 = F \circ i_0$ y $g = F_1 = F \circ i_1$. Por la funtorialidad (\cref{thm:hs_funtorial}) y el lema del prisma (\cref{thm:hs_prisma}, con \cref{obs:hs_notacion}),
+\begin{align*}
+H_n(f) &= H_n(F \circ i_0) = H_n(F) \circ H_n(i_0) \\
+&= H_n(F) \circ H_n(i_1) = H_n(F \circ i_1) = H_n(g), \qquad \forall n \geq 0. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{corolario}{Invariancia homotópica de la homología [C19.16] \marcaC}{hs_invariancia}
+Si $X \simeq Y$ (\cref{def:def_eq_homotopica}), entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
+\end{corolario}
+
+\begin{proof}
+Sean $f \colon X \to Y$ y $g \colon Y \to X$ continuas con $f \circ g \simeq 1_Y$ y $g \circ f \simeq 1_X$. Por el \cref{thm:hs_homotopas} y la funtorialidad,
+\[ H_n(f) \circ H_n(g) = H_n(f \circ g) = H_n(1_Y) = 1_{H_n(Y)}, \]
+y análogamente $H_n(g) \circ H_n(f) = 1_{H_n(X)}$. Luego $H_n(f) \colon H_n(X) \to H_n(Y)$ es un isomorfismo con inverso $H_n(g)$.
+\end{proof}
+
+\begin{corolario}{Homología de un espacio contráctil [C19.17]}{hs_contractil}
+Si $X$ es contráctil (\cref{def:def_contractil}), es decir, $X \simeq \{p\}$, entonces
+\[ H_n(X) \cong \begin{cases} \mathbb{Z} & n = 0, \\ 0 & n \geq 1. \end{cases} \]
+\end{corolario}
+
+\begin{proof}
+Consecuencia inmediata del \cref{thm:hs_punto} y del \cref{cor:hs_invariancia}, que dice que la homología es un invariante homotópico.
+\end{proof}
+
+\textbf{02/12/2026 (Clase 20)}
+
+\begin{observacion}{Recapitulación [C20.1]}{hs_recap20}
+Si $f \colon X \to Y$ es continua tenemos $S_n(f) \colon S_n(X) \to S_n(Y)$ y $H_n(f) \colon H_n(X) \to H_n(Y)$ para todo $n \geq 0$ (\cref{def:hs_Sn_f,def:hs_Hn_f}), con $H_n(X) = \ker(\partial_n)/\operatorname{Im}(\partial_{n+1})$. En esta clase se vuelve sobre el \cref{thm:hs_homotopas} ($f \simeq g \Rightarrow H_n(f) = H_n(g)$): para probarlo hace falta el resultado preliminar del lema del prisma (\cref{thm:hs_prisma}), $S_*(i_0) \simeq S_*(i_1)$, que es una homotopía entre homomorfismos de complejos de cadenas. Con él se prueba primero que $f \simeq g \Rightarrow S_*(f) \simeq S_*(g)$ (\cref{prop:hs_homotopas_cadenas}), y entonces $H_n(f) = H_n(g)$ por el \cref{thm:hs_homotopia_cadenas_Hn}.
+\end{observacion}
+% En el manuscrito de la clase 20 pone "Ker(d_n)/Im(d_n)": se entiende Im(d_{n+1}).
+
+\begin{proposicion}{Aplicaciones homótopas inducen homomorfismos de complejos homotópicos [C20.2] \marcaP}{hs_homotopas_cadenas}
+Sean $f, g \colon X \to Y$ continuas. Si $f \simeq g$, entonces $S_*(f) \simeq S_*(g)$.
+\end{proposicion}
+
+\begin{proof}
+Sea $F \colon X \times I \to Y$ continua con $F_0 = f$ y $F_1 = g$, de modo que $F \circ i_0 = f$ y $F \circ i_1 = g$. Por la funtorialidad sobre cadenas (\cref{thm:hs_funtorial}),
+\begin{align*}
+S_n(F) \circ S_n(i_0) &= S_n(F \circ i_0) = S_n(f), \\
+S_n(F) \circ S_n(i_1) &= S_n(F \circ i_1) = S_n(g), \qquad \forall n \geq 0.
+\end{align*}
+Sea $\{D_n \colon S_n(X) \to S_{n+1}(X \times I)\}_{n \geq 0}$ la homotopía entre $S_*(i_0)$ y $S_*(i_1)$ del \cref{thm:hs_prisma}, y definimos
+\[ E_n := S_{n+1}(F) \circ D_n \colon S_n(X) \to S_{n+1}(Y), \qquad \forall n \geq 0. \]
+Solo queda comprobar que $S_n(f) - S_n(g) = \partial_{n+1}^Y \circ E_n + E_{n-1} \circ \partial_n^X$:
+\begin{diagramaancho}
+\begin{tikzcd}[column sep=large]
+S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] \arrow[d, shift right] \arrow[d, shift left] & S_n(X) \arrow[r, "\partial_n^X"] \arrow[d, shift right, "S_n(f)"'] \arrow[d, shift left, "S_n(g)"] \arrow[dl, "E_n"'] & S_{n-1}(X) \arrow[d, shift right] \arrow[d, shift left] \arrow[dl, "E_{n-1}"'] \\
+S_{n+1}(Y) \arrow[r, "\partial_{n+1}^Y"'] & S_n(Y) \arrow[r, "\partial_n^Y"'] & S_{n-1}(Y)
+\end{tikzcd}
+\end{diagramaancho}
+En efecto, usando la \cref{prop:hs_conmuta} para $F$,
+\begin{align*}
+S_n(f) - S_n(g) &= S_n(F) \circ S_n(i_0) - S_n(F) \circ S_n(i_1) \\ &= S_n(F) \circ \big(S_n(i_0) - S_n(i_1)\big) \\
+&= S_n(F) \circ \big(\partial_{n+1}^{X \times I} \circ D_n + D_{n-1} \circ \partial_n^X\big) \\
+&= \underbrace{S_n(F) \circ \partial_{n+1}^{X \times I}}_{\partial_{n+1}^Y \circ S_{n+1}(F)} \circ D_n + \underbrace{S_n(F) \circ D_{n-1}}_{E_{n-1}} \circ \partial_n^X \\
+&= \partial_{n+1}^Y \circ \underbrace{S_{n+1}(F) \circ D_n}_{E_n} + E_{n-1} \circ \partial_n^X \\
+&= \partial_{n+1}^Y \circ E_n + E_{n-1} \circ \partial_n^X. \qedhere
+\end{align*}
+\end{proof}
+
+\subsection{El grupo $H_0$}
+
+\begin{teorema}{$H_0$ de un espacio arco-conexo [C20.3] \marcaT}{hs_H0}
+Si $X$ es arco-conexo, entonces $H_0(X) \cong \mathbb{Z}$.
+\end{teorema}
+
+\begin{proof}
+Por definición, $H_0(X) = \ker(\partial_0)/\operatorname{Im}(\partial_1) = S_0(X)/\operatorname{Im}(\partial_1)$, donde $\cdots \to S_1(X) \xrightarrow{\partial_1} S_0(X) \xrightarrow{\partial_0} 0$. Recordemos que $\partial_1(\sigma) = (\sigma \circ d_1^0) - (\sigma \circ d_1^1) = \sigma(0,1) - \sigma(1,0)$ (\cref{obs:hs_frontera_n1}), que $\Delta_0(X) = \{\sigma \colon \Delta_0 \to X \text{ continua}\}$ está en biyección con $X$, y que, por tanto, $S_0(X)$, el grupo abeliano libre generado por $\Delta_0(X)$, es el grupo abeliano libre generado por $X$.
+
+Veamos que
+\[ \operatorname{Im}(\partial_1) = A := \left\{\sum_{i=1}^r n_i x_i : \begin{array}{l} \sum_{i=1}^r n_i = 0,\ r \geq 0, \\ n_1, \dots, n_r \in \mathbb{Z},\ x_1, \dots, x_r \in X \end{array}\right\}. \]
+\begin{itemize}
+    \item $\operatorname{Im}(\partial_1) \subseteq A$, claramente: cada $\partial_1(\sigma) = \sigma(0,1) - \sigma(1,0)$ tiene suma de coeficientes $0$, y $A$ es un subgrupo.
+    \item $\operatorname{Im}(\partial_1) \supseteq A$. Sea $\sum_{i=1}^r n_i x_i$ un elemento de $A$ y sea $x_0$ un elemento cualquiera de $X$. Puesto que $X$ es arco-conexo, cada $x_i$ está conectado con $x_0$ a través de un arco: existe $\alpha_i \colon I \to X$ continua con $\alpha_i(0) = x_i$ y $\alpha_i(1) = x_0$, y por \cref{obs:hs_delta0_delta1} existe $\omega_i \in \Delta_1(X)$, $\omega_i \colon \Delta_1 \to X$, con $\omega_i(0,1) = x_i$ y $\omega_i(1,0) = x_0$. Sea $c$ la $1$-cadena $c = \sum_{i=1}^r n_i \omega_i$. Entonces
+    \begin{align*}
+\partial_1(c) &= \sum_{i=1}^r n_i\, \partial_1(\omega_i) = \sum_{i=1}^r n_i \big(\omega_i(0,1) - \omega_i(1,0)\big) = \sum_{i=1}^r n_i x_i - \sum_{i=1}^r n_i x_0 \\
+&= \sum_{i=1}^r n_i x_i - x_0 \underbrace{\sum_{i=1}^r n_i}_{0} = \sum_{i=1}^r n_i x_i.
+\end{align*}
+\end{itemize}
+Consideremos ahora el homomorfismo
+\[ \psi \colon S_0(X) \to \mathbb{Z}, \qquad \sum_{i=1}^r m_i x_i \longmapsto \sum_{i=1}^r m_i, \]
+que es sobreyectivo: fijado $x_0 \in X$, $\psi(m x_0) = m$ para todo $m \in \mathbb{Z}$. Su núcleo es exactamente $A$, así que $\operatorname{Im}(\partial_1) = A = \ker(\psi)$ y, por el primer teorema de isomorfía,
+\[ H_0(X) = \frac{S_0(X)}{\operatorname{Im}(\partial_1)} = \frac{S_0(X)}{\ker(\psi)} \cong \mathbb{Z}. \qedhere \]
+\end{proof}
+% En el manuscrito, al lado del enunciado: "{H_n(X)}_{n>=0} = H_*(X), familia de grupos de X".
+% El paso final (S_0(X)/ker(psi) = Z por el primer teorema de isomorfía) está apuntado como "Veamos que...": se ha completado.
+
+\subsection{Relación entre $\pi_1$ y $H_1$}
+
+% REVISAR: en el manuscrito esta parte empieza directamente con "Veamos que phi está bien definido" sin
+% definir phi. Por el contexto (lazos alpha, homotopía relativa a {0,1}, alpha^0 en S_1(X)) se supone que es
+% phi: pi_1(X, x_0) -> H_1(X), [alpha] -> clase de alpha^0, y que alpha^0 es el lazo visto como 1-símplex singular.
+\begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.4]}{hs_pi1_H1}
+Sea $x_0 \in X$. A cada lazo $\alpha$ en $x_0$ le asociamos el $1$-símplex singular $\alpha^0 \in \Delta_1(X)$, $\alpha^0(x_0', x_1') = \alpha(x_1')$ (el lazo visto sobre $\Delta_1 \cong I$; con este convenio $\partial_1(\alpha^0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, así que $\alpha^0$ es un $1$-ciclo). Se considera
+\[ \phi \colon \pi_1(X, x_0) \to H_1(X), \qquad [\alpha] \longmapsto \overline{\alpha^0}. \]
+Veamos que $\phi$ está bien definido: si $\alpha \simeq_{\{0,1\}} \alpha'$ (\cref{def:def_homotopia_relativa}), entonces $\alpha^0 - (\alpha')^0 \in \operatorname{Im}(\partial_2)$, es decir, existe $c \in S_2(X)$ con $\partial_2(c) = \alpha^0 - (\alpha')^0$.
+
+Sea $F \colon I \times I \to X$ continua con $F_0 = \alpha$, $F_1 = \alpha'$ y $F(0,s) = F(1,s) = x_0$ (escribimos $F(t,s)$, $F_s = F(\cdot, s)$). Dividimos el cuadrado $I \times I$ por la diagonal en dos triángulos y los parametrizamos con $\Delta_2 = \operatorname{Conv}\{e_0, e_1, e_2\} \subseteq \mathbb{R}^3$:
+\begin{align*}
+\sigma_1 &\colon \Delta_2 \to I \times I, & (x_0, x_1, x_2) &\mapsto (x_1 + x_2, x_2), \\
+\sigma_2 &\colon \Delta_2 \to I \times I, & (x_0, x_1, x_2) &\mapsto (x_2, x_1 + x_2),
+\end{align*}
+con $\sigma_1(e_0) = (0,0)$, $\sigma_1(e_1) = (1,0)$, $\sigma_1(e_2) = (1,1)$ y $\sigma_2(e_0) = (0,0)$, $\sigma_2(e_1) = (0,1)$, $\sigma_2(e_2) = (1,1)$. Definimos a continuación
+\[ \tau_1 := F \circ \sigma_1, \qquad \tau_2 := F \circ \sigma_2 \in \Delta_2(X), \]
+y entonces $\partial_2(\tau_1 - \tau_2) = \alpha^0 - (\alpha')^0$ (en clase: «probadlo»).
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[thick, every node/.style={font=\small}]
+  \fill[blue!10] (0,0) -- (2.2,0) -- (2.2,2.2) -- cycle;
+  \fill[orange!12] (0,0) -- (0,2.2) -- (2.2,2.2) -- cycle;
+  \draw (0,0) rectangle (2.2,2.2);
+  \draw (0,0) -- (2.2,2.2);
+  \node[below left] at (0,0) {$(0,0)$};
+  \node[below right] at (2.2,0) {$(1,0)$};
+  \node[above left] at (0,2.2) {$(0,1)$};
+  \node[above right] at (2.2,2.2) {$(1,1)$};
+  \node at (1.5,0.6) {$\operatorname{Im}\sigma_1$};
+  \node at (0.7,1.6) {$\operatorname{Im}\sigma_2$};
+  \node[below] at (1.1,-0.35) {$F_0 = \alpha$};
+  \node[above] at (1.1,2.55) {$F_1 = \alpha'$};
+  \node[left] at (-0.1,1.1) {$x_0$};
+  \node[right] at (2.3,1.1) {$x_0$};
+\end{tikzpicture}
+\captionof{figure}{El cuadrado $I \times I$ dividido por la diagonal en los triángulos $\sigma_1(\Delta_2)$ y $\sigma_2(\Delta_2)$.}
+\end{minipage}
+\end{center}
+\textit{Comprobación (completada).} Con $d_2^0(x_0,x_1) = (0,x_0,x_1)$, $d_2^1(x_0,x_1) = (x_0,0,x_1)$, $d_2^2(x_0,x_1) = (x_0,x_1,0)$ y $x_0 + x_1 = 1$:
+\begin{align*}
+\sigma_1 \circ d_2^0 &= (1, x_1), & \sigma_1 \circ d_2^1 &= (x_1, x_1), & \sigma_1 \circ d_2^2 &= (x_1, 0), \\
+\sigma_2 \circ d_2^0 &= (x_1, 1), & \sigma_2 \circ d_2^1 &= (x_1, x_1), & \sigma_2 \circ d_2^2 &= (0, x_1).
+\end{align*}
+Llamando $\delta := F \circ (x_1, x_1)$ a la imagen de la diagonal,
+\[ \partial_2(\tau_1 - \tau_2) = \big(c_{x_0} - \delta + \alpha^0\big) - \big((\alpha')^0 - \delta + c_{x_0}\big) = \alpha^0 - (\alpha')^0, \]
+pues $F(1, \cdot)$ y $F(0, \cdot)$ son el mismo $1$-símplex constante $c_{x_0}$, y $F(\cdot, 0) = \alpha$, $F(\cdot, 1) = \alpha'$.
+\end{observacion}
+% REVISAR: la última línea del manuscrito ("... = alpha^0 - (alpha')^0 (Probadlo)") se ha leído como «probadlo»;
+% podría ser «probable». La comprobación es propia, con el convenio alpha^0(x_0,x_1) = alpha(x_1).

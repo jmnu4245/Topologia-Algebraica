@@ -19,6 +19,7 @@ declare -A NOMBRE=(
   [t4]=Tema4_Teoria      [e4]=Tema4_Ejercicios
   [t5]=Tema5_Teoria      [e5]=Tema5_Ejercicios
   [t6]=Tema6_Teoria
+  [t7]=Tema7_Teoria
   [ex]=Examenes_2025-26
 )
 

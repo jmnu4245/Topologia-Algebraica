@@ -109,9 +109,9 @@
 
 <script>
 const HEX_TEMA = {};  // color de cada tema, viene en datos.json
-const ABREV = { teorema: "T", proposicion: "P", definicion: "D", observacion: "O", nota: "N" };
-const NOMBRES_TIPO = { teorema: "Teoremas", proposicion: "Proposiciones", definicion: "Definiciones", observacion: "Observaciones", nota: "Notas" };
-const TIPOS_INICIALES = new Set(["teorema", "proposicion", "definicion"]);
+const ABREV = { teorema: "T", proposicion: "P", corolario: "Co", definicion: "D", observacion: "O", nota: "N" };
+const NOMBRES_TIPO = { teorema: "Teoremas", proposicion: "Proposiciones", corolario: "Corolarios", definicion: "Definiciones", observacion: "Observaciones", nota: "Notas" };
+const TIPOS_INICIALES = new Set(["teorema", "proposicion", "corolario", "definicion"]);
 
 let datos, cy, porId = {};
 const temasActivos = new Set();

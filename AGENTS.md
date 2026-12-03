@@ -7,7 +7,7 @@ Apuntes de Topología Algebraica (curso 2026/27) en LaTeX, con versión web. Idi
 | Ruta | Qué va ahí |
 |---|---|
 | `main.tex` | Documento principal: dos partes (una por examen) y los `\include`s. |
-| `preambulo.tex` | Paquetes, cajas (`teorema`, `definicion`, `proposicion`, `observacion`, `nota`, `ejercicio`) y macros. |
+| `preambulo.tex` | Paquetes, cajas (`teorema`, `definicion`, `proposicion`, `corolario`, `observacion`, `nota`, `ejercicio`) y macros. |
 | `teoria/` | Contenido: un `.tex` por tema, `ResumenHomotopias.tex`, `intro.tex`, `presentacion.tex`. |
 | `ejercicios/` | `temaN.tex` (boletín N), `ejercicios.tex` (reúne los boletines), `examenes.tex`. |
 | `papel/` | Fotos de apuntes manuscritos: `aaaa-mm-dd_claseN/`. |
@@ -36,7 +36,7 @@ Los archivos generados (`*.aux`, `*.pdf`, `.web/`, `exportados/`, `.exportar/`) 
 
 ## Convenciones de los apuntes
 
-- Resultados en cajas con etiqueta única, **`\begin{teorema}{Título [C3.9] \marcaT}{etiqueta}`**: la etiqueta lleva prefijo según el tipo (`thm:`, `def:`, `prop:`, `obs:`, `not:`, que pone el entorno) y el título termina con la referencia de clase `[Cn.m]` (clase *n*, resultado *m*).
+- Resultados en cajas con etiqueta única, **`\begin{teorema}{Título [C3.9] \marcaT}{etiqueta}`**: la etiqueta lleva prefijo según el tipo (`thm:`, `def:`, `prop:`, `cor:`, `obs:`, `not:`, que pone el entorno) y el título termina con la referencia de clase `[Cn.m]` (clase *n*, resultado *m*).
 - Marcas de importancia: `\marcaT` (teorema), `\marcaC` (clave), `\marcaP`, `\marcaL` (más suaves), `\marcaE` (ejercicio propuesto en clase y demostrado en su sitio).
 - Referencias con `\cref{tipo:etiqueta}`. La web y el mapa de dependencias se construyen a partir de esas citas: una cita `\cref` en un enunciado o demostración crea una arista.
 - Rutas en `\include`/`\input` relativas a la raíz (`teoria/...`, `ejercicios/...`), no al archivo.

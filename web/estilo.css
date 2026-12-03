@@ -7,6 +7,7 @@
   --teorema: #1f3c99;
   --definicion: #6a2c91;
   --proposicion: #3e3f8f;
+  --corolario: #1f5f8f;
   --observacion: #7a2e55;
   --nota: #8a2d7a;
   --ejercicio: #1e6b66;
@@ -29,6 +30,7 @@
     --teorema: #4d6fd6;
     --definicion: #9a5cc4;
     --proposicion: #6f70c9;
+    --corolario: #4f9ad0;
     --observacion: #b5628c;
     --nota: #b85ca8;
     --ejercicio: #2f9a92;
@@ -99,6 +101,7 @@ h4, .subsubsectionHead { font-size: 1.1rem; margin: 1.5rem 0 0.6rem; }
 .tcolorbox.teorema { --color: var(--teorema); }
 .tcolorbox.definicion { --color: var(--definicion); }
 .tcolorbox.proposicion { --color: var(--proposicion); }
+.tcolorbox.corolario { --color: var(--corolario); }
 .tcolorbox.observacion { --color: var(--observacion); }
 .tcolorbox.observacion .tcolorbox-title { background: var(--obs-fondo); color: var(--obs-texto); }
 .tcolorbox.nota { --color: var(--nota); }

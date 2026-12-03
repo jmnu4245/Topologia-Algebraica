@@ -20,7 +20,7 @@
 \usepackage{capt-of}  % \captionof: pies de figura sin flotantes
 \tcbuselibrary{skins, breakable, theorems}
 
-\usetikzlibrary{babel, decorations.markings, decorations.pathreplacing, arrows.meta}
+\usetikzlibrary{babel, decorations.markings, decorations.pathreplacing, arrows.meta, cd}
 \usepackage{etoc} 
 
 % --- Modo exportación (para subir cada tema por separado) ---
@@ -58,12 +58,21 @@
 \crefname{tcb@cnt@nota}{nota}{notas}
 \crefname{tcb@cnt@teorema}{teorema}{teoremas}
 \crefname{tcb@cnt@proposicion}{proposición}{proposiciones}
+\crefname{tcb@cnt@corolario}{corolario}{corolarios}
 \Crefname{tcb@cnt@definicion}{Definición}{Definiciones}
 \Crefname{tcb@cnt@observacion}{Observación}{Observaciones}
 \Crefname{tcb@cnt@nota}{Nota}{Notas}
 \Crefname{tcb@cnt@teorema}{Teorema}{Teoremas}
 \Crefname{tcb@cnt@proposicion}{Proposición}{Proposiciones}
+\Crefname{tcb@cnt@corolario}{Corolario}{Corolarios}
  
+% Diagramas anchos (complejos de cadenas): \begin{diagramaancho} ... \end{diagramaancho}.
+% Se reducen solo si no caben en la línea.
+\newsavebox{\cajadiagrama}
+\newenvironment{diagramaancho}{\par\begin{center}\begin{lrbox}{\cajadiagrama}}{\end{lrbox}%
+  \ifdim\wd\cajadiagrama>\linewidth\resizebox{\linewidth}{!}{\usebox{\cajadiagrama}}\else\usebox{\cajadiagrama}\fi
+\end{center}}
+
 % --- Fondo y texto ---
 \pagecolor{gray!5}
 \color{black}
@@ -136,6 +145,14 @@
     sombra={blue!40!violet!40!black,opacity=0.5},
     title style={left color=blue!60!violet!60!black, right color=blue!40!violet!40!black}
 }{prop}
+
+\newtcbtheorem[number within=section]{corolario}{Corolario}{
+    futuristicbase,
+    colback=cyan!3!white,
+    colframe=cyan!40!blue!70!black,
+    sombra={cyan!30!blue!50!black,opacity=0.5},
+    title style={left color=cyan!40!blue!75!black, right color=cyan!30!blue!50!black}
+}{cor}
 
 \newtcbtheorem[number within=section]{observacion}{Observación}{
     futuristicbase,

@@ -20,14 +20,16 @@ ARCHIVOS = [
     ("EspaciosSimplementeConexosyGrupoFundamental", 4, "Simplemente conexos y π₁(S¹)"),
     ("AplicacionesTeoriaHomotopia", 5, "Aplicaciones"),
     ("TeoremaSeifertVanKampen", 6, "Seifert–van Kampen"),
+    ("HomologiaSingular", 7, "Homología singular"),
 ]
 # Archivos que no son nodos del mapa pero cuyas cajas se citan desde los apuntes (para resolver \\cref).
-COLORES = {1: "#2f7d6d", 2: "#c0662c", 3: "#4a5bc4", 4: "#9c3f8c", 5: "#b3182b", 6: "#2a7fb8", 7: "#6b6b78"}
+COLORES = {1: "#2f7d6d", 2: "#c0662c", 3: "#4a5bc4", 4: "#9c3f8c", 5: "#b3182b", 6: "#2a7fb8", 7: "#3f8f3a"}
 # El material de repaso de cada parte se numera con letras (\\inicioanexos en main.tex): el Resumen es la A.
 ARCHIVOS_SOLO_REFS = [("ResumenHomotopias", "A", "Resumen")]
 TIPOS = {  # entorno -> (nombre, prefijo de etiqueta)
     "teorema": ("Teorema", "thm"),
     "proposicion": ("Proposición", "prop"),
+    "corolario": ("Corolario", "cor"),
     "definicion": ("Definición", "def"),
     "observacion": ("Observación", "obs"),
     "nota": ("Nota", "not"),
