@@ -238,5 +238,25 @@
       \clearpage
     \fi
   \fi}
+% \parteapuntes{id}{título}: empieza una de las dos partes del curso (una por examen). En el PDF es un \part;
+% en modo exportación, una portadilla que anota su página para que exportar.sh saque la parte entera.
+\newcommand{\parteapuntes}[2]{%
+  \ifexportar
+    \inicioparte{#1}{\partname\ \the\numexpr\value{part}+1\relax}{#2}{}%
+    \refstepcounter{part}\addcontentsline{toc}{part}{\partname\ \thepart\hspace{1em}#2}%
+  \else
+    \part{#2}%
+  \fi}
+\renewcommand{\thepart}{\arabic{part}}
+% Material de repaso de una parte (resumen, ejercicios, exámenes): se numera con letras (A, B, C...) entre
+% \inicioanexos y \finanexos, para que el tema N siga siendo la sección N (el mapa y la web lo suponen).
+% Las letras siguen de una parte a la siguiente (D, E...), así no se repiten etiquetas ni anclas.
+\newcounter{temasvistos}\newcounter{anexosvistos}
+\newcommand{\inicioanexos}{%
+  \setcounter{temasvistos}{\value{section}}\setcounter{section}{\value{anexosvistos}}%
+  \renewcommand{\thesection}{\Alph{section}}\def\theHsection{anexo.\arabic{section}}}
+\newcommand{\finanexos}{%
+  \setcounter{anexosvistos}{\value{section}}\setcounter{section}{\value{temasvistos}}%
+  \renewcommand{\thesection}{\arabic{section}}\def\theHsection{\arabic{section}}}
 \newcommand{\fronteraparte}[1]{\ifexportar\write\exportpartes{#1 \thepage}\fi}
 \newcommand{\indicetema}[1]{\ifexportar\invisiblelocaltableofcontents\label{toc:#1}\fi}

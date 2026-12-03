@@ -27,6 +27,7 @@ python3 "$RAIZ/web/partir_html.py" "$SALIDA/apuntes"
 
 echo "Generando el mapa de resultados..."
 python3 "$RAIZ/web/mapa/generar.py" "$RAIZ" "$SRC" "$SALIDA/apuntes" "$SALIDA/mapa/datos.json"
+python3 "$RAIZ/web/partir_html.py" "$SALIDA/apuntes" --enlaces
 cp "$RAIZ/web/mapa/index.html" "$SALIDA/mapa/"
 cp "$RAIZ/web/index.html" "$SALIDA/"
 touch "$SALIDA/.nojekyll"

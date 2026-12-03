@@ -6,7 +6,7 @@ Apuntes de Topología Algebraica (curso 2026/27) en LaTeX, con versión web. Idi
 
 | Ruta | Qué va ahí |
 |---|---|
-| `main.tex` | Documento principal: orden de partes y `\include`s. |
+| `main.tex` | Documento principal: dos partes (una por examen) y los `\include`s. |
 | `preambulo.tex` | Paquetes, cajas (`teorema`, `definicion`, `proposicion`, `observacion`, `nota`, `ejercicio`) y macros. |
 | `teoria/` | Contenido: un `.tex` por tema, `ResumenHomotopias.tex`, `intro.tex`, `presentacion.tex`. |
 | `ejercicios/` | `temaN.tex` (boletín N), `ejercicios.tex` (reúne los boletines), `examenes.tex`. |
@@ -22,11 +22,13 @@ Los archivos generados (`*.aux`, `*.pdf`, `.web/`, `exportados/`, `.exportar/`) 
 ## Dónde meter cada cosa
 
 - **Apuntes de una clase nueva**: en el `.tex` del tema correspondiente, dentro de `teoria/`. Empieza con un encabezado `dd/mm/aaaa (Clase n)`. Las fotos del manuscrito van en `papel/aaaa-mm-dd_claseN/`.
-- **Tema nuevo**: crea `teoria/NombreTema.tex` y añade en `main.tex` un `\inicioparte{tN}{Tema N}{Título}{subsection}` seguido de `\include{teoria/NombreTema}`. Después:
+- **Partes**: `main.tex` está dividido en `\parteapuntes{p1}{Primer examen (clases 1--13)}` y `\parteapuntes{p2}{Segundo examen (desde la clase 14)}`. El tema N es siempre la sección N; el material de repaso de cada parte (resumen, ejercicios, exámenes) va entre `\inicioanexos` y `\finanexos` y se numera con letras (A, B, C en la parte 1; D, E... en la 2). La web saca cada parte en `apuntes/parteN.html` y `scripts/exportar.sh` exporta además `Parte1`/`Parte2` en PDF.
+- **Tema nuevo**: crea `teoria/NombreTema.tex` y añade en `main.tex`, dentro de la parte 2 (antes de sus anexos, si los hay), un `\inicioparte{tN}{Tema N}{Título}{subsection}` seguido de `\include{teoria/NombreTema}`. Después:
   1. `scripts/exportar.sh`: añade `[tN]`/`[eN]` al array `NOMBRE`.
   2. `web/mapa/generar.py`: añade el archivo (sin ruta ni `.tex`) a `ARCHIVOS` (y colores/nombres si procede).
   3. `ejercicios/ejercicios.tex`: añade su `\inicioparte{eN}...` y `\input{ejercicios/temaN}`; crea `ejercicios/temaN.tex`.
   4. `teoria/presentacion.tex`: lista de archivos del repositorio.
+  5. `web/index.html`: enlace al tema en la lista de su parte (`apuntes/parteN.html#temaN`).
 - **Boletín de ejercicios**: `ejercicios/temaN.tex`, con el entorno `ejercicio` (`\begin{ejercicio}{TN.k (título)}`). La solución, por orden de prioridad: `\enapuntes{\cref{...}}`, `\fuenteclase{fecha}`, `\fuenteexamen{...}`, `\fuentepropia`.
 - **Examen resuelto**: la tabla de `ejercicios/examenes.tex` (qué cayó y dónde está la solución).
 - **Práctica**: cuaderno `practicas/practN.ipynb` y su resumen en `practicas/main.tex`; fotos en `practicas/Apuntes papel/`.

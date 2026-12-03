@@ -23,7 +23,8 @@ ARCHIVOS = [
 ]
 # Archivos que no son nodos del mapa pero cuyas cajas se citan desde los apuntes (para resolver \\cref).
 COLORES = {1: "#2f7d6d", 2: "#c0662c", 3: "#4a5bc4", 4: "#9c3f8c", 5: "#b3182b", 6: "#2a7fb8", 7: "#6b6b78"}
-ARCHIVOS_SOLO_REFS = [("ResumenHomotopias", 7, "Resumen")]
+# El material de repaso de cada parte se numera con letras (\\inicioanexos en main.tex): el Resumen es la A.
+ARCHIVOS_SOLO_REFS = [("ResumenHomotopias", "A", "Resumen")]
 TIPOS = {  # entorno -> (nombre, prefijo de etiqueta)
     "teorema": ("Teorema", "thm"),
     "proposicion": ("Proposición", "prop"),
@@ -271,7 +272,7 @@ def urls(carpeta_html):
     """(entorno, número) -> 'pagina.html#id' buscando las cajas en las páginas HTML."""
     destino = {}
     patron = re.compile(r'<div class=["\']tcolorbox (\w+)["\'] id=["\']([^"\']+)["\']>\s*(?:<a [^>]*></a>\s*)?<div class=["\']tcolorbox-title["\']>'
-                        r'\s*(?:<!--[^>]*-->)?\s*<p[^>]*>\s*[^\s<]+\s+([\d.]+):')
+                        r'\s*(?:<!--[^>]*-->)?\s*<p[^>]*>\s*[^\s<]+\s+([\dA-Z.]+):')
     for pagina in sorted(Path(carpeta_html).glob("*.html")):
         for env, ident, num in patron.findall(pagina.read_text(encoding="utf-8")):
             destino.setdefault((env, num), f"{pagina.name}#{ident}")

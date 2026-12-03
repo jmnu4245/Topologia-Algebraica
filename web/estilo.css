@@ -184,3 +184,7 @@ nav.paginas a:hover { text-decoration: underline; }
 /* Todo va en una página: al saltar a un apartado o a una caja, que no quede debajo de la barra fija. */
 .ancla-apartado { display: block; height: 0; }
 [id] { scroll-margin-top: 3.8rem; }
+
+/* Título de cada parte del curso (\parteapuntes): una por examen */
+h1.partHead { margin: 2.5rem 0 1rem; padding: 0.8rem 0; border-bottom: 3px solid var(--linea); text-align: center; }
+h1.partHead .titlemark { display: block; font-size: 0.6em; color: var(--suave); text-transform: uppercase; letter-spacing: 0.08em; }
