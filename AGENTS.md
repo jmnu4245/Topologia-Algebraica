@@ -31,7 +31,7 @@ Los archivos generados (`*.aux`, `*.pdf`, `.web/`, `exportados/`, `.exportar/`) 
   5. `web/index.html`: enlace al tema en la lista de su parte (`apuntes/parteN.html#temaN`).
 - **Boletín de ejercicios**: `ejercicios/temaN.tex`, con el entorno `ejercicio` (`\begin{ejercicio}{TN.k (título)}`). La solución, por orden de prioridad: `\enapuntes{\cref{...}}`, `\fuenteclase{fecha}`, `\fuenteexamen{...}`, `\fuentepropia`.
 - **Examen resuelto**: la tabla de `ejercicios/examenes.tex` (qué cayó y dónde está la solución).
-- **Práctica**: cuaderno `practicas/practN.ipynb` y su resumen en `practicas/main.tex`; fotos en `practicas/Apuntes papel/`.
+- **Práctica**: cuaderno `practicas/practN.ipynb` y su resumen en `practicas/main.tex`; fotos en `practicas/Apuntes papel/`. Añade su enlace en la lista «Prácticas con Singular» de `web/index.html` (abre el cuaderno en [singular-web](https://github.com/jmnu4245/singular-web), Singular en el navegador).
 - **Colaboradores**: `teoria/presentacion.tex`, sección «Coautores» (quien abre un issue útil, con su número).
 
 ## Convenciones de los apuntes
