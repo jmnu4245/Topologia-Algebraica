@@ -622,10 +622,42 @@ que es sobreyectivo: fijado $x_0 \in X$, $\psi(m x_0) = m$ para todo $m \in \mat
 
 \subsection{Relación entre $\pi_1$ y $H_1$}
 
-% REVISAR: en el manuscrito esta parte empieza directamente con "Veamos que phi está bien definido" sin
-% definir phi. Por el contexto (lazos alpha, homotopía relativa a {0,1}, alpha^0 en S_1(X)) se supone que es
-% phi: pi_1(X, x_0) -> H_1(X), [alpha] -> clase de alpha^0, y que alpha^0 es el lazo visto como 1-símplex singular.
-\begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.4]}{hs_pi1_H1}
+\begin{definicion}{Homomorfismo de Hurewicz [C20.4]}{hs_hurewicz_def}
+Sea $X$ un espacio topológico arco-conexo y sea $x_0 \in X$. Para cada lazo $\alpha \in C_{x_0}(X) = \{\alpha \colon I \to X \text{ continua} : \alpha(0) = \alpha(1) = x_0\}$, denotamos por $\alpha^0 \colon \Delta_1 \to X$ el $1$-símplex singular dado por $\alpha^0(x, y) = \alpha(y)$. Como $\partial_1(\alpha^0) = \alpha^0 \circ d_1^0 - \alpha^0 \circ d_1^1 = \alpha^0(0,1) - \alpha^0(1,0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, se tiene $\alpha^0 \in \ker(\partial_1)$. Se define el \emph{homomorfismo de Hurewicz} como la aplicación
+\[ \phi = \phi_{x_0} \colon \pi_1(X, x_0) \longrightarrow H_1(X), \qquad [\alpha] \longmapsto \overline{\alpha^0}, \]
+donde $H_1(X) = \ker(\partial_1)/\operatorname{Im}(\partial_2)$.
+\end{definicion}
+% En el manuscrito (pág. 02b), antes de definir phi se recuerda: H_n({p}), X ~= Y => H_n(X) ~= H_n(Y),
+% X contráctil => H_n(X) = Z (n=0) / 0 (n>=1), X arco-conexo => H_0(X) ~= Z, y S_*(i_0) ~= S_*(i_1).
+% También se escribe por errata en el manuscrito "alpha^0(x,y) = alpha(y)" con "sigma(0,1) - sigma(1,0) = 0 <=> sigma(0,1) = sigma(1,0)".
+
+\begin{teorema}{Teorema de Hurewicz [C20.5] \marcaT}{hs_hurewicz}
+Sea $X$ un espacio arco-conexo y $x_0 \in X$. El homomorfismo de Hurewicz $\phi \colon \pi_1(X, x_0) \to H_1(X)$ (\cref{def:hs_hurewicz_def}) cumple:
+\begin{enumerate}
+    \item $\phi$ está bien definido;
+    \item $\phi$ es un homomorfismo de grupos;
+    \item $\phi$ es sobreyectivo;
+    \item $\ker(\phi) = [\pi_1(X, x_0), \pi_1(X, x_0)]$, el subgrupo conmutador de $\pi_1(X, x_0)$ (\cref{def:svk_conmutador}).
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Los apartados (2), (3) y (4) no se demostraron en clase (se remite a Deo o Hatcher). En \cref{obs:hs_pi1_H1} se esboza (1).
+\end{proof}
+% Recordatorio de clase (pág. 02b): para un grupo G cualquiera, [G, G] es el subgrupo normal generado por los
+% conmutadores {ghg^{-1}h^{-1} : g, h in G} (Clase 14, ap. 7); G/[G, G] es abeliano (el abelianizado de G)
+% y si N es cualquier subgrupo normal con G/N abeliano, entonces [G, G] <= N (obs:svk_abeliano_conmutador).
+
+\begin{corolario}{Abelianizado de $\pi_1$ e isomorfía con $H_1$ [C20.6] \marcaC}{hs_hurewicz_cor}
+Si $X$ es arco-conexo, entonces
+\[ \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong H_1(X). \]
+\end{corolario}
+
+\begin{proof}
+Consecuencia inmediata del \cref{thm:hs_hurewicz} y del primer teorema de isomorfía.
+\end{proof}
+
+\begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.8]}{hs_pi1_H1}
 Sea $x_0 \in X$. A cada lazo $\alpha$ en $x_0$ le asociamos el $1$-símplex singular $\alpha^0 \in \Delta_1(X)$, $\alpha^0(x_0', x_1') = \alpha(x_1')$ (el lazo visto sobre $\Delta_1 \cong I$; con este convenio $\partial_1(\alpha^0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, así que $\alpha^0$ es un $1$-ciclo). Se considera
 \[ \phi \colon \pi_1(X, x_0) \to H_1(X), \qquad [\alpha] \longmapsto \overline{\alpha^0}. \]
 Veamos que $\phi$ está bien definido: si $\alpha \simeq_{\{0,1\}} \alpha'$ (\cref{def:def_homotopia_relativa}), entonces $\alpha^0 - (\alpha')^0 \in \operatorname{Im}(\partial_2)$, es decir, existe $c \in S_2(X)$ con $\partial_2(c) = \alpha^0 - (\alpha')^0$.
@@ -671,3 +703,533 @@ pues $F(1, \cdot)$ y $F(0, \cdot)$ son el mismo $1$-símplex constante $c_{x_0}$
 \end{observacion}
 % REVISAR: la última línea del manuscrito ("... = alpha^0 - (alpha')^0 (Probadlo)") se ha leído como «probadlo»;
 % podría ser «probable». La comprobación es propia, con el convenio alpha^0(x_0,x_1) = alpha(x_1).
+
+\textbf{04/12/2026 (Clase 21)}
+
+\begin{nota}{Fuente de la clase 21}{hs_fuente_c21}
+Esta clase se ha transcrito a partir de apuntes de otra persona (guardados solo en local en \texttt{papel/2026-12-04\_clase21/v2/}, ignorados por git).
+\end{nota}
+
+\begin{observacion}{Repaso de Hurewicz y ejemplo $\mathbb{T}^2 \vee \mathbb{T}^2$ [C21.1]}{hs_repaso_hurewicz_c21}
+Recordemos el \cref{thm:hs_hurewicz}: si $X$ es arco-conexo y $x_0 \in X$, $\phi_{x_0} \colon \pi_1(X, x_0) \to H_1(X)$, $[\alpha] \mapsto \overline{\alpha^0}$, es epimorfismo con $\ker(\phi_{x_0}) = [\pi_1(X, x_0), \pi_1(X, x_0)]$, de modo que
+\[ \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong H_1(X) \]
+(\cref{cor:hs_hurewicz_cor}). En particular, si $\pi_1(X)$ es abeliano, automáticamente $\pi_1(X) \cong H_1(X)$.
+
+\emph{Ejemplo.} Para la suma puntual de dos toros $X = \mathbb{T}^2 \vee \mathbb{T}^2$ (descompuesta en dos abiertos $U, V$ con $U \cap V$ contráctil), se tiene
+\[ \pi_1(X) = \langle a, b, c, d \mid aba^{-1}b^{-1},\; cdc^{-1}d^{-1} \rangle \cong \mathbb{Z}^2 * \mathbb{Z}^2, \]
+que no es abeliano, mientras que
+\[ H_1(X) \cong \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong \mathbb{Z}^2 \times \mathbb{Z}^2 \cong \mathbb{Z}^4. \]
+\end{observacion}
+% REVISAR: el dibujo del ejemplo se parece a un bitoro (dos toros pegados por un punto / figura de ocho de toros), y las relaciones escritas son aba^{-1}b^{-1} y cdc^{-1}d^{-1} por separado (correspondientes a Z^2 * Z^2, no al bitoro T^2 # T^2 cuya relación es el producto).
+
+\begin{observacion}{Homología simplicial [C21.2]}{hs_homologia_simplicial}
+La obtención de los grupos de homología de un espacio es en general una tarea compleja. Sin embargo, existe una caracterización de los grupos $H_n(X)$ en términos de los llamados \emph{complejos simpliciales}. Este punto de vista da lugar a la \emph{homología simplicial}, que puede verse como una «versión combinatoria» de la homología singular.
+\end{observacion}
+
+\begin{teorema}{Homología de las esferas [C21.3] \marcaT}{hs_homologia_esferas}
+Sea $m \in \mathbb{Z}_{\ge 1}$. Entonces
+\[ H_n(S^m) \cong \begin{cases} \mathbb{Z} & \text{si } n = 0 \text{ o } n = m, \\ 0 & \text{si } n \neq 0 \text{ y } n \neq m. \end{cases} \]
+\end{teorema}
+
+\begin{proof}
+No se demostró en clase (puede verse en Hatcher o en Deo): se aplica la homología relativa y el teorema de escisión.
+\end{proof}
+% REVISAR: en el manuscrito el enunciado escribe "H_m(S^m)" en lugar de "H_n(S^m)", aunque luego distingue n = 0, n = m y n != 0, m.
+
+\begin{definicion}{Grado homológico [C21.4]}{hs_grado_homologico_def}
+Sea $n \ge 1$ y sea $f \colon S^n \to S^n$ una aplicación continua. Como $H_n(S^n) \cong \mathbb{Z}$ (\cref{thm:hs_homologia_esferas}), $H_n(f)$ induce un homomorfismo de grupos $\varphi \colon \mathbb{Z} \to \mathbb{Z}$. Todo homomorfismo $\varphi \colon \mathbb{Z} \to \mathbb{Z}$ está totalmente determinado por $d := \varphi(1)$:
+\begin{itemize}
+    \item para $m \ge 1$, $\varphi(m) = \varphi(1 + \stackrel{m}{\cdots} + 1) = m\,\varphi(1)$;
+    \item para $m = 0$, $\varphi(0) = 0 = 0\,\varphi(1)$;
+    \item para $m < 0$, $\varphi(m) = \varphi(-(-m)) = -\varphi(-m) = -(-m)\varphi(1) = m\,\varphi(1)$.
+\end{itemize}
+Así pues, $\operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \cong \mathbb{Z}$ y existe un único entero $d \in \mathbb{Z}$ tal que
+\[ H_n(f)(\bar{c}) = d\,\bar{c}, \qquad \forall \bar{c} \in H_n(S^n). \]
+A este entero $d$ se le llama el \emph{grado homológico} de $f$, denotado $\deg_h(f)$.
+\end{definicion}
+
+\begin{teorema}{Teorema de Hopf [C21.5] \marcaT}{hs_hopf}
+Sean $f, g \colon S^n \to S^n$ continuas (con $n \ge 1$). Entonces:
+\[ f \simeq g \iff \deg_h(f) = \deg_h(g). \]
+\end{teorema}
+
+\begin{proof}
+La implicación ($\implies$) es inmediata por invariancia homotópica de la homología (\cref{thm:hs_homotopas}): $f \simeq g \implies H_n(f) = H_n(g)$, luego $\deg_h(f) = \deg_h(g)$. El recíproco ($\Longleftarrow$) es más complicado y no se demuestra en clase.
+\end{proof}
+
+\begin{teorema}{Teorema de Milnor [C21.6]}{hs_milnor}
+Sea $f \in \mathcal{O}_n$ (es decir, $f \colon U \to \mathbb{C}$ holomorfa en un entorno abierto $U \subseteq \mathbb{C}^n$ de $0$) y supongamos que $f$ tiene una singularidad aislada en el origen $0 \in \mathbb{C}^n$ (es decir, el ideal jacobiano $J(f) = \langle \frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n} \rangle$ tiene codimensión finita en $\mathcal{O}_n$, equivalentemente $0$ es punto aislado del conjunto de soluciones del sistema $\frac{\partial f}{\partial x_1}(x) = \cdots = \frac{\partial f}{\partial x_n}(x) = 0$). Considerando la aplicación gradiente $\nabla f \colon U \to \mathbb{C}^n$, $x \mapsto \left(\frac{\partial f}{\partial x_1}(x), \dots, \frac{\partial f}{\partial x_n}(x)\right)$, y su normalización
+\[ \frac{\nabla f}{\|\nabla f\|} \colon S_\varepsilon^{2n-1} \longrightarrow S_1^{2n-1}, \qquad x \longmapsto \frac{\nabla f(x)}{\|\nabla f(x)\|}, \]
+se cumple que
+\[ \deg_h\!\left(\frac{\nabla f}{\|\nabla f\|}\right) = \mu(f), \]
+donde $\mu(f) = \dim_{\mathbb{C}}(\mathcal{O}_n / J(f))$ es el \emph{número de Milnor} de $f$.
+\end{teorema}
+
+\begin{proposicion}{Propiedades del grado homológico [C21.7] \marcaP}{hs_prop_grado_h}
+Para aplicaciones continuas entre esferas $S^n$ ($n \ge 1$) se cumplen:
+\begin{enumerate}
+    \item $\deg_h(1_{S^n}) = 1$.
+    \item Si $f \colon S^n \to S^n$ no es sobreyectiva, entonces $\deg_h(f) = 0$.
+    \item Si $f, g \colon S^n \to S^n$, entonces $\deg_h(g \circ f) = \deg_h(g)\cdot\deg_h(f)$.
+    \item Si $f \colon S^n \to S^n$ es una equivalencia homotópica, entonces $\deg_h(f) \in \{-1, 1\}$.
+    \item Para la reflexión $f \colon \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}$ dada por $(x_1, x_2, \dots, x_{n+1}) \mapsto (-x_1, x_2, \dots, x_{n+1})$, se cumple $\deg_h(f|_{S^n}) = -1$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+\begin{enumerate}
+    \item Por funtorialidad (\cref{thm:hs_funtorial}), $H_n(1_{S^n}) = 1_{H_n(S^n)} = 1_{\mathbb{Z}}$, luego $\deg_h(1_{S^n}) = 1$.
+    \item Si $f$ no es sobreyectiva, existe $x_0 \in S^n \setminus f(S^n)$. Consideremos $\tilde{f} \colon S^n \to S^n \setminus \{x_0\}$, $x \mapsto f(x)$, y la inclusión $i \colon S^n \setminus \{x_0\} \hookrightarrow S^n$, de modo que $f = i \circ \tilde{f}$. Aplicando el funtor $H_n$:
+    \begin{center}
+    \begin{tikzcd}
+    S^n \arrow[rr, "f"] \arrow[dr, "\tilde{f}"'] & & S^n \\
+     & S^n \setminus \{x_0\} \arrow[ur, "i"'] &
+    \end{tikzcd}
+    \qquad $\leadsto$ \qquad
+    \begin{tikzcd}
+    H_n(S^n) \arrow[rr, "H_n(f)"] \arrow[dr, "H_n(\tilde{f})"'] & & H_n(S^n) \\
+     & H_n(S^n \setminus \{x_0\}) = 0 \arrow[ur, "H_n(i)"'] &
+    \end{tikzcd}
+    \end{center}
+    Como $S^n \setminus \{x_0\} \cong \mathbb{R}^n$ es contráctil y $n \ge 1$, $H_n(S^n \setminus \{x_0\}) = 0$ (\cref{cor:hs_contractil}). Así, $H_n(f) = H_n(i) \circ H_n(\tilde{f}) = 0$, luego $H_n(f)(\bar{c}) = 0 = 0\cdot\bar{c}$ y $\deg_h(f) = 0$.
+    \item Sean $d = \deg_h(g)$ y $e = \deg_h(f)$, de modo que $H_n(f)(\bar{c}) = e\,\bar{c}$ y $H_n(g)(\bar{c}) = d\,\bar{c}$ para todo $\bar{c} \in H_n(S^n)$. Por funtorialidad,
+    \[ H_n(g \circ f)(\bar{c}) = \big(H_n(g) \circ H_n(f)\big)(\bar{c}) = H_n(g)(e\,\bar{c}) = e\,H_n(g)(\bar{c}) = ed\,\bar{c}, \qquad \forall \bar{c} \in H_n(S^n), \]
+    luego $\deg_h(g \circ f) = \deg_h(g)\cdot\deg_h(f)$.
+    \item Si $f \colon S^n \to S^n$ es equivalencia homotópica, existe $g \colon S^n \to S^n$ continua con $f \circ g \simeq 1_{S^n}$ y $g \circ f \simeq 1_{S^n}$. Por (1), (3) y el \cref{thm:hs_hopf},
+    \[ \deg_h(f)\cdot\deg_h(g) = \deg_h(f \circ g) = \deg_h(1_{S^n}) = 1. \]
+    Como $\deg_h(f), \deg_h(g) \in \mathbb{Z}$, necesariamente $\deg_h(f) \in \{-1, 1\}$.
+    \item Se puede probar (véase Hatcher); no se demostró en clase. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corolario}{Grado de la aplicación antipodal [C21.8]}{hs_grado_antipodal}
+Para todo $n \ge 1$,
+\[ \deg_h(-1_{S^n}) = (-1)^{n+1}. \]
+\end{corolario}
+
+\begin{proof}
+La aplicación antipodal $-1_{S^n}$ es la composición de las $n+1$ reflexiones que cambian el signo de cada coordenada $x_1, \dots, x_{n+1}$. Por los apartados (3) y (5) de la \cref{prop:hs_prop_grado_h}, $\deg_h(-1_{S^n}) = (-1)^{n+1}$.
+\end{proof}
+
+\begin{teorema}{Campos tangentes no nulos en $S^n$ [C21.9] \marcaT}{hs_bola_peluda}
+Sea $n \ge 1$. Existe un campo de vectores tangente a $S^n$ continuo y no nulo en todos los puntos si y solo si $n$ es impar.
+\end{teorema}
+
+\begin{proof}
+($\implies$) Por reducción al absurdo, supongamos que existe $\sigma \colon S^n \to \mathbb{R}^{n+1}$ continua tal que $\sigma(x) \neq 0$ y $\sigma(x) \cdot x = 0$ (producto escalar) para todo $x \in S^n$. Sin pérdida de generalidad podemos suponer $\|\sigma(x)\| = 1$ para todo $x \in S^n$ (dividiendo por $\|\sigma(x)\|$). Definimos la aplicación continua
+\[ F \colon S^n \times I \longrightarrow S^n, \qquad F(x, t) = \cos(t\pi)\,x + \sin(t\pi)\,\sigma(x). \]
+(Como $\|x\| = \|\sigma(x)\| = 1$ y $x \cdot \sigma(x) = 0$, se cumple $\|F(x,t)\|^2 = \cos^2(t\pi) + \sin^2(t\pi) = 1$, así que $F(x,t) \in S^n$.) Puesto que $F_0(x) = x$ y $F_1(x) = -x$, $F$ es una homotopía $1_{S^n} \simeq -1_{S^n}$. Por el \cref{thm:hs_hopf}, la \cref{prop:hs_prop_grado_h} y el \cref{cor:hs_grado_antipodal},
+\[ 1 = \deg_h(1_{S^n}) = \deg_h(-1_{S^n}) = (-1)^{n+1}, \]
+de donde $n + 1$ es par, es decir, $n$ es impar.
+
+($\Longleftarrow$) Si $n$ es impar, entonces $n = 2k - 1$ para algún $k \ge 1$ (luego $n + 1 = 2k$). La aplicación continua
+\[ \sigma \colon S^n \longrightarrow \mathbb{R}^{n+1}, \qquad (x_1, x_2, \dots, x_{2k-1}, x_{2k}) \longmapsto (-x_2, x_1, \dots, -x_{2k}, x_{2k-1}), \]
+verifica $\sigma(x) \cdot x = 0$ y $\|\sigma(x)\| = \|x\| = 1 \neq 0$ para todo $x \in S^n$, así que es un campo de vectores tangente a $S^n$, continuo y no nulo en ningún punto.
+\end{proof}
+% REVISAR: en la página 3, la flecha de sigma aparece con un tachón "sigma: S^n -> [tachado] -> R^{n+1}".
+
+\textbf{11/12/2026 (Clase 22)}
+
+\subsection{Grado homológico y aplicaciones}
+
+\begin{observacion}{Homología de las esferas y grado homológico [C22.1]}{hs_grado_homologico}
+Para la esfera $n$-dimensional $S^n = \{x \in \mathbb{R}^{n+1} : \|x\| = 1\}$ se tiene (mediante homología relativa y la sucesión exacta de Mayer-Vietoris, aún por ver):
+\[ H_k(S^n) \cong \begin{cases} \mathbb{Z} & \text{si } k \in \{0, n\}, \\ 0 & \text{en caso contrario.} \end{cases} \]
+Sea $f \colon S^n \to S^n$ una aplicación continua, con $n \geq 1$. El homomorfismo inducido
+\[ H_n(f) \colon H_n(S^n) \longrightarrow H_n(S^n) \]
+es un homomorfismo $\mathbb{Z} \to \mathbb{Z}$, por lo que necesariamente es de la forma $1 \mapsto d$ para cierto entero $d \in \mathbb{Z}$; es decir, existe un único $d \in \mathbb{Z}$ tal que
+\[ H_n(f)(\bar{c}) = d \cdot \bar{c}, \qquad \forall \bar{c} \in H_n(S^n). \]
+A este entero $d$ se le llama el \emph{grado homológico} de $f$ y se denota $\deg_h(f)$.
+
+\emph{Motivación (singularidades aisladas).} Si $f \in \mathcal{O}_n$ tiene una singularidad aislada en $0$ (es decir, $0$ es un punto aislado del conjunto de raíces del sistema $\frac{\partial f}{\partial x_1} = \cdots = \frac{\partial f}{\partial x_n} = 0$, equivalentemente el ideal jacobiano $J(f) = \langle \frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n} \rangle$ tiene codimensión finita, o $\sqrt{J(f)} = \langle x_1, \dots, x_n \rangle$), la aplicación
+\[ \frac{\nabla f}{\|\nabla f\|} \colon S_\varepsilon^{2n-1} \longrightarrow S_1^{2n-1}, \qquad z \longmapsto \frac{\nabla f(z)}{\|\nabla f(z)\|}, \]
+donde $\nabla f = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right)$ y $S_\varepsilon^{2n-1} \subseteq \mathbb{C}^n = \mathbb{R}^{2n}$, verifica
+\[ \deg_h\!\left(\frac{\nabla f}{\|\nabla f\|}\right) = \mu(f) = \dim_{\mathbb{C}} \frac{\mathcal{O}_n}{J(f)}, \]
+lo que tiende un puente entre la topología y el álgebra conmutativa.
+\end{observacion}
+% REVISAR: en el manuscrito junto al esbozo de S^{2n-1} <= R^{2n} aparece una anotación corta que parece "Z^{n+1} <= R^{2n}" (posiblemente errata de S^{2n-1} o similar).
+
+\begin{observacion}{Conexión entre $\deg$ y $\deg_h$: construcción de $\widehat{\alpha}$ [C22.2]}{hs_alpha_hat}
+Fijemos $x_0 \in S^1$ y denotemos por $\deg$ el grado en $x_0$ (\cref{def:def_grado_x0}),
+\[ \deg \colon \pi_1(S^1, x_0) \longrightarrow \mathbb{Z}, \qquad [\alpha] \longmapsto \widetilde{\alpha}(1) - \widetilde{\alpha}(0), \]
+donde $\widetilde{\alpha} \colon I \to \mathbb{R}$ es cualquier elevación de $\alpha$ por $p \colon \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$. Dado un lazo $\alpha \in C_{x_0}(S^1)$ (es decir, $\alpha \colon I \to S^1$ continua con $\alpha(0) = \alpha(1) = x_0$), sea $q \colon I \to S^1$, $q(t) = e^{2\pi i t}$. Buscamos una aplicación continua $\widehat{\alpha} \colon S^1 \to S^1$ que cierre el diagrama:
+\begin{center}
+\begin{tikzcd}
+I \arrow[r, "\alpha"] \arrow[d, "q"'] & S^1 \\
+S^1 \arrow[ur, "\widehat{\alpha}"'] &
+\end{tikzcd}
+\end{center}
+La condición $\widehat{\alpha} \circ q = \alpha$ equivale a $\widehat{\alpha}(e^{2\pi i t}) = \alpha(t)$ para todo $t \in I$. Para cada $z \in S^1$, si $z = q(t)$ con $t \in I$, definimos $\widehat{\alpha}(z) = \alpha(t)$. Esta aplicación está bien definida porque $\alpha(0) = \alpha(1)$, y es la única aplicación $S^1 \to S^1$ tal que $\widehat{\alpha} \circ q = \alpha$.
+
+Para ver que $\widehat{\alpha}$ es continua, podemos usar la rama del logaritmo $\log_\alpha(z) = \log|z| + i \arg_\alpha(z)$ en $\mathbb{C} \setminus H_\alpha$ (donde $\arg_\alpha(z) \in (\alpha - \pi, \alpha + \pi)$ y $H_\alpha$ es la semirrecta de ángulo $\alpha - \pi$). En particular, con $\log_\pi \colon \mathbb{C} \setminus (-\infty, 0] \to \mathbb{C}$ (aunque en el dibujo del manuscrito se toma el corte en la semirrecta positiva para $z \neq 1$), si $z = e^{2\pi i t}$ se tiene $\log_\pi(z) = 2\pi i t$, luego $t = \frac{\log_\pi(z)}{2\pi i}$, y
+\[ \widehat{\alpha}(z) = \begin{cases} \alpha\!\left(\dfrac{\log_\pi(z)}{2\pi i}\right) & \text{si } z \neq 1, \\[2ex] x_0 & \text{si } z = 1. \end{cases} \]
+Como $\alpha(0) = \alpha(1) = x_0$, los límites laterales cuando $z \to 1$ coinciden con $x_0$, luego $\widehat{\alpha}$ es continua.
+\end{observacion}
+% REVISAR: en el manuscrito se escribe "log_pi(e^{2 pi i t}) = 2 pi t" (falta la "i" en el lado derecho, luego sí divide por "2 pi i" correctamente) y se usa el nombre log_pi aunque para evitar el salto en z = 1 la rama ha de tomar argumento en (0, 2pi), no en (0, 2pi) U ... (es decir, alpha = pi da arg en (0, 2pi), con corte en H_pi = [0, +infty), lo cual sí coincide!).
+
+\begin{definicion}{Identificación [C22.3]}{hs_identificacion}
+Alternativamente, la continuidad de $\widehat{\alpha}$ se obtiene mediante el concepto de identificación. Una aplicación continua y sobreyectiva $f \colon X \to Y$ se dice una \emph{identificación} (o aplicación cociente) cuando la topología en $Y$ es
+\[ \tau_Y = \{U \subseteq Y : f^{-1}(U) \text{ es abierto en } X\}. \]
+\end{definicion}
+
+\begin{teorema}{Condición suficiente para ser identificación [C22.4]}{hs_compacto_hausdorff}
+Sea $f \colon X \to Y$ continua y sobreyectiva. Si $X$ es compacto e $Y$ es Hausdorff, entonces $f$ es una identificación.
+\end{teorema}
+
+\begin{teorema}{Continuidad mediante una identificación [C22.5]}{hs_cont_identificacion}
+Sea $f \colon X \to Y$ una identificación y sea $g \colon Y \to Z$ cualquier aplicación. Entonces:
+\[ g \text{ es continua} \iff g \circ f \text{ es continua}. \]
+\end{teorema}
+% En clase ambos teoremas se enuncian como resultados conocidos (sin demostración).
+% Aplicados a q: I -> S^1 (I compacto, S^1 Hausdorff), q es identificación, y como \widehat{alpha} o q = alpha es continua, \widehat{alpha} lo es.
+
+\begin{teorema}{Igualdad de grados en $S^1$ [C22.6] \marcaT}{hs_deg_eq_degh}
+Sea $\alpha \in C_{x_0}(S^1)$ y sea $\widehat{\alpha} \colon S^1 \to S^1$ la aplicación continua inducida por $\alpha$ tal que $\widehat{\alpha} \circ q = \alpha$ (\cref{obs:hs_alpha_hat}). Entonces
+\[ \deg(\alpha) = \deg_h(\widehat{\alpha}), \]
+es decir, el grado homotópico de $\alpha$ coincide con el grado homológico de $\widehat{\alpha}$.
+\end{teorema}
+
+\begin{proof}
+Recordemos el homomorfismo de Hurewicz $\phi_{x_0} \colon \pi_1(X, x_0) \to H_1(X)$ dado por $\phi_{x_0}([\alpha]) = \overline{\alpha^0}$, donde $\alpha^0 \colon \Delta_1 \to X$ es $\alpha^0(x, y) = \alpha(y)$ (\cref{def:hs_hurewicz_def}), con $\ker(\phi_{x_0}) = [\pi_1(X, x_0), \pi_1(X, x_0)]$ (\cref{thm:hs_hurewicz}). Aplicaremos este homomorfismo al caso $X = S^1$.
+
+Como $\widehat{\alpha}(1) = x_0$, tenemos el diagrama conmutativo:
+\begin{center}
+\begin{tikzcd}[column sep=large]
+\pi_1(S^1, 1) \arrow[r, "(\widehat{\alpha})_*"] \arrow[d, "\phi_1"'] & \pi_1(S^1, x_0) \arrow[d, "\phi_{x_0}"] \\
+H_1(S^1) \arrow[r, "H_1(\widehat{\alpha})"'] & H_1(S^1)
+\end{tikzcd}
+\end{center}
+Comprobemos que conmuta. Para cualquier $[\gamma] \in \pi_1(S^1, 1)$ (con $\gamma \in C_1(S^1)$):
+\begin{align*}
+\phi_{x_0}\big((\widehat{\alpha})_*([\gamma])\big) &= \phi_{x_0}\big([\widehat{\alpha} \circ \gamma]\big) = \overline{(\widehat{\alpha} \circ \gamma)^0}, \\
+H_1(\widehat{\alpha})\big(\phi_1([\gamma])\big) &= H_1(\widehat{\alpha})\big(\overline{\gamma^0}\big) = \overline{\widehat{\alpha} \circ \gamma^0},
+\end{align*}
+y para todo $(x, y) \in \Delta_1$, $(\widehat{\alpha} \circ \gamma)^0(x, y) = \widehat{\alpha}(\gamma(y)) = \widehat{\alpha}(\gamma^0(x, y)) = (\widehat{\alpha} \circ \gamma^0)(x, y)$.
+
+Sea ahora $\gamma \colon I \to S^1$ el lazo de $C_1(S^1)$ dado por $\gamma(t) = e^{2\pi i t}$ para todo $t \in I$ (es decir, $\gamma = q$), y sea $d = \deg_h(\widehat{\alpha})$, de modo que $H_1(\widehat{\alpha})(\bar{c}) = d \cdot \bar{c}$ para todo $\bar{c} \in H_1(S^1)$. Por la conmutatividad del diagrama,
+\[ \overline{(\widehat{\alpha} \circ \gamma)^0} = \big(\phi_{x_0} \circ (\widehat{\alpha})_*\big)([\gamma]) = \big(H_1(\widehat{\alpha}) \circ \phi_1\big)([\gamma]) = H_1(\widehat{\alpha})\big(\overline{\gamma^0}\big) = d\,\overline{\gamma^0}. \]
+Puesto que $\gamma = q$, se tiene $\widehat{\alpha} \circ q = \alpha$, y por tanto
+\[ \overline{\alpha^0} = d\,\overline{\gamma^0}. \]
+
+Consideremos ahora el lazo $\beta = x_0 \cdot \gamma \colon I \to S^1$, que pertenece a $C_{x_0}(S^1)$, y la rotación $f_{x_0} \colon S^1 \to S^1$ dada por $f_{x_0}(z) = x_0 \cdot z$. Escribiendo $x_0 = e^{2\pi i \theta_0}$ con $\theta_0 \in [0, 1]$, la aplicación continua
+\[ F \colon S^1 \times I \longrightarrow S^1, \qquad F(z, t) = z \cdot e^{2\pi i t \theta_0}, \]
+satisface $F_0 = 1_{S^1}$ y $F_1 = f_{x_0}$, por lo que $1_{S^1} \simeq f_{x_0}$. Por invariancia homotópica (\cref{thm:hs_homotopas}), $H_1(1_{S^1}) = H_1(f_{x_0})$. Evaluando en $\overline{\gamma^0}$ obtenemos
+\[ \overline{\gamma^0} = H_1(1_{S^1})\big(\overline{\gamma^0}\big) = H_1(f_{x_0})\big(\overline{\gamma^0}\big) = \overline{f_{x_0} \circ \gamma^0} = \overline{(x_0 \gamma)^0}. \]
+Combinando ambas igualdades,
+\[ \phi_{x_0}([\alpha]) = \overline{\alpha^0} = d\,\overline{\gamma^0} = d\,\overline{(x_0 \gamma)^0} = \phi_{x_0}\big([d\,x_0 \gamma]\big), \]
+donde $d\,x_0\gamma$ denota en notación aditiva (en el grupo abeliano $\pi_1(S^1, x_0)$) el producto $x_0\gamma * \cdots * x_0\gamma$ repetido $d$ veces (o su inverso si $d < 0$).
+
+Como $\pi_1(S^1, x_0) \cong \mathbb{Z}$ es abeliano, su subgrupo conmutador es trivial, así que por el \cref{thm:hs_hurewicz} el homomorfismo $\phi_{x_0} \colon \pi_1(S^1, x_0) \to H_1(S^1)$ es un isomorfismo. De $\phi_{x_0}([\alpha]) = \phi_{x_0}([d\,x_0\gamma])$ se deduce entonces
+\[ [\alpha] = [d\,x_0\gamma] \quad \text{en } \pi_1(S^1, x_0). \]
+Por tanto, usando que el grado es un homomorfismo de grupos (\cref{obs:obs_grado_clase}),
+\[ \deg(\alpha) = \deg(d\,x_0\gamma) = d \cdot \deg(x_0\gamma). \]
+Finalmente, como $(x_0 \cdot \gamma)(t) = e^{2\pi i \theta_0} e^{2\pi i t} = e^{2\pi i (t + \theta_0)}$, una elevación de $x_0 \cdot \gamma$ por $p(t) = e^{2\pi i t}$ es $\widetilde{x_0\gamma}(t) = t + \theta_0$. En consecuencia,
+\[ \deg(x_0\gamma) = \widetilde{x_0\gamma}(1) - \widetilde{x_0\gamma}(0) = (1 + \theta_0) - \theta_0 = 1, \]
+y concluimos que $\deg(\alpha) = d = \deg_h(\widehat{\alpha})$.
+\end{proof}
+
+\begin{teorema}{No retracto en dimensión arbitraria [C22.7] \marcaT}{hs_no_retracto}
+Sea $n \geq 2$. Entonces $S^{n-1}$ no es un retracto (\cref{def:def_retracto}) del disco $D^n = \{x \in \mathbb{R}^n : \|x\| \leq 1\}$.
+\end{teorema}
+
+\begin{proof}
+Recordemos que $r \colon X \to A$ ($A \subseteq X$) es una retracción cuando es continua y $r|_A = 1_A$, y $A$ es un retracto de $X$ si existe una retracción $r \colon X \to A$.
+
+Supongamos por reducción al absurdo que $S^{n-1}$ es retracto de $D^n$. Existe entonces una aplicación continua $r \colon D^n \to S^{n-1}$ tal que $r|_{S^{n-1}} = 1_{S^{n-1}}$. Llamando $i \colon S^{n-1} \hookrightarrow D^n$ a la inclusión, se cumple $r \circ i = 1_{S^{n-1}}$. Aplicando el funtor $H_{n-1}$ (\cref{thm:hs_funtorial}):
+\begin{center}
+\begin{tikzcd}
+S^{n-1} \arrow[rr, "1_{S^{n-1}}"] \arrow[dr, "i"'] & & S^{n-1} \\
+ & D^n \arrow[ur, "r"'] &
+\end{tikzcd}
+\qquad $\leadsto$ \qquad
+\begin{tikzcd}
+H_{n-1}(S^{n-1}) \arrow[rr, "1_{H_{n-1}(S^{n-1})}"] \arrow[dr, "H_{n-1}(i)"'] & & H_{n-1}(S^{n-1}) \\
+ & H_{n-1}(D^n) = 0 \arrow[ur, "H_{n-1}(r)"'] &
+\end{tikzcd}
+\end{center}
+Dado que $D^n$ es contráctil y $n - 1 \geq 1$, por el \cref{cor:hs_contractil} se tiene $H_{n-1}(D^n) = 0$. En cambio, $H_{n-1}(S^{n-1}) \cong \mathbb{Z}$ (\cref{obs:hs_grado_homologico}). Así, la aplicación identidad $1_{H_{n-1}(S^{n-1})}$ de $\mathbb{Z}$ en $\mathbb{Z}$ factoriza a través del grupo trivial $0$, por lo que tendría que ser la aplicación nula. Contradicción.
+\end{proof}
+% REVISAR: en el manuscrito al lado de la demostración aparece escrito "H_k(S^n) = Z (k in {0,1}) / 0 (k not in {0,1}), n>=2 (n-1>=1)"; es errata clara por k in {0, n}.
+
+\begin{teorema}{Punto fijo de Brouwer en dimensión arbitraria [C22.8] \marcaT}{hs_brouwer}
+Sea $n \geq 2$ y sea $f \colon D^n \to D^n$ una aplicación continua. Entonces existe $p \in D^n$ tal que $f(p) = p$.
+\end{teorema}
+
+\begin{proof}
+Por reducción al absurdo, supongamos que $f(x) \neq x$ para todo $x \in D^n$, es decir, $x - f(x) \neq 0$ para todo $x \in D^n$. Para cada $x \in D^n$, consideramos la semirrecta que parte de $f(x)$ en dirección hacia $x$:
+\[ r_x(\lambda) = f(x) + \lambda\big(x - f(x)\big), \qquad \lambda \in [0, +\infty). \]
+Definimos $\rho \colon D^n \to S^{n-1} = \partial D^n$ asignando a cada $x \in D^n$ el único punto de intersección de la semirrecta $r_x$ con la esfera $S^{n-1}$. Claramente $\rho|_{S^{n-1}} = 1_{S^{n-1}}$, y la continuidad de $\rho$ queda como ejercicio (se prueba como en el caso $n = 2$, \cref{thm:teo_brouwer}). Por tanto $\rho$ sería una retracción de $D^n$ sobre $S^{n-1}$, en contradicción con el \cref{thm:hs_no_retracto}.
+\end{proof}
+
+\textbf{16/12/2026 (Clase 23)}
+
+\subsection{Homología por arco-componentes}
+
+\begin{proposicion}{Homología de un espacio por arco-componentes [C23.1] \marcaE}{hs_arcocomponentes}
+Sea $X$ un espacio topológico y sea $\{X_\lambda\}_{\lambda \in \Lambda} = \pi_0(X)$ (\cref{def:def_pi0}) el conjunto de las arco-componentes de $X$. Para todo $n \in \mathbb{Z}_{\ge 0}$,
+\[ H_n(X) \cong \bigoplus_{\lambda \in \Lambda} H_n(X_\lambda). \]
+\end{proposicion}
+
+\begin{proof}
+Por definición (\cref{def:hs_homologia}, \cref{thm:hs_dd0}), para cada $n \in \mathbb{Z}_{\ge 0}$ se tiene
+\[ S_{n+1}(X) \xrightarrow{\partial_{n+1}} S_n(X) \xrightarrow{\partial_n} S_{n-1}(X), \qquad H_n(X) = \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})}, \]
+y análogamente, para cada arco-componente $X_\lambda \in \pi_0(X)$,
+\[ S_{n+1}(X_\lambda) \xrightarrow{\partial_{n+1}^\lambda} S_n(X_\lambda) \xrightarrow{\partial_n^\lambda} S_{n-1}(X_\lambda), \qquad H_n(X_\lambda) = \frac{\ker(\partial_n^\lambda)}{\operatorname{Im}(\partial_{n+1}^\lambda)}. \]
+Si probamos que
+\[ \ker(\partial_n) = \bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda) \qquad \text{y} \qquad \operatorname{Im}(\partial_{n+1}) = \bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda), \]
+entonces, aplicando el lema algebraico que probamos a continuación, obtendremos
+\[ H_n(X) = \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})} = \frac{\bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda)}{\bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda)} \cong \bigoplus_{\lambda \in \Lambda} \frac{\ker(\partial_n^\lambda)}{\operatorname{Im}(\partial_{n+1}^\lambda)} = \bigoplus_{\lambda \in \Lambda} H_n(X_\lambda). \]
+
+\emph{Lema algebraico auxiliar.} Dada una familia $\{G_\lambda\}_{\lambda \in \Lambda}$ de grupos abelianos y una familia de subgrupos $H_\lambda \le G_\lambda$, se cumple
+\[ \frac{\bigoplus_{\lambda \in \Lambda} G_\lambda}{\bigoplus_{\lambda \in \Lambda} H_\lambda} \cong \bigoplus_{\lambda \in \Lambda} \frac{G_\lambda}{H_\lambda}. \]
+En efecto, definimos
+\[ \Psi \colon \bigoplus_{\lambda \in \Lambda} G_\lambda \longrightarrow \bigoplus_{\lambda \in \Lambda} \frac{G_\lambda}{H_\lambda}, \qquad (g_\lambda)_{\lambda \in \Lambda} \longmapsto ([g_\lambda])_{\lambda \in \Lambda}. \]
+Claramente $\Psi$ es un homomorfismo de grupos sobreyectivo y su núcleo es
+\[ \ker(\Psi) = \big\{(g_\lambda)_{\lambda \in \Lambda} : [g_\lambda] = 0 \;\forall \lambda \in \Lambda\big\} = \big\{(g_\lambda)_{\lambda \in \Lambda} : g_\lambda \in H_\lambda \;\forall \lambda \in \Lambda\big\} = \bigoplus_{\lambda \in \Lambda} H_\lambda. \]
+Por el primer teorema de isomorfía se sigue el isomorfismo buscado.
+
+\emph{Descomposición de cadenas y fronteras.} Recordemos que $S_n(X)$ es el grupo abeliano libre generado por $\Delta_n(X)$ (\cref{def:hs_cadenas}, \cref{def:hs_simplices_singulares}). Como el $n$-símplex estándar $\Delta_n$ es arco-conexo y cada $\sigma \in \Delta_n(X)$ es continua, $\sigma(\Delta_n)$ es arco-conexo, de modo que existe un único $\lambda \in \Lambda$ tal que $\operatorname{Im}(\sigma) \subseteq X_\lambda$. Por tanto,
+\[ \Delta_n(X) = \bigsqcup_{\lambda \in \Lambda} \Delta_n(X_\lambda), \]
+y como consecuencia se tiene
+\[ S_n(X) = \bigoplus_{\lambda \in \Lambda} S_n(X_\lambda). \]
+Por definición del operador frontera (\cref{def:hs_frontera}), para todo $\sigma \in \Delta_n(X)$ es $\partial_n(\sigma) = \sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)$ (y para $\sigma \in \Delta_{n+1}(X)$ es $\partial_{n+1}(\sigma) = \sum_{i=0}^{n+1} (-1)^i (\sigma \circ d_{n+1}^i)$). Si $\tau \in \Delta_n(X_\lambda)$ (es decir, $\tau \colon \Delta_n \to X_\lambda$), cada cara $\tau \circ d_n^i$ toma valores en $X_\lambda$, luego $\partial_n(\tau) \in S_{n-1}(X_\lambda)$ (y análogamente $\partial_{n+1}(\tau) \in S_n(X_\lambda)$ para $\tau \in \Delta_{n+1}(X_\lambda)$). En definitiva,
+\[ \partial_n^\lambda = \partial_n|_{S_n(X_\lambda)}. \]
+Así pues, $\partial_n$ actúa componente a componente sobre $\bigoplus_{\lambda \in \Lambda} S_n(X_\lambda)$: para $c = \sum_{\lambda \in \Lambda} c_\lambda$ (con $c_\lambda \in S_n(X_\lambda)$, casi todos nulos), se tiene $\partial_n(c) = \sum_{\lambda \in \Lambda} \partial_n^\lambda(c_\lambda) = 0$ si y solo si $\partial_n^\lambda(c_\lambda) = 0$ para todo $\lambda \in \Lambda$. De aquí se sigue directamente que $\ker(\partial_n) = \bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda)$ e $\operatorname{Im}(\partial_{n+1}) = \bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda)$.
+\end{proof}
+% REVISAR: en el manuscrito (pág. 02) se escribe "Si \tau \in \Delta_{n+1}(X_\lambda), \tau: \Delta_n -> X_\lambda, \partial_n(\tau) \in S_{n+1}(X_\lambda)" (lapsus de índices entre n, n+1 y n-1); corregido a \tau \in \Delta_n(X_\lambda) => \partial_n(\tau) \in S_{n-1}(X_\lambda).
+
+\begin{corolario}{Grupo $H_0$ de un espacio arbitrario [C23.2] \marcaC}{hs_H0_general}
+Para un espacio topológico $X$ cualquiera (no necesariamente arco-conexo) con conjunto de arco-componentes $\{X_\lambda\}_{\lambda \in \Lambda} = \pi_0(X)$, se tiene
+\[ H_0(X) \cong \bigoplus_{\lambda \in \Lambda} \mathbb{Z}, \]
+es decir, tantas copias de $\mathbb{Z}$ como arco-componentes tiene $X$.
+\end{corolario}
+
+\begin{proof}
+Consecuencia inmediata de la \cref{prop:hs_arcocomponentes} para $n = 0$ y del \cref{thm:hs_H0} aplicado a cada arco-componente $X_\lambda$.
+\end{proof}
+
+\subsection{Sucesión exacta de Mayer-Vietoris}
+
+\begin{definicion}{Sucesión exacta de grupos abelianos [C23.3] \marcaC}{hs_sucesion_exacta}
+Consideremos un diagrama (o \emph{sucesión}) de grupos abelianos:
+\[ \cdots \longrightarrow G_n \xrightarrow{\varphi_n} G_{n-1} \xrightarrow{\varphi_{n-1}} \cdots \longrightarrow G_1 \xrightarrow{\varphi_1} G_0 \xrightarrow{\varphi_0} 0 \qquad (*) \]
+Diremos que la sucesión $(*)$ es \emph{exacta} cuando
+\[ \operatorname{Im}(\varphi_{n+1}) = \ker(\varphi_n), \qquad \text{para todo } n \ge 0. \]
+Esta condición no solo indica que $(*)$ es un complejo de cadenas (\cref{def:hs_complejo}, pues $\varphi_n \circ \varphi_{n+1} = 0$), sino que además la homología de dicho complejo es cero: $\ker(\varphi_n)/\operatorname{Im}(\varphi_{n+1}) = 0$ para todo $n \ge 0$.
+\end{definicion}
+% REVISAR: en el manuscrito (pág. 02) la condición subrayada aparece como "Im(\varphi_n) = ker(\varphi_{n+1}), para todo n >= 1" (índices intercambiados respecto al diagrama G_n ->^{\varphi_n} G_{n-1} y a la línea siguiente "ker(\varphi_n)/Im(\varphi_{n+1}) = 0, \forall n >= 0"); se ha corregido a Im(\varphi_{n+1}) = ker(\varphi_n) para todo n >= 0.
+
+\begin{teorema}{Sucesión exacta de Mayer-Vietoris [C23.4] \marcaT}{hs_mayer_vietoris_teo}
+Sea $X$ un espacio topológico y sean $U, V$ abiertos de $X$ tales que $X = U \cup V$. Entonces existe una sucesión exacta larga (\cref{def:hs_sucesion_exacta}):
+\begin{align*}
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \longrightarrow \cdots \\
+\cdots \longrightarrow H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0,
+\end{align*}
+donde:
+\begin{itemize}
+    \item si $i \colon U \cap V \hookrightarrow U$ y $j \colon U \cap V \hookrightarrow V$ son las inclusiones, con homomorfismos inducidos $H_n(i) \colon H_n(U \cap V) \to H_n(U)$ y $H_n(j) \colon H_n(U \cap V) \to H_n(V)$ (\cref{def:hs_Hn_f}), entonces
+    \[ \varphi_n \colon H_n(U \cap V) \longrightarrow H_n(U) \oplus H_n(V), \qquad \bar{c} \longmapsto \big(H_n(i)(\bar{c}),\, H_n(j)(\bar{c})\big); \]
+    \item si $k \colon U \hookrightarrow X$ y $l \colon V \hookrightarrow X$ son las inclusiones, con homomorfismos inducidos $H_n(k) \colon H_n(U) \to H_n(X)$ y $H_n(l) \colon H_n(V) \to H_n(X)$, entonces
+    \[ \psi_n \colon H_n(U) \oplus H_n(V) \longrightarrow H_n(X), \qquad (\bar{c}, \bar{d}) \longmapsto H_n(k)(\bar{c}) - H_n(l)(\bar{d}); \]
+    \item los homomorfismos $c_n \colon H_n(X) \to H_{n-1}(U \cap V)$ se denominan \emph{homomorfismos conectores} (su construcción y la demostración del teorema no se ven en clase; pueden consultarse en Hatcher, Deo, Vick o Munkres).
+\end{itemize}
+\end{teorema}
+
+\begin{proposicion}{Lema sobre cocientes de $\mathbb{Z} \oplus \mathbb{Z}$ [C23.5] \marcaE}{hs_lema_Z2}
+Sea $H$ un subgrupo de $\mathbb{Z} \oplus \mathbb{Z}$ tal que $(\mathbb{Z} \oplus \mathbb{Z})/H \cong \mathbb{Z}$. Entonces $H \cong \mathbb{Z}$.
+\end{proposicion}
+
+\begin{proof}
+(En clase se dejó como ejercicio «en casa»; completamos la demostración.) Sea $p \colon \mathbb{Z} \oplus \mathbb{Z} \to (\mathbb{Z} \oplus \mathbb{Z})/H \cong \mathbb{Z}$ la composición de la proyección canónica con un isomorfismo, de modo que $p$ es un epimorfismo con $\ker(p) = H$. Sean $a = p(1,0)$ y $b = p(0,1)$, por lo que $p(x,y) = ax + by$ para todo $(x,y) \in \mathbb{Z} \oplus \mathbb{Z}$.
+
+Por la sobreyectividad de $p$, existen $u, v \in \mathbb{Z}$ tales que $au + bv = 1$, de donde $\gcd(a,b) = 1$ (en particular, $(a,b) \neq (0,0)$). Veamos que
+\[ H = \ker(p) = \{k(-b, a) : k \in \mathbb{Z}\}. \]
+La inclusión $\supseteq$ es inmediata pues $p(-kb, ka) = -akb + bka = 0$. Para la inclusión $\subseteq$, sea $(x,y) \in \mathbb{Z} \oplus \mathbb{Z}$ con $ax + by = 0$, es decir, $ax = -by$. Si $b = 0$, entonces $|a| = 1$, luego $x = 0$ y podemos escribir $y = ka$ con $k = ay \in \mathbb{Z}$, así que $(x,y) = k(-b,a)$. Si $b \neq 0$, al ser $\gcd(a,b) = 1$ se tiene que $b \mid x$; escribiendo $x = -kb$ para algún $k \in \mathbb{Z}$, resulta $-akb = -by$, de donde $y = ka$ y nuevamente $(x,y) = k(-b,a)$.
+
+Finalmente, la aplicación $\mathbb{Z} \to H$ dada por $k \mapsto k(-b, a)$ es un homomorfismo sobreyectivo e inyectivo (puesto que $(-b, a) \neq (0,0)$), luego $H \cong \mathbb{Z}$.
+\end{proof}
+
+\begin{proposicion}{Homología de $S^1$ mediante Mayer-Vietoris [C23.6] \marcaP}{hs_homologia_S1_mv}
+Se cumple
+\[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & \text{si } n \in \{0, 1\}, \\ 0 & \text{si } n \notin \{0, 1\}. \end{cases} \]
+\end{proposicion}
+
+\begin{proof}
+Como $S^1$ es arco-conexo, $H_0(S^1) \cong \mathbb{Z}$ (\cref{thm:hs_H0}). Consideremos el recubrimiento abierto $S^1 = U \cup V$ dado por
+\[ U = S^1 \setminus \{(0,1)\}, \qquad V = S^1 \setminus \{(0,-1)\}. \]
+Ambos abiertos son contráctiles, luego por el \cref{cor:hs_contractil} se tiene $H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$. Su intersección $U \cap V = I_1 \sqcup I_2$ consta de dos arco-componentes abiertas contráctiles, por lo que aplicando la \cref{prop:hs_arcocomponentes} y el \cref{cor:hs_contractil}:
+\[ H_n(U \cap V) \cong H_n(I_1) \oplus H_n(I_2) = 0 \quad (n \ge 1), \qquad H_0(U \cap V) \cong H_0(I_1) \oplus H_0(I_2) \cong \mathbb{Z} \oplus \mathbb{Z}. \]
+
+\emph{Caso $n \ge 2$.} En la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) aparece el tramo
+\[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^1) \xrightarrow{c_n} H_{n-1}(U \cap V) = 0, \]
+ya que $n - 1 \ge 1$. Por exactitud, $\ker(c_n) = \operatorname{Im}(\psi_n) = 0$ e $\operatorname{Im}(c_n) = 0$, luego $H_n(S^1) = 0$.
+
+\emph{Caso $n = 1$.} La parte final de la sucesión exacta de Mayer-Vietoris es
+\[ 0 = H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(S^1) \xrightarrow{c_1} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\varphi_0} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\psi_0} \mathbb{Z} \longrightarrow 0. \]
+Por exactitud y el primer teorema de isomorfía:
+\begin{enumerate}
+    \item $\ker(c_1) = \operatorname{Im}(\psi_1) = 0$, luego $H_1(S^1) \cong H_1(S^1)/\ker(c_1) \cong \operatorname{Im}(c_1) = \ker(\varphi_0)$.
+    \item Como $\operatorname{Im}(\psi_0) = \ker(\mathbb{Z} \to 0) = \mathbb{Z}$, se tiene $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\psi_0) \cong \operatorname{Im}(\psi_0) = \mathbb{Z}$; por la \cref{prop:hs_lema_Z2}, $\ker(\psi_0) \cong \mathbb{Z}$.
+    \item Como $\operatorname{Im}(\varphi_0) = \ker(\psi_0) \cong \mathbb{Z}$, se tiene $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\varphi_0) \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$; aplicando de nuevo la \cref{prop:hs_lema_Z2}, $\ker(\varphi_0) \cong \mathbb{Z}$.
+\end{enumerate}
+En consecuencia, $H_1(S^1) \cong \ker(\varphi_0) \cong \mathbb{Z}$.
+\end{proof}
+% REVISAR: en el manuscrito (pág. 03) junto a H_n(U \cap V) = 0 y H_0(U \cap V) = Z (+) Z se anotan "U, V contráctiles" y "U, V arcoconexos" (en realidad se refiere a las dos componentes I_1, I_2); en la pág. 04 la notación de \varphi_0 y \psi_0 en las líneas del cociente se confunde ligeramente al aplicar el lema dos veces.
+
+\begin{proposicion}{Homología de $S^2$ y de $S^k$ por inducción [C23.7] \marcaE}{hs_homologia_Sk_mv}
+Para todo $k \ge 1$,
+\[ H_n(S^k) \cong \begin{cases} \mathbb{Z} & \text{si } n \in \{0, k\}, \\ 0 & \text{si } n \notin \{0, k\}. \end{cases} \]
+En particular, $H_n(S^2) \cong \mathbb{Z}$ si $n \in \{0, 2\}$ y $0$ en otro caso.
+\end{proposicion}
+
+\begin{proof}
+En clase se planteó el caso $S^2$ con el recubrimiento abierto formado por $U = S^2 \setminus \{N\}$ y $V = S^2 \setminus \{S\}$, donde $N = (0,0,1)$ y $S = (0,0,-1)$. Ambos abiertos son contráctiles ($H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$ por el \cref{cor:hs_contractil}), y su intersección $U \cap V = S^2 \setminus \{N, S\} \simeq S^1$ verifica por invariancia homotópica (\cref{cor:hs_invariancia}) y la \cref{prop:hs_homologia_S1_mv} que $H_n(U \cap V) \cong \mathbb{Z}$ si $n \in \{0, 1\}$ y $0$ si $n \notin \{0, 1\}$.
+
+\emph{Resolución completada (deducción de $H_n(S^2)$ y generalización a $S^k$ por inducción).} Procedemos por inducción sobre $k \ge 1$. El caso base $k = 1$ es la \cref{prop:hs_homologia_S1_mv}.
+
+Sea ahora $k \ge 2$ (lo que abarca en particular $k = 2$) y supongamos el resultado cierto para $S^{k-1}$. Consideramos los abiertos $U = S^k \setminus \{N\}$ y $V = S^k \setminus \{S\}$, donde $N = (0, \dots, 0, 1)$ y $S = (0, \dots, 0, -1)$. Ambos son homeomorfos a $\mathbb{R}^k$ (mediante proyección estereográfica) y por tanto contráctiles, luego $H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$ (\cref{cor:hs_contractil}). Además, $U \cap V = S^k \setminus \{N, S\} \simeq S^{k-1}$, así que $H_n(U \cap V) \cong H_n(S^{k-1})$ para todo $n \ge 0$ (\cref{cor:hs_invariancia}).
+
+Como $S^k$ es arco-conexo, $H_0(S^k) \cong \mathbb{Z}$ (\cref{thm:hs_H0}).
+
+Para $n \ge 2$, la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) contiene el tramo
+\[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^k) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) = 0, \]
+por lo que $c_n$ es un isomorfismo: $H_n(S^k) \cong H_{n-1}(U \cap V) \cong H_{n-1}(S^{k-1})$. Puesto que $n - 1 \ge 1$, la hipótesis de inducción da $H_n(S^k) \cong \mathbb{Z}$ si $n - 1 = k - 1$ (es decir, $n = k$) y $H_n(S^k) = 0$ si $n \neq k$.
+
+Para $n = 1$, como $k \ge 2$, la esfera $S^{k-1}$ es arco-conexa y $H_0(U \cap V) \cong H_0(S^{k-1}) \cong \mathbb{Z}$. La cola de la sucesión exacta de Mayer-Vietoris es
+\[ 0 = H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(S^k) \xrightarrow{c_1} \mathbb{Z} \xrightarrow{\varphi_0} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\psi_0} \mathbb{Z} \longrightarrow 0. \]
+Por exactitud, $\operatorname{Im}(\psi_0) = \mathbb{Z}$, luego $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\psi_0) \cong \mathbb{Z}$, y por la \cref{prop:hs_lema_Z2} se obtiene $\operatorname{Im}(\varphi_0) = \ker(\psi_0) \cong \mathbb{Z}$. Así, $\mathbb{Z}/\ker(\varphi_0) \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$. Como todo cociente de $\mathbb{Z}$ por un subgrupo no nulo es finito, necesariamente $\ker(\varphi_0) = 0$. Finalmente, $\ker(c_1) = \operatorname{Im}(\psi_1) = 0$ e $\operatorname{Im}(c_1) = \ker(\varphi_0) = 0$, de donde $H_1(S^k) = 0$.
+\end{proof}
+
+\textbf{18/12/2026 (Clase 24)}
+
+\subsection{Aplicaciones de Mayer-Vietoris, característica de Euler-Poincaré y superficies}
+
+\begin{observacion}{Sucesión exacta de Mayer-Vietoris [C24.1]}{hs_mayer_vietoris}
+Recordemos el \cref{thm:hs_mayer_vietoris_teo}: sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer-Vietoris}:
+\begin{align*}
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \xrightarrow{c_{n-1}} \cdots \\
+\cdots \xrightarrow{c_2} H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0.
+\end{align*}
+Con esta herramienta se obtienen, en particular, las homologías de las esferas (\cref{prop:hs_homologia_Sk_mv}, \cref{obs:hs_grado_homologico}):
+\[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & n \in \{0, 1\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
+H_n(S^2) \cong \begin{cases} \mathbb{Z} & n \in \{0, 2\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
+H_n(S^k) \cong \begin{cases} \mathbb{Z} & n \in \{0, k\}, \\ 0 & \text{otro caso.} \end{cases} \]
+\end{observacion}
+% REVISAR: en el manuscrito las flechas saliendo de H_k(U) (+) H_k(V) se etiquetan psi_n, c_{n-1}, c_2, psi_1, psi_0 (notación no del todo uniforme en los índices del manuscrito; se conserva la estructura exacta).
+% En el manuscrito también se propone: "Calcula la homología de S^1 v S^1".
+
+\begin{observacion}{Cálculo de la homología del toro $\mathbb{T}^2$ [C24.2]}{hs_homologia_toro}
+Consideremos el toro $X = \mathbb{T}^2$ y el recubrimiento abierto formado por
+\[ U = \mathbb{T}^2 \setminus N \simeq S^1, \qquad V = \mathbb{T}^2 \setminus S \simeq S^1, \]
+donde $N$ y $S$ son dos meridianos/paralelos disjuntos (las curvas superior e inferior dibujadas en clase), de modo que $U \cap V \simeq S^1 \sqcup S^1$ (unión disjunta de dos circunferencias). Así, $H_1(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$ y $H_0(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$.
+
+Para todo $n \ge 3$, la sucesión exacta de Mayer-Vietoris (\cref{obs:hs_mayer_vietoris}) da
+\[ \underbrace{H_n(U) \oplus H_n(V)}_{0 \oplus 0} \longrightarrow H_n(X) \longrightarrow \underbrace{H_{n-1}(U \cap V)}_{0}, \]
+de donde $H_n(\mathbb{T}^2) = 0$ para todo $n \ge 3$.
+
+En grado $2$:
+\[ \underbrace{H_2(U) \oplus H_2(V)}_{0 \oplus 0} \longrightarrow H_2(X) \xrightarrow{c_2} \underbrace{H_1(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_1} \underbrace{H_1(U) \oplus H_1(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_1} \underbrace{H_1(X)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{c_1} \underbrace{H_0(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_0} \underbrace{H_0(U) \oplus H_0(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_0} \underbrace{H_0(X)}_{\mathbb{Z}} \longrightarrow 0, \]
+donde $H_1(\mathbb{T}^2) \cong \pi_1(\mathbb{T}^2)/[\pi_1(\mathbb{T}^2), \pi_1(\mathbb{T}^2)] \cong \mathbb{Z} \oplus \mathbb{Z}$ por el \cref{cor:hs_hurewicz_cor}. Por exactitud y el primer teorema de isomorfía:
+\begin{itemize}
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\psi_0)} \cong \operatorname{Im}(\psi_0) = \mathbb{Z} \implies \ker(\psi_0) = \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\varphi_0)} \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z} \implies \ker(\varphi_0) = \operatorname{Im}(c_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(c_1)} \cong \operatorname{Im}(c_1) \cong \mathbb{Z} \implies \ker(c_1) = \operatorname{Im}(\psi_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\psi_1)} \cong \operatorname{Im}(\psi_1) \cong \mathbb{Z} \implies \ker(\psi_1) = \operatorname{Im}(\varphi_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\varphi_1)} \cong \operatorname{Im}(\varphi_1) \cong \mathbb{Z} \implies \ker(\varphi_1) = \operatorname{Im}(c_2) \cong \mathbb{Z}$;
+    \item como $\ker(c_2) = 0$, se obtiene $H_2(\mathbb{T}^2) \cong \operatorname{Im}(c_2) \cong \mathbb{Z}$.
+\end{itemize}
+En resumen:
+\[ H_n(\mathbb{T}^2) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z} \oplus \mathbb{Z} & n = 1, \\ \mathbb{Z} & n = 2, \\ 0 & n \ge 3. \end{cases} \]
+\end{observacion}
+% REVISAR: en el manuscrito las deducciones del tipo (Z+Z)/K ~= Z => K ~= Z se usan sin justificar que K es un sumando directo (en este caso cierto porque Z es libre y la sucesión corta 0 -> K -> Z^2 -> Z -> 0 escinde, dando rango(K) = 1 y sin torsión).
+% También se indica "H_3(X) -> 0 -> 0 (+) 0 -> H_2(X)" con un pequeño recuadro "Im(0)=0 = N(H_2(U n V)) = H_3(X)" (esbozo informal del paso exacto).
+
+\begin{observacion}{Homología del bitoro ($2$-toro) [C24.3]}{hs_homologia_bitoro}
+Para el bitoro ($2$-toro) $X = \mathbb{T}^2 \# \mathbb{T}^2$, tomamos dos abiertos $U$ y $V$ que se solapan en una franja central con $U \simeq S^1 \vee S^1 \simeq V$ y $U \cap V \simeq S^1$. Sabiendo que
+\[ H_n(S^1 \vee S^1) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z} \oplus \mathbb{Z} & n = 1, \\ 0 & n \ge 2, \end{cases} \]
+y que $\pi_1(X) = \langle a, b, c, d \mid aba^{-1}b^{-1}(cdc^{-1}d^{-1})^{-1} \rangle$, por el \cref{cor:hs_hurewicz_cor} su abelianizado es el grupo abeliano libre de $4$ generadores:
+\[ H_1(X) \cong \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong \mathbb{Z} \oplus \mathbb{Z} \oplus \mathbb{Z} \oplus \mathbb{Z} = \mathbb{Z}^4. \]
+Al aplicar toda esta información en la sucesión exacta de Mayer-Vietoris (\cref{obs:hs_mayer_vietoris}), se obtiene:
+\[ H_n(\mathbb{T}^2 \# \mathbb{T}^2) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z}^4 & n = 1, \\ \mathbb{Z} & n = 2, \\ 0 & n \ge 3. \end{cases} \]
+(Compárese con $H_n(S^2)$ y $H_n(\mathbb{T}^2)$: en $n = 1$ tienen rangos $0, 2, 4$.)
+\end{observacion}
+
+\begin{teorema}{Estructura de grupos abelianos finitamente generados [C24.4]}{hs_estructura_abelianos}
+Sea $G$ un grupo abeliano finitamente generado (existe algún sistema generador finito). Entonces existen enteros $r \ge 0$ y $n_1, \dots, n_q \ge 2$ tales que
+\[ G \cong \mathbb{Z}^r \oplus (\mathbb{Z}/n_1\mathbb{Z}) \oplus (\mathbb{Z}/n_2\mathbb{Z}) \oplus \cdots \oplus (\mathbb{Z}/n_q\mathbb{Z}), \qquad n_1 \mid n_2 \mid n_3 \mid \cdots \mid n_q. \]
+Al entero $r$ se le llama el \emph{rango} (o \emph{número de Betti}) de $G$, denotado $\operatorname{rank}(G)$, y a $(\mathbb{Z}/n_1\mathbb{Z}) \oplus \cdots \oplus (\mathbb{Z}/n_q\mathbb{Z})$ se le llama el \emph{subgrupo de torsión} $T(G)$.
+\end{teorema}
+% REVISAR: en el manuscrito se escribe "n_1, ..., n_q >= 0" (la forma habitual exige n_1 >= 2).
+
+\begin{definicion}{Números de Betti y característica de Euler-Poincaré [C24.5]}{hs_euler_poincare}
+Sea $X$ un espacio topológico tal que $H_n(X)$ es finitamente generado para todo $n \ge 0$.
+\begin{itemize}
+    \item Denotamos por $b_n(X) = \operatorname{rank}(H_n(X))$ el \emph{$n$-ésimo número de Betti} de $X$.
+    \item Definimos la \emph{característica de Euler-Poincaré} de $X$ como
+    \[ \chi(X) = \sum_{i=0}^{\infty} (-1)^i b_i(X), \]
+    bien definida si es una sucesión finita (es decir, $b_i(X) = 0$, o $H_n(X) = 0$, para $n$ suficientemente grande).
+\end{itemize}
+Por ejemplo:
+\[ \chi(S^2) = 2, \qquad \chi(\mathbb{T}^2) = 0, \qquad \chi(\mathbb{T}^2 \# \mathbb{T}^2) = 1 - 4 + 1 = -2. \]
+\end{definicion}
+
+\begin{corolario}{Invariancia homotópica de $\chi$ [C24.6]}{hs_chi_invariante}
+Si $X \simeq Y$ (tienen el mismo tipo de homotopía), entonces $\chi(X) = \chi(Y)$ (si están definidas).
+\end{corolario}
+
+\begin{proof}
+Por el \cref{cor:hs_invariancia}, $H_n(X) \cong H_n(Y)$ para todo $n \ge 0$, luego $\operatorname{rank}(H_n(X)) = \operatorname{rank}(H_n(Y))$ para todo $n \ge 0$, y por tanto $\chi(X) = \chi(Y)$.
+\end{proof}
+
+\begin{definicion}{Superficie [C24.7]}{hs_superficie}
+Sea $X$ un espacio topológico Hausdorff que cumple el segundo axioma de numerabilidad (2AN: tiene una base de abiertos numerable). Diremos que $X$ es una \emph{superficie} cuando para todo $p \in X$ existe un entorno abierto de $p$ homeomorfo a un disco abierto.
+\end{definicion}
+
+\begin{teorema}{Clasificación de superficies compactas [C24.8]}{hs_clasificacion_superficies}
+Sean $S_1$ y $S_2$ superficies compactas (y conexas). Entonces:
+\[ S_1 \text{ y } S_2 \text{ son homeomorfas} \iff \chi(S_1) = \chi(S_2) \text{ y ambas tienen la misma orientabilidad.} \]
+\end{teorema}
+% REVISAR: en el manuscrito no se escribe explícitamente "conexas" en el enunciado del teorema, pero la clasificación por chi y orientabilidad lo requiere.
+
+\begin{definicion}{Orientabilidad [C24.9]}{hs_orientabilidad}
+Una superficie $S$ se llama \emph{orientable} cuando existe un campo de vectores normal a $S$ definido en todo $S$ y además continuo. Diremos que dos superficies tienen la \emph{misma orientabilidad} cuando ambas son orientables o bien ambas son no orientables.
+\end{definicion}
+
+\begin{observacion}{Superficies compactas orientables y género [C24.10]}{hs_genero}
+Si $S$ es una superficie compacta orientable (conexa), entonces
+\[ S \cong S^2 \# \underbrace{\mathbb{T}^2 \# \mathbb{T}^2 \# \cdots \# \mathbb{T}^2}_{g \text{ veces}}, \]
+donde $g$ es el \emph{género} de $S$ (el número de asas/agujeros), y su característica de Euler es
+\[ \chi(S) = 2 - 2g. \]
+Por ejemplo, para $g = 3$, $\chi(S) = 2 - 2\cdot 3 = -4$.
+\end{observacion}
+
+\begin{definicion}{Triangulación de una superficie [C24.11]}{hs_triangulacion}
+Sea $S$ una superficie compacta. Una \emph{triangulación} de $S$ es una familia finita de triángulos (envolturas convexas de $3$ puntos fuera de una recta), $\mathcal{T} = \{T_1, T_2, \dots, T_n\}$, de forma que:
+\begin{enumerate}
+    \item $S$ es homeomorfa a $\bigcup_{i=1}^n T_i$;
+    \item la intersección de dos triángulos distintos debe ser $\emptyset$, un vértice o una arista común;
+    \item toda arista pertenece como máximo a dos triángulos.
+\end{enumerate}
+Diremos que $S$ es \emph{triangulable} cuando existe una triangulación de $S$.
+\end{definicion}
+
+\begin{teorema}{Teorema de Radó [C24.12]}{hs_rado}
+Toda superficie compacta es triangulable.
+\end{teorema}
+
+\begin{teorema}{Fórmula de Euler para triangulaciones [C24.13] \marcaT}{hs_euler_vac}
+Sea $S$ una superficie compacta y sea $\mathcal{T}$ una triangulación de $S$. Sean $V$ el número de vértices de $\mathcal{T}$, $A$ el número de aristas de $\mathcal{T}$ y $C$ el número de caras de $\mathcal{T}$. Entonces
+\[ \chi(S) = V - A + C. \]
+\end{teorema}
+
+\begin{observacion}{Ejemplos de cálculo de $\chi(S) = V - A + C$ [C24.14]}{hs_ejemplos_vac}
+\begin{itemize}
+    \item \emph{Tetraedro} ($\cong S^2$): $V = 4$, $A = 6$, $C = 4 \implies \chi = 4 - 6 + 4 = 2$.
+    \item \emph{Cubo} ($\cong S^2$, triangulado añadiendo una diagonal a cada una de sus $6$ caras): $V = 8$, $A = 12 + 6 = 18$, $C = 6 \cdot 2 = 12 \implies \chi = 8 - 18 + 12 = 2$.
+    \item \emph{Octaedro} ($\cong S^2$): $V = 6$, $A = 12$, $C = 8 \implies \chi = 6 - 12 + 8 = 2$.
+    \item \emph{Toro $\mathbb{T}^2$} (rectángulo $3 \times 3$ con lados opuestos identificados y cada cuadrado dividido en dos triángulos): $V = 9$, $A = 27$, $C = 18 \implies \chi = 9 - 27 + 18 = 0$.
+    \item \emph{Bitoro $\mathbb{T}^2 \# \mathbb{T}^2$} (octógono con identificación $aba^{-1}b^{-1}cdc^{-1}d^{-1}$ y triangulación): $V - A + C = -2$.
+\end{itemize}
+\end{observacion}
+% REVISAR: en la página 4 aparece también el dibujo de un cilindro (identificación de lados paralelos con la misma orientación) junto a la banda de Möbius (orientación opuesta), sin texto adicional.
+% REVISAR: en el manuscrito de la triangulación del bitoro no se anotan los valores numéricos de V, A, C, solo el resultado V - A + C = -2.
