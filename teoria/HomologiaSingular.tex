@@ -622,10 +622,42 @@ que es sobreyectivo: fijado $x_0 \in X$, $\psi(m x_0) = m$ para todo $m \in \mat
 
 \subsection{Relación entre $\pi_1$ y $H_1$}
 
-% REVISAR: en el manuscrito esta parte empieza directamente con "Veamos que phi está bien definido" sin
-% definir phi. Por el contexto (lazos alpha, homotopía relativa a {0,1}, alpha^0 en S_1(X)) se supone que es
-% phi: pi_1(X, x_0) -> H_1(X), [alpha] -> clase de alpha^0, y que alpha^0 es el lazo visto como 1-símplex singular.
-\begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.4]}{hs_pi1_H1}
+\begin{definicion}{Homomorfismo de Hurewicz [C20.4]}{hs_hurewicz_def}
+Sea $X$ un espacio topológico arco-conexo y sea $x_0 \in X$. Para cada lazo $\alpha \in C_{x_0}(X) = \{\alpha \colon I \to X \text{ continua} : \alpha(0) = \alpha(1) = x_0\}$, denotamos por $\alpha^0 \colon \Delta_1 \to X$ el $1$-símplex singular dado por $\alpha^0(x, y) = \alpha(y)$. Como $\partial_1(\alpha^0) = \alpha^0 \circ d_1^0 - \alpha^0 \circ d_1^1 = \alpha^0(0,1) - \alpha^0(1,0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, se tiene $\alpha^0 \in \ker(\partial_1)$. Se define el \emph{homomorfismo de Hurewicz} como la aplicación
+\[ \phi = \phi_{x_0} \colon \pi_1(X, x_0) \longrightarrow H_1(X), \qquad [\alpha] \longmapsto \overline{\alpha^0}, \]
+donde $H_1(X) = \ker(\partial_1)/\operatorname{Im}(\partial_2)$.
+\end{definicion}
+% En el manuscrito (pág. 02b), antes de definir phi se recuerda: H_n({p}), X ~= Y => H_n(X) ~= H_n(Y),
+% X contráctil => H_n(X) = Z (n=0) / 0 (n>=1), X arco-conexo => H_0(X) ~= Z, y S_*(i_0) ~= S_*(i_1).
+% También se escribe por errata en el manuscrito "alpha^0(x,y) = alpha(y)" con "sigma(0,1) - sigma(1,0) = 0 <=> sigma(0,1) = sigma(1,0)".
+
+\begin{teorema}{Teorema de Hurewicz [C20.5] \marcaT}{hs_hurewicz}
+Sea $X$ un espacio arco-conexo y $x_0 \in X$. El homomorfismo de Hurewicz $\phi \colon \pi_1(X, x_0) \to H_1(X)$ (\cref{def:hs_hurewicz_def}) cumple:
+\begin{enumerate}
+    \item $\phi$ está bien definido;
+    \item $\phi$ es un homomorfismo de grupos;
+    \item $\phi$ es sobreyectivo;
+    \item $\ker(\phi) = [\pi_1(X, x_0), \pi_1(X, x_0)]$, el subgrupo conmutador de $\pi_1(X, x_0)$ (\cref{def:svk_conmutador}).
+\end{enumerate}
+\end{teorema}
+
+\begin{proof}
+Los apartados (2), (3) y (4) no se demostraron en clase (se remite a Deo o Hatcher). En \cref{obs:hs_pi1_H1} se esboza (1).
+\end{proof}
+% Recordatorio de clase (pág. 02b): para un grupo G cualquiera, [G, G] es el subgrupo normal generado por los
+% conmutadores {ghg^{-1}h^{-1} : g, h in G} (Clase 14, ap. 7); G/[G, G] es abeliano (el abelianizado de G)
+% y si N es cualquier subgrupo normal con G/N abeliano, entonces [G, G] <= N (obs:svk_abeliano_conmutador).
+
+\begin{corolario}{Abelianizado de $\pi_1$ e isomorfía con $H_1$ [C20.6] \marcaC}{hs_hurewicz_cor}
+Si $X$ es arco-conexo, entonces
+\[ \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong H_1(X). \]
+\end{corolario}
+
+\begin{proof}
+Consecuencia inmediata del \cref{thm:hs_hurewicz} y del primer teorema de isomorfía.
+\end{proof}
+
+\begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.8]}{hs_pi1_H1}
 Sea $x_0 \in X$. A cada lazo $\alpha$ en $x_0$ le asociamos el $1$-símplex singular $\alpha^0 \in \Delta_1(X)$, $\alpha^0(x_0', x_1') = \alpha(x_1')$ (el lazo visto sobre $\Delta_1 \cong I$; con este convenio $\partial_1(\alpha^0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, así que $\alpha^0$ es un $1$-ciclo). Se considera
 \[ \phi \colon \pi_1(X, x_0) \to H_1(X), \qquad [\alpha] \longmapsto \overline{\alpha^0}. \]
 Veamos que $\phi$ está bien definido: si $\alpha \simeq_{\{0,1\}} \alpha'$ (\cref{def:def_homotopia_relativa}), entonces $\alpha^0 - (\alpha')^0 \in \operatorname{Im}(\partial_2)$, es decir, existe $c \in S_2(X)$ con $\partial_2(c) = \alpha^0 - (\alpha')^0$.
@@ -671,3 +703,136 @@ pues $F(1, \cdot)$ y $F(0, \cdot)$ son el mismo $1$-símplex constante $c_{x_0}$
 \end{observacion}
 % REVISAR: la última línea del manuscrito ("... = alpha^0 - (alpha')^0 (Probadlo)") se ha leído como «probadlo»;
 % podría ser «probable». La comprobación es propia, con el convenio alpha^0(x_0,x_1) = alpha(x_1).
+
+\textbf{11/12/2026 (Clase 22)}
+
+\subsection{Grado homológico y aplicaciones}
+
+\begin{observacion}{Homología de las esferas y grado homológico [C22.1]}{hs_grado_homologico}
+Para la esfera $n$-dimensional $S^n = \{x \in \mathbb{R}^{n+1} : \|x\| = 1\}$ se tiene (mediante homología relativa y la sucesión exacta de Mayer-Vietoris, aún por ver):
+\[ H_k(S^n) \cong \begin{cases} \mathbb{Z} & \text{si } k \in \{0, n\}, \\ 0 & \text{en caso contrario.} \end{cases} \]
+Sea $f \colon S^n \to S^n$ una aplicación continua, con $n \geq 1$. El homomorfismo inducido
+\[ H_n(f) \colon H_n(S^n) \longrightarrow H_n(S^n) \]
+es un homomorfismo $\mathbb{Z} \to \mathbb{Z}$, por lo que necesariamente es de la forma $1 \mapsto d$ para cierto entero $d \in \mathbb{Z}$; es decir, existe un único $d \in \mathbb{Z}$ tal que
+\[ H_n(f)(\bar{c}) = d \cdot \bar{c}, \qquad \forall \bar{c} \in H_n(S^n). \]
+A este entero $d$ se le llama el \emph{grado homológico} de $f$ y se denota $\deg_h(f)$.
+
+\emph{Motivación (singularidades aisladas).} Si $f \in \mathcal{O}_n$ tiene una singularidad aislada en $0$ (es decir, $0$ es un punto aislado del conjunto de raíces del sistema $\frac{\partial f}{\partial x_1} = \cdots = \frac{\partial f}{\partial x_n} = 0$, equivalentemente el ideal jacobiano $J(f) = \langle \frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n} \rangle$ tiene codimensión finita, o $\sqrt{J(f)} = \langle x_1, \dots, x_n \rangle$), la aplicación
+\[ \frac{\nabla f}{\|\nabla f\|} \colon S_\varepsilon^{2n-1} \longrightarrow S_1^{2n-1}, \qquad z \longmapsto \frac{\nabla f(z)}{\|\nabla f(z)\|}, \]
+donde $\nabla f = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right)$ y $S_\varepsilon^{2n-1} \subseteq \mathbb{C}^n = \mathbb{R}^{2n}$, verifica
+\[ \deg_h\!\left(\frac{\nabla f}{\|\nabla f\|}\right) = \mu(f) = \dim_{\mathbb{C}} \frac{\mathcal{O}_n}{J(f)}, \]
+lo que tiende un puente entre la topología y el álgebra conmutativa.
+\end{observacion}
+% REVISAR: en el manuscrito junto al esbozo de S^{2n-1} <= R^{2n} aparece una anotación corta que parece "Z^{n+1} <= R^{2n}" (posiblemente errata de S^{2n-1} o similar).
+
+\begin{observacion}{Conexión entre $\deg$ y $\deg_h$: construcción de $\widehat{\alpha}$ [C22.2]}{hs_alpha_hat}
+Fijemos $x_0 \in S^1$ y denotemos por $\deg$ el grado en $x_0$ (\cref{def:def_grado_x0}),
+\[ \deg \colon \pi_1(S^1, x_0) \longrightarrow \mathbb{Z}, \qquad [\alpha] \longmapsto \widetilde{\alpha}(1) - \widetilde{\alpha}(0), \]
+donde $\widetilde{\alpha} \colon I \to \mathbb{R}$ es cualquier elevación de $\alpha$ por $p \colon \mathbb{R} \to S^1$, $p(t) = e^{2\pi i t}$. Dado un lazo $\alpha \in C_{x_0}(S^1)$ (es decir, $\alpha \colon I \to S^1$ continua con $\alpha(0) = \alpha(1) = x_0$), sea $q \colon I \to S^1$, $q(t) = e^{2\pi i t}$. Buscamos una aplicación continua $\widehat{\alpha} \colon S^1 \to S^1$ que cierre el diagrama:
+\begin{center}
+\begin{tikzcd}
+I \arrow[r, "\alpha"] \arrow[d, "q"'] & S^1 \\
+S^1 \arrow[ur, "\widehat{\alpha}"'] &
+\end{tikzcd}
+\end{center}
+La condición $\widehat{\alpha} \circ q = \alpha$ equivale a $\widehat{\alpha}(e^{2\pi i t}) = \alpha(t)$ para todo $t \in I$. Para cada $z \in S^1$, si $z = q(t)$ con $t \in I$, definimos $\widehat{\alpha}(z) = \alpha(t)$. Esta aplicación está bien definida porque $\alpha(0) = \alpha(1)$, y es la única aplicación $S^1 \to S^1$ tal que $\widehat{\alpha} \circ q = \alpha$.
+
+Para ver que $\widehat{\alpha}$ es continua, podemos usar la rama del logaritmo $\log_\alpha(z) = \log|z| + i \arg_\alpha(z)$ en $\mathbb{C} \setminus H_\alpha$ (donde $\arg_\alpha(z) \in (\alpha - \pi, \alpha + \pi)$ y $H_\alpha$ es la semirrecta de ángulo $\alpha - \pi$). En particular, con $\log_\pi \colon \mathbb{C} \setminus (-\infty, 0] \to \mathbb{C}$ (aunque en el dibujo del manuscrito se toma el corte en la semirrecta positiva para $z \neq 1$), si $z = e^{2\pi i t}$ se tiene $\log_\pi(z) = 2\pi i t$, luego $t = \frac{\log_\pi(z)}{2\pi i}$, y
+\[ \widehat{\alpha}(z) = \begin{cases} \alpha\!\left(\dfrac{\log_\pi(z)}{2\pi i}\right) & \text{si } z \neq 1, \\[2ex] x_0 & \text{si } z = 1. \end{cases} \]
+Como $\alpha(0) = \alpha(1) = x_0$, los límites laterales cuando $z \to 1$ coinciden con $x_0$, luego $\widehat{\alpha}$ es continua.
+\end{observacion}
+% REVISAR: en el manuscrito se escribe "log_pi(e^{2 pi i t}) = 2 pi t" (falta la "i" en el lado derecho, luego sí divide por "2 pi i" correctamente) y se usa el nombre log_pi aunque para evitar el salto en z = 1 la rama ha de tomar argumento en (0, 2pi), no en (0, 2pi) U ... (es decir, alpha = pi da arg en (0, 2pi), con corte en H_pi = [0, +infty), lo cual sí coincide!).
+
+\begin{definicion}{Identificación [C22.3]}{hs_identificacion}
+Alternativamente, la continuidad de $\widehat{\alpha}$ se obtiene mediante el concepto de identificación. Una aplicación continua y sobreyectiva $f \colon X \to Y$ se dice una \emph{identificación} (o aplicación cociente) cuando la topología en $Y$ es
+\[ \tau_Y = \{U \subseteq Y : f^{-1}(U) \text{ es abierto en } X\}. \]
+\end{definicion}
+
+\begin{teorema}{Condición suficiente para ser identificación [C22.4]}{hs_compacto_hausdorff}
+Sea $f \colon X \to Y$ continua y sobreyectiva. Si $X$ es compacto e $Y$ es Hausdorff, entonces $f$ es una identificación.
+\end{teorema}
+
+\begin{teorema}{Continuidad mediante una identificación [C22.5]}{hs_cont_identificacion}
+Sea $f \colon X \to Y$ una identificación y sea $g \colon Y \to Z$ cualquier aplicación. Entonces:
+\[ g \text{ es continua} \iff g \circ f \text{ es continua}. \]
+\end{teorema}
+% En clase ambos teoremas se enuncian como resultados conocidos (sin demostración).
+% Aplicados a q: I -> S^1 (I compacto, S^1 Hausdorff), q es identificación, y como \widehat{alpha} o q = alpha es continua, \widehat{alpha} lo es.
+
+\begin{teorema}{Igualdad de grados en $S^1$ [C22.6] \marcaT}{hs_deg_eq_degh}
+Sea $\alpha \in C_{x_0}(S^1)$ y sea $\widehat{\alpha} \colon S^1 \to S^1$ la aplicación continua inducida por $\alpha$ tal que $\widehat{\alpha} \circ q = \alpha$ (\cref{obs:hs_alpha_hat}). Entonces
+\[ \deg(\alpha) = \deg_h(\widehat{\alpha}), \]
+es decir, el grado homotópico de $\alpha$ coincide con el grado homológico de $\widehat{\alpha}$.
+\end{teorema}
+
+\begin{proof}
+Recordemos el homomorfismo de Hurewicz $\phi_{x_0} \colon \pi_1(X, x_0) \to H_1(X)$ dado por $\phi_{x_0}([\alpha]) = \overline{\alpha^0}$, donde $\alpha^0 \colon \Delta_1 \to X$ es $\alpha^0(x, y) = \alpha(y)$ (\cref{def:hs_hurewicz_def}), con $\ker(\phi_{x_0}) = [\pi_1(X, x_0), \pi_1(X, x_0)]$ (\cref{thm:hs_hurewicz}). Aplicaremos este homomorfismo al caso $X = S^1$.
+
+Como $\widehat{\alpha}(1) = x_0$, tenemos el diagrama conmutativo:
+\begin{center}
+\begin{tikzcd}[column sep=large]
+\pi_1(S^1, 1) \arrow[r, "(\widehat{\alpha})_*"] \arrow[d, "\phi_1"'] & \pi_1(S^1, x_0) \arrow[d, "\phi_{x_0}"] \\
+H_1(S^1) \arrow[r, "H_1(\widehat{\alpha})"'] & H_1(S^1)
+\end{tikzcd}
+\end{center}
+Comprobemos que conmuta. Para cualquier $[\gamma] \in \pi_1(S^1, 1)$ (con $\gamma \in C_1(S^1)$):
+\begin{align*}
+\phi_{x_0}\big((\widehat{\alpha})_*([\gamma])\big) &= \phi_{x_0}\big([\widehat{\alpha} \circ \gamma]\big) = \overline{(\widehat{\alpha} \circ \gamma)^0}, \\
+H_1(\widehat{\alpha})\big(\phi_1([\gamma])\big) &= H_1(\widehat{\alpha})\big(\overline{\gamma^0}\big) = \overline{\widehat{\alpha} \circ \gamma^0},
+\end{align*}
+y para todo $(x, y) \in \Delta_1$, $(\widehat{\alpha} \circ \gamma)^0(x, y) = \widehat{\alpha}(\gamma(y)) = \widehat{\alpha}(\gamma^0(x, y)) = (\widehat{\alpha} \circ \gamma^0)(x, y)$.
+
+Sea ahora $\gamma \colon I \to S^1$ el lazo de $C_1(S^1)$ dado por $\gamma(t) = e^{2\pi i t}$ para todo $t \in I$ (es decir, $\gamma = q$), y sea $d = \deg_h(\widehat{\alpha})$, de modo que $H_1(\widehat{\alpha})(\bar{c}) = d \cdot \bar{c}$ para todo $\bar{c} \in H_1(S^1)$. Por la conmutatividad del diagrama,
+\[ \overline{(\widehat{\alpha} \circ \gamma)^0} = \big(\phi_{x_0} \circ (\widehat{\alpha})_*\big)([\gamma]) = \big(H_1(\widehat{\alpha}) \circ \phi_1\big)([\gamma]) = H_1(\widehat{\alpha})\big(\overline{\gamma^0}\big) = d\,\overline{\gamma^0}. \]
+Puesto que $\gamma = q$, se tiene $\widehat{\alpha} \circ q = \alpha$, y por tanto
+\[ \overline{\alpha^0} = d\,\overline{\gamma^0}. \]
+
+Consideremos ahora el lazo $\beta = x_0 \cdot \gamma \colon I \to S^1$, que pertenece a $C_{x_0}(S^1)$, y la rotación $f_{x_0} \colon S^1 \to S^1$ dada por $f_{x_0}(z) = x_0 \cdot z$. Escribiendo $x_0 = e^{2\pi i \theta_0}$ con $\theta_0 \in [0, 1]$, la aplicación continua
+\[ F \colon S^1 \times I \longrightarrow S^1, \qquad F(z, t) = z \cdot e^{2\pi i t \theta_0}, \]
+satisface $F_0 = 1_{S^1}$ y $F_1 = f_{x_0}$, por lo que $1_{S^1} \simeq f_{x_0}$. Por invariancia homotópica (\cref{thm:hs_homotopas}), $H_1(1_{S^1}) = H_1(f_{x_0})$. Evaluando en $\overline{\gamma^0}$ obtenemos
+\[ \overline{\gamma^0} = H_1(1_{S^1})\big(\overline{\gamma^0}\big) = H_1(f_{x_0})\big(\overline{\gamma^0}\big) = \overline{f_{x_0} \circ \gamma^0} = \overline{(x_0 \gamma)^0}. \]
+Combinando ambas igualdades,
+\[ \phi_{x_0}([\alpha]) = \overline{\alpha^0} = d\,\overline{\gamma^0} = d\,\overline{(x_0 \gamma)^0} = \phi_{x_0}\big([d\,x_0 \gamma]\big), \]
+donde $d\,x_0\gamma$ denota en notación aditiva (en el grupo abeliano $\pi_1(S^1, x_0)$) el producto $x_0\gamma * \cdots * x_0\gamma$ repetido $d$ veces (o su inverso si $d < 0$).
+
+Como $\pi_1(S^1, x_0) \cong \mathbb{Z}$ es abeliano, su subgrupo conmutador es trivial, así que por el \cref{thm:hs_hurewicz} el homomorfismo $\phi_{x_0} \colon \pi_1(S^1, x_0) \to H_1(S^1)$ es un isomorfismo. De $\phi_{x_0}([\alpha]) = \phi_{x_0}([d\,x_0\gamma])$ se deduce entonces
+\[ [\alpha] = [d\,x_0\gamma] \quad \text{en } \pi_1(S^1, x_0). \]
+Por tanto, usando que el grado es un homomorfismo de grupos (\cref{obs:obs_grado_clase}),
+\[ \deg(\alpha) = \deg(d\,x_0\gamma) = d \cdot \deg(x_0\gamma). \]
+Finalmente, como $(x_0 \cdot \gamma)(t) = e^{2\pi i \theta_0} e^{2\pi i t} = e^{2\pi i (t + \theta_0)}$, una elevación de $x_0 \cdot \gamma$ por $p(t) = e^{2\pi i t}$ es $\widetilde{x_0\gamma}(t) = t + \theta_0$. En consecuencia,
+\[ \deg(x_0\gamma) = \widetilde{x_0\gamma}(1) - \widetilde{x_0\gamma}(0) = (1 + \theta_0) - \theta_0 = 1, \]
+y concluimos que $\deg(\alpha) = d = \deg_h(\widehat{\alpha})$.
+\end{proof}
+
+\begin{teorema}{No retracto en dimensión arbitraria [C22.7] \marcaT}{hs_no_retracto}
+Sea $n \geq 2$. Entonces $S^{n-1}$ no es un retracto (\cref{def:def_retracto}) del disco $D^n = \{x \in \mathbb{R}^n : \|x\| \leq 1\}$.
+\end{teorema}
+
+\begin{proof}
+Recordemos que $r \colon X \to A$ ($A \subseteq X$) es una retracción cuando es continua y $r|_A = 1_A$, y $A$ es un retracto de $X$ si existe una retracción $r \colon X \to A$.
+
+Supongamos por reducción al absurdo que $S^{n-1}$ es retracto de $D^n$. Existe entonces una aplicación continua $r \colon D^n \to S^{n-1}$ tal que $r|_{S^{n-1}} = 1_{S^{n-1}}$. Llamando $i \colon S^{n-1} \hookrightarrow D^n$ a la inclusión, se cumple $r \circ i = 1_{S^{n-1}}$. Aplicando el funtor $H_{n-1}$ (\cref{thm:hs_funtorial}):
+\begin{center}
+\begin{tikzcd}
+S^{n-1} \arrow[rr, "1_{S^{n-1}}"] \arrow[dr, "i"'] & & S^{n-1} \\
+ & D^n \arrow[ur, "r"'] &
+\end{tikzcd}
+\qquad $\leadsto$ \qquad
+\begin{tikzcd}
+H_{n-1}(S^{n-1}) \arrow[rr, "1_{H_{n-1}(S^{n-1})}"] \arrow[dr, "H_{n-1}(i)"'] & & H_{n-1}(S^{n-1}) \\
+ & H_{n-1}(D^n) = 0 \arrow[ur, "H_{n-1}(r)"'] &
+\end{tikzcd}
+\end{center}
+Dado que $D^n$ es contráctil y $n - 1 \geq 1$, por el \cref{cor:hs_contractil} se tiene $H_{n-1}(D^n) = 0$. En cambio, $H_{n-1}(S^{n-1}) \cong \mathbb{Z}$ (\cref{obs:hs_grado_homologico}). Así, la aplicación identidad $1_{H_{n-1}(S^{n-1})}$ de $\mathbb{Z}$ en $\mathbb{Z}$ factoriza a través del grupo trivial $0$, por lo que tendría que ser la aplicación nula. Contradicción.
+\end{proof}
+% REVISAR: en el manuscrito al lado de la demostración aparece escrito "H_k(S^n) = Z (k in {0,1}) / 0 (k not in {0,1}), n>=2 (n-1>=1)"; es errata clara por k in {0, n}.
+
+\begin{teorema}{Punto fijo de Brouwer en dimensión arbitraria [C22.8] \marcaT}{hs_brouwer}
+Sea $n \geq 2$ y sea $f \colon D^n \to D^n$ una aplicación continua. Entonces existe $p \in D^n$ tal que $f(p) = p$.
+\end{teorema}
+
+\begin{proof}
+Por reducción al absurdo, supongamos que $f(x) \neq x$ para todo $x \in D^n$, es decir, $x - f(x) \neq 0$ para todo $x \in D^n$. Para cada $x \in D^n$, consideramos la semirrecta que parte de $f(x)$ en dirección hacia $x$:
+\[ r_x(\lambda) = f(x) + \lambda\big(x - f(x)\big), \qquad \lambda \in [0, +\infty). \]
+Definimos $\rho \colon D^n \to S^{n-1} = \partial D^n$ asignando a cada $x \in D^n$ el único punto de intersección de la semirrecta $r_x$ con la esfera $S^{n-1}$. Claramente $\rho|_{S^{n-1}} = 1_{S^{n-1}}$, y la continuidad de $\rho$ queda como ejercicio (se prueba como en el caso $n = 2$, \cref{thm:teo_brouwer}). Por tanto $\rho$ sería una retracción de $D^n$ sobre $S^{n-1}$, en contradicción con el \cref{thm:hs_no_retracto}.
+\end{proof}
