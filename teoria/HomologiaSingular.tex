@@ -704,6 +704,130 @@ pues $F(1, \cdot)$ y $F(0, \cdot)$ son el mismo $1$-símplex constante $c_{x_0}$
 % REVISAR: la última línea del manuscrito ("... = alpha^0 - (alpha')^0 (Probadlo)") se ha leído como «probadlo»;
 % podría ser «probable». La comprobación es propia, con el convenio alpha^0(x_0,x_1) = alpha(x_1).
 
+\textbf{04/12/2026 (Clase 21)}
+
+\begin{nota}{Fuente de la clase 21}{hs_fuente_c21}
+Esta clase se ha transcrito a partir de apuntes de otra persona (guardados solo en local en \texttt{papel/2026-12-04\_clase21/v2/}, ignorados por git).
+\end{nota}
+
+\begin{observacion}{Repaso de Hurewicz y ejemplo $\mathbb{T}^2 \vee \mathbb{T}^2$ [C21.1]}{hs_repaso_hurewicz_c21}
+Recordemos el \cref{thm:hs_hurewicz}: si $X$ es arco-conexo y $x_0 \in X$, $\phi_{x_0} \colon \pi_1(X, x_0) \to H_1(X)$, $[\alpha] \mapsto \overline{\alpha^0}$, es epimorfismo con $\ker(\phi_{x_0}) = [\pi_1(X, x_0), \pi_1(X, x_0)]$, de modo que
+\[ \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong H_1(X) \]
+(\cref{cor:hs_hurewicz_cor}). En particular, si $\pi_1(X)$ es abeliano, automáticamente $\pi_1(X) \cong H_1(X)$.
+
+\emph{Ejemplo.} Para la suma puntual de dos toros $X = \mathbb{T}^2 \vee \mathbb{T}^2$ (descompuesta en dos abiertos $U, V$ con $U \cap V$ contráctil), se tiene
+\[ \pi_1(X) = \langle a, b, c, d \mid aba^{-1}b^{-1},\; cdc^{-1}d^{-1} \rangle \cong \mathbb{Z}^2 * \mathbb{Z}^2, \]
+que no es abeliano, mientras que
+\[ H_1(X) \cong \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong \mathbb{Z}^2 \times \mathbb{Z}^2 \cong \mathbb{Z}^4. \]
+\end{observacion}
+% REVISAR: el dibujo del ejemplo se parece a un bitoro (dos toros pegados por un punto / figura de ocho de toros), y las relaciones escritas son aba^{-1}b^{-1} y cdc^{-1}d^{-1} por separado (correspondientes a Z^2 * Z^2, no al bitoro T^2 # T^2 cuya relación es el producto).
+
+\begin{observacion}{Homología simplicial [C21.2]}{hs_homologia_simplicial}
+La obtención de los grupos de homología de un espacio es en general una tarea compleja. Sin embargo, existe una caracterización de los grupos $H_n(X)$ en términos de los llamados \emph{complejos simpliciales}. Este punto de vista da lugar a la \emph{homología simplicial}, que puede verse como una «versión combinatoria» de la homología singular.
+\end{observacion}
+
+\begin{teorema}{Homología de las esferas [C21.3] \marcaT}{hs_homologia_esferas}
+Sea $m \in \mathbb{Z}_{\ge 1}$. Entonces
+\[ H_n(S^m) \cong \begin{cases} \mathbb{Z} & \text{si } n = 0 \text{ o } n = m, \\ 0 & \text{si } n \neq 0 \text{ y } n \neq m. \end{cases} \]
+\end{teorema}
+
+\begin{proof}
+No se demostró en clase (puede verse en Hatcher o en Deo): se aplica la homología relativa y el teorema de escisión.
+\end{proof}
+% REVISAR: en el manuscrito el enunciado escribe "H_m(S^m)" en lugar de "H_n(S^m)", aunque luego distingue n = 0, n = m y n != 0, m.
+
+\begin{definicion}{Grado homológico [C21.4]}{hs_grado_homologico_def}
+Sea $n \ge 1$ y sea $f \colon S^n \to S^n$ una aplicación continua. Como $H_n(S^n) \cong \mathbb{Z}$ (\cref{thm:hs_homologia_esferas}), $H_n(f)$ induce un homomorfismo de grupos $\varphi \colon \mathbb{Z} \to \mathbb{Z}$. Todo homomorfismo $\varphi \colon \mathbb{Z} \to \mathbb{Z}$ está totalmente determinado por $d := \varphi(1)$:
+\begin{itemize}
+    \item para $m \ge 1$, $\varphi(m) = \varphi(1 + \stackrel{m}{\cdots} + 1) = m\,\varphi(1)$;
+    \item para $m = 0$, $\varphi(0) = 0 = 0\,\varphi(1)$;
+    \item para $m < 0$, $\varphi(m) = \varphi(-(-m)) = -\varphi(-m) = -(-m)\varphi(1) = m\,\varphi(1)$.
+\end{itemize}
+Así pues, $\operatorname{Hom}(\mathbb{Z}, \mathbb{Z}) \cong \mathbb{Z}$ y existe un único entero $d \in \mathbb{Z}$ tal que
+\[ H_n(f)(\bar{c}) = d\,\bar{c}, \qquad \forall \bar{c} \in H_n(S^n). \]
+A este entero $d$ se le llama el \emph{grado homológico} de $f$, denotado $\deg_h(f)$.
+\end{definicion}
+
+\begin{teorema}{Teorema de Hopf [C21.5] \marcaT}{hs_hopf}
+Sean $f, g \colon S^n \to S^n$ continuas (con $n \ge 1$). Entonces:
+\[ f \simeq g \iff \deg_h(f) = \deg_h(g). \]
+\end{teorema}
+
+\begin{proof}
+La implicación ($\implies$) es inmediata por invariancia homotópica de la homología (\cref{thm:hs_homotopas}): $f \simeq g \implies H_n(f) = H_n(g)$, luego $\deg_h(f) = \deg_h(g)$. El recíproco ($\Longleftarrow$) es más complicado y no se demuestra en clase.
+\end{proof}
+
+\begin{teorema}{Teorema de Milnor [C21.6]}{hs_milnor}
+Sea $f \in \mathcal{O}_n$ (es decir, $f \colon U \to \mathbb{C}$ holomorfa en un entorno abierto $U \subseteq \mathbb{C}^n$ de $0$) y supongamos que $f$ tiene una singularidad aislada en el origen $0 \in \mathbb{C}^n$ (es decir, el ideal jacobiano $J(f) = \langle \frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n} \rangle$ tiene codimensión finita en $\mathcal{O}_n$, equivalentemente $0$ es punto aislado del conjunto de soluciones del sistema $\frac{\partial f}{\partial x_1}(x) = \cdots = \frac{\partial f}{\partial x_n}(x) = 0$). Considerando la aplicación gradiente $\nabla f \colon U \to \mathbb{C}^n$, $x \mapsto \left(\frac{\partial f}{\partial x_1}(x), \dots, \frac{\partial f}{\partial x_n}(x)\right)$, y su normalización
+\[ \frac{\nabla f}{\|\nabla f\|} \colon S_\varepsilon^{2n-1} \longrightarrow S_1^{2n-1}, \qquad x \longmapsto \frac{\nabla f(x)}{\|\nabla f(x)\|}, \]
+se cumple que
+\[ \deg_h\!\left(\frac{\nabla f}{\|\nabla f\|}\right) = \mu(f), \]
+donde $\mu(f) = \dim_{\mathbb{C}}(\mathcal{O}_n / J(f))$ es el \emph{número de Milnor} de $f$.
+\end{teorema}
+
+\begin{proposicion}{Propiedades del grado homológico [C21.7] \marcaP}{hs_prop_grado_h}
+Para aplicaciones continuas entre esferas $S^n$ ($n \ge 1$) se cumplen:
+\begin{enumerate}
+    \item $\deg_h(1_{S^n}) = 1$.
+    \item Si $f \colon S^n \to S^n$ no es sobreyectiva, entonces $\deg_h(f) = 0$.
+    \item Si $f, g \colon S^n \to S^n$, entonces $\deg_h(g \circ f) = \deg_h(g)\cdot\deg_h(f)$.
+    \item Si $f \colon S^n \to S^n$ es una equivalencia homotópica, entonces $\deg_h(f) \in \{-1, 1\}$.
+    \item Para la reflexión $f \colon \mathbb{R}^{n+1} \to \mathbb{R}^{n+1}$ dada por $(x_1, x_2, \dots, x_{n+1}) \mapsto (-x_1, x_2, \dots, x_{n+1})$, se cumple $\deg_h(f|_{S^n}) = -1$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{proof}
+\begin{enumerate}
+    \item Por funtorialidad (\cref{thm:hs_funtorial}), $H_n(1_{S^n}) = 1_{H_n(S^n)} = 1_{\mathbb{Z}}$, luego $\deg_h(1_{S^n}) = 1$.
+    \item Si $f$ no es sobreyectiva, existe $x_0 \in S^n \setminus f(S^n)$. Consideremos $\tilde{f} \colon S^n \to S^n \setminus \{x_0\}$, $x \mapsto f(x)$, y la inclusión $i \colon S^n \setminus \{x_0\} \hookrightarrow S^n$, de modo que $f = i \circ \tilde{f}$. Aplicando el funtor $H_n$:
+    \begin{center}
+    \begin{tikzcd}
+    S^n \arrow[rr, "f"] \arrow[dr, "\tilde{f}"'] & & S^n \\
+     & S^n \setminus \{x_0\} \arrow[ur, "i"'] &
+    \end{tikzcd}
+    \qquad $\leadsto$ \qquad
+    \begin{tikzcd}
+    H_n(S^n) \arrow[rr, "H_n(f)"] \arrow[dr, "H_n(\tilde{f})"'] & & H_n(S^n) \\
+     & H_n(S^n \setminus \{x_0\}) = 0 \arrow[ur, "H_n(i)"'] &
+    \end{tikzcd}
+    \end{center}
+    Como $S^n \setminus \{x_0\} \cong \mathbb{R}^n$ es contráctil y $n \ge 1$, $H_n(S^n \setminus \{x_0\}) = 0$ (\cref{cor:hs_contractil}). Así, $H_n(f) = H_n(i) \circ H_n(\tilde{f}) = 0$, luego $H_n(f)(\bar{c}) = 0 = 0\cdot\bar{c}$ y $\deg_h(f) = 0$.
+    \item Sean $d = \deg_h(g)$ y $e = \deg_h(f)$, de modo que $H_n(f)(\bar{c}) = e\,\bar{c}$ y $H_n(g)(\bar{c}) = d\,\bar{c}$ para todo $\bar{c} \in H_n(S^n)$. Por funtorialidad,
+    \[ H_n(g \circ f)(\bar{c}) = \big(H_n(g) \circ H_n(f)\big)(\bar{c}) = H_n(g)(e\,\bar{c}) = e\,H_n(g)(\bar{c}) = ed\,\bar{c}, \qquad \forall \bar{c} \in H_n(S^n), \]
+    luego $\deg_h(g \circ f) = \deg_h(g)\cdot\deg_h(f)$.
+    \item Si $f \colon S^n \to S^n$ es equivalencia homotópica, existe $g \colon S^n \to S^n$ continua con $f \circ g \simeq 1_{S^n}$ y $g \circ f \simeq 1_{S^n}$. Por (1), (3) y el \cref{thm:hs_hopf},
+    \[ \deg_h(f)\cdot\deg_h(g) = \deg_h(f \circ g) = \deg_h(1_{S^n}) = 1. \]
+    Como $\deg_h(f), \deg_h(g) \in \mathbb{Z}$, necesariamente $\deg_h(f) \in \{-1, 1\}$.
+    \item Se puede probar (véase Hatcher); no se demostró en clase. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corolario}{Grado de la aplicación antipodal [C21.8]}{hs_grado_antipodal}
+Para todo $n \ge 1$,
+\[ \deg_h(-1_{S^n}) = (-1)^{n+1}. \]
+\end{corolario}
+
+\begin{proof}
+La aplicación antipodal $-1_{S^n}$ es la composición de las $n+1$ reflexiones que cambian el signo de cada coordenada $x_1, \dots, x_{n+1}$. Por los apartados (3) y (5) de la \cref{prop:hs_prop_grado_h}, $\deg_h(-1_{S^n}) = (-1)^{n+1}$.
+\end{proof}
+
+\begin{teorema}{Campos tangentes no nulos en $S^n$ [C21.9] \marcaT}{hs_bola_peluda}
+Sea $n \ge 1$. Existe un campo de vectores tangente a $S^n$ continuo y no nulo en todos los puntos si y solo si $n$ es impar.
+\end{teorema}
+
+\begin{proof}
+($\implies$) Por reducción al absurdo, supongamos que existe $\sigma \colon S^n \to \mathbb{R}^{n+1}$ continua tal que $\sigma(x) \neq 0$ y $\sigma(x) \cdot x = 0$ (producto escalar) para todo $x \in S^n$. Sin pérdida de generalidad podemos suponer $\|\sigma(x)\| = 1$ para todo $x \in S^n$ (dividiendo por $\|\sigma(x)\|$). Definimos la aplicación continua
+\[ F \colon S^n \times I \longrightarrow S^n, \qquad F(x, t) = \cos(t\pi)\,x + \sin(t\pi)\,\sigma(x). \]
+(Como $\|x\| = \|\sigma(x)\| = 1$ y $x \cdot \sigma(x) = 0$, se cumple $\|F(x,t)\|^2 = \cos^2(t\pi) + \sin^2(t\pi) = 1$, así que $F(x,t) \in S^n$.) Puesto que $F_0(x) = x$ y $F_1(x) = -x$, $F$ es una homotopía $1_{S^n} \simeq -1_{S^n}$. Por el \cref{thm:hs_hopf}, la \cref{prop:hs_prop_grado_h} y el \cref{cor:hs_grado_antipodal},
+\[ 1 = \deg_h(1_{S^n}) = \deg_h(-1_{S^n}) = (-1)^{n+1}, \]
+de donde $n + 1$ es par, es decir, $n$ es impar.
+
+($\Longleftarrow$) Si $n$ es impar, entonces $n = 2k - 1$ para algún $k \ge 1$ (luego $n + 1 = 2k$). La aplicación continua
+\[ \sigma \colon S^n \longrightarrow \mathbb{R}^{n+1}, \qquad (x_1, x_2, \dots, x_{2k-1}, x_{2k}) \longmapsto (-x_2, x_1, \dots, -x_{2k}, x_{2k-1}), \]
+verifica $\sigma(x) \cdot x = 0$ y $\|\sigma(x)\| = \|x\| = 1 \neq 0$ para todo $x \in S^n$, así que es un campo de vectores tangente a $S^n$, continuo y no nulo en ningún punto.
+\end{proof}
+% REVISAR: en la página 3, la flecha de sigma aparece con un tachón "sigma: S^n -> [tachado] -> R^{n+1}".
+
 \textbf{11/12/2026 (Clase 22)}
 
 \subsection{Grado homológico y aplicaciones}
