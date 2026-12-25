@@ -836,3 +836,137 @@ Por reducción al absurdo, supongamos que $f(x) \neq x$ para todo $x \in D^n$, e
 \[ r_x(\lambda) = f(x) + \lambda\big(x - f(x)\big), \qquad \lambda \in [0, +\infty). \]
 Definimos $\rho \colon D^n \to S^{n-1} = \partial D^n$ asignando a cada $x \in D^n$ el único punto de intersección de la semirrecta $r_x$ con la esfera $S^{n-1}$. Claramente $\rho|_{S^{n-1}} = 1_{S^{n-1}}$, y la continuidad de $\rho$ queda como ejercicio (se prueba como en el caso $n = 2$, \cref{thm:teo_brouwer}). Por tanto $\rho$ sería una retracción de $D^n$ sobre $S^{n-1}$, en contradicción con el \cref{thm:hs_no_retracto}.
 \end{proof}
+
+\textbf{18/12/2026 (Clase 24)}
+
+\subsection{Mayer-Vietoris, característica de Euler-Poincaré y superficies}
+
+\begin{observacion}{Sucesión exacta de Mayer-Vietoris [C24.1]}{hs_mayer_vietoris}
+Sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer-Vietoris}:
+\begin{align*}
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \xrightarrow{c_{n-1}} \cdots \\
+\cdots \xrightarrow{c_2} H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0.
+\end{align*}
+Con esta herramienta se obtienen, en particular, las homologías de las esferas (\cref{obs:hs_grado_homologico}):
+\[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & n \in \{0, 1\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
+H_n(S^2) \cong \begin{cases} \mathbb{Z} & n \in \{0, 2\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
+H_n(S^k) \cong \begin{cases} \mathbb{Z} & n \in \{0, k\}, \\ 0 & \text{otro caso.} \end{cases} \]
+\end{observacion}
+% REVISAR: en el manuscrito las flechas saliendo de H_k(U) (+) H_k(V) se etiquetan psi_n, c_{n-1}, c_2, psi_1, psi_0 (notación no del todo uniforme en los índices del manuscrito; se conserva la estructura exacta).
+% En el manuscrito también se propone: "Calcula la homología de S^1 v S^1".
+
+\begin{observacion}{Cálculo de la homología del toro $\mathbb{T}^2$ [C24.2]}{hs_homologia_toro}
+Consideremos el toro $X = \mathbb{T}^2$ y el recubrimiento abierto formado por
+\[ U = \mathbb{T}^2 \setminus N \simeq S^1, \qquad V = \mathbb{T}^2 \setminus S \simeq S^1, \]
+donde $N$ y $S$ son dos meridianos/paralelos disjuntos (las curvas superior e inferior dibujadas en clase), de modo que $U \cap V \simeq S^1 \sqcup S^1$ (unión disjunta de dos circunferencias). Así, $H_1(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$ y $H_0(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$.
+
+Para todo $n \ge 3$, la sucesión exacta de Mayer-Vietoris (\cref{obs:hs_mayer_vietoris}) da
+\[ \underbrace{H_n(U) \oplus H_n(V)}_{0 \oplus 0} \longrightarrow H_n(X) \longrightarrow \underbrace{H_{n-1}(U \cap V)}_{0}, \]
+de donde $H_n(\mathbb{T}^2) = 0$ para todo $n \ge 3$.
+
+En grado $2$:
+\[ \underbrace{H_2(U) \oplus H_2(V)}_{0 \oplus 0} \longrightarrow H_2(X) \xrightarrow{c_2} \underbrace{H_1(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_1} \underbrace{H_1(U) \oplus H_1(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_1} \underbrace{H_1(X)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{c_1} \underbrace{H_0(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_0} \underbrace{H_0(U) \oplus H_0(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_0} \underbrace{H_0(X)}_{\mathbb{Z}} \longrightarrow 0, \]
+donde $H_1(\mathbb{T}^2) \cong \pi_1(\mathbb{T}^2)/[\pi_1(\mathbb{T}^2), \pi_1(\mathbb{T}^2)] \cong \mathbb{Z} \oplus \mathbb{Z}$ por el \cref{cor:hs_hurewicz_cor}. Por exactitud y el primer teorema de isomorfía:
+\begin{itemize}
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\psi_0)} \cong \operatorname{Im}(\psi_0) = \mathbb{Z} \implies \ker(\psi_0) = \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\varphi_0)} \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z} \implies \ker(\varphi_0) = \operatorname{Im}(c_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(c_1)} \cong \operatorname{Im}(c_1) \cong \mathbb{Z} \implies \ker(c_1) = \operatorname{Im}(\psi_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\psi_1)} \cong \operatorname{Im}(\psi_1) \cong \mathbb{Z} \implies \ker(\psi_1) = \operatorname{Im}(\varphi_1) \cong \mathbb{Z}$;
+    \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\varphi_1)} \cong \operatorname{Im}(\varphi_1) \cong \mathbb{Z} \implies \ker(\varphi_1) = \operatorname{Im}(c_2) \cong \mathbb{Z}$;
+    \item como $\ker(c_2) = 0$, se obtiene $H_2(\mathbb{T}^2) \cong \operatorname{Im}(c_2) \cong \mathbb{Z}$.
+\end{itemize}
+En resumen:
+\[ H_n(\mathbb{T}^2) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z} \oplus \mathbb{Z} & n = 1, \\ \mathbb{Z} & n = 2, \\ 0 & n \ge 3. \end{cases} \]
+\end{observacion}
+% REVISAR: en el manuscrito las deducciones del tipo (Z+Z)/K ~= Z => K ~= Z se usan sin justificar que K es un sumando directo (en este caso cierto porque Z es libre y la sucesión corta 0 -> K -> Z^2 -> Z -> 0 escinde, dando rango(K) = 1 y sin torsión).
+% También se indica "H_3(X) -> 0 -> 0 (+) 0 -> H_2(X)" con un pequeño recuadro "Im(0)=0 = N(H_2(U n V)) = H_3(X)" (esbozo informal del paso exacto).
+
+\begin{observacion}{Homología del bitoro ($2$-toro) [C24.3]}{hs_homologia_bitoro}
+Para el bitoro ($2$-toro) $X = \mathbb{T}^2 \# \mathbb{T}^2$, tomamos dos abiertos $U$ y $V$ que se solapan en una franja central con $U \simeq S^1 \vee S^1 \simeq V$ y $U \cap V \simeq S^1$. Sabiendo que
+\[ H_n(S^1 \vee S^1) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z} \oplus \mathbb{Z} & n = 1, \\ 0 & n \ge 2, \end{cases} \]
+y que $\pi_1(X) = \langle a, b, c, d \mid aba^{-1}b^{-1}(cdc^{-1}d^{-1})^{-1} \rangle$, por el \cref{cor:hs_hurewicz_cor} su abelianizado es el grupo abeliano libre de $4$ generadores:
+\[ H_1(X) \cong \frac{\pi_1(X)}{[\pi_1(X), \pi_1(X)]} \cong \mathbb{Z} \oplus \mathbb{Z} \oplus \mathbb{Z} \oplus \mathbb{Z} = \mathbb{Z}^4. \]
+Al aplicar toda esta información en la sucesión exacta de Mayer-Vietoris (\cref{obs:hs_mayer_vietoris}), se obtiene:
+\[ H_n(\mathbb{T}^2 \# \mathbb{T}^2) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z}^4 & n = 1, \\ \mathbb{Z} & n = 2, \\ 0 & n \ge 3. \end{cases} \]
+(Compárese con $H_n(S^2)$ y $H_n(\mathbb{T}^2)$: en $n = 1$ tienen rangos $0, 2, 4$.)
+\end{observacion}
+
+\begin{teorema}{Estructura de grupos abelianos finitamente generados [C24.4]}{hs_estructura_abelianos}
+Sea $G$ un grupo abeliano finitamente generado (existe algún sistema generador finito). Entonces existen enteros $r \ge 0$ y $n_1, \dots, n_q \ge 2$ tales que
+\[ G \cong \mathbb{Z}^r \oplus (\mathbb{Z}/n_1\mathbb{Z}) \oplus (\mathbb{Z}/n_2\mathbb{Z}) \oplus \cdots \oplus (\mathbb{Z}/n_q\mathbb{Z}), \qquad n_1 \mid n_2 \mid n_3 \mid \cdots \mid n_q. \]
+Al entero $r$ se le llama el \emph{rango} (o \emph{número de Betti}) de $G$, denotado $\operatorname{rank}(G)$, y a $(\mathbb{Z}/n_1\mathbb{Z}) \oplus \cdots \oplus (\mathbb{Z}/n_q\mathbb{Z})$ se le llama el \emph{subgrupo de torsión} $T(G)$.
+\end{teorema}
+% REVISAR: en el manuscrito se escribe "n_1, ..., n_q >= 0" (la forma habitual exige n_1 >= 2).
+
+\begin{definicion}{Números de Betti y característica de Euler-Poincaré [C24.5]}{hs_euler_poincare}
+Sea $X$ un espacio topológico tal que $H_n(X)$ es finitamente generado para todo $n \ge 0$.
+\begin{itemize}
+    \item Denotamos por $b_n(X) = \operatorname{rank}(H_n(X))$ el \emph{$n$-ésimo número de Betti} de $X$.
+    \item Definimos la \emph{característica de Euler-Poincaré} de $X$ como
+    \[ \chi(X) = \sum_{i=0}^{\infty} (-1)^i b_i(X), \]
+    bien definida si es una sucesión finita (es decir, $b_i(X) = 0$, o $H_n(X) = 0$, para $n$ suficientemente grande).
+\end{itemize}
+Por ejemplo:
+\[ \chi(S^2) = 2, \qquad \chi(\mathbb{T}^2) = 0, \qquad \chi(\mathbb{T}^2 \# \mathbb{T}^2) = 1 - 4 + 1 = -2. \]
+\end{definicion}
+
+\begin{corolario}{Invariancia homotópica de $\chi$ [C24.6]}{hs_chi_invariante}
+Si $X \simeq Y$ (tienen el mismo tipo de homotopía), entonces $\chi(X) = \chi(Y)$ (si están definidas).
+\end{corolario}
+
+\begin{proof}
+Por el \cref{cor:hs_invariancia}, $H_n(X) \cong H_n(Y)$ para todo $n \ge 0$, luego $\operatorname{rank}(H_n(X)) = \operatorname{rank}(H_n(Y))$ para todo $n \ge 0$, y por tanto $\chi(X) = \chi(Y)$.
+\end{proof}
+
+\begin{definicion}{Superficie [C24.7]}{hs_superficie}
+Sea $X$ un espacio topológico Hausdorff que cumple el segundo axioma de numerabilidad (2AN: tiene una base de abiertos numerable). Diremos que $X$ es una \emph{superficie} cuando para todo $p \in X$ existe un entorno abierto de $p$ homeomorfo a un disco abierto.
+\end{definicion}
+
+\begin{teorema}{Clasificación de superficies compactas [C24.8]}{hs_clasificacion_superficies}
+Sean $S_1$ y $S_2$ superficies compactas (y conexas). Entonces:
+\[ S_1 \text{ y } S_2 \text{ son homeomorfas} \iff \chi(S_1) = \chi(S_2) \text{ y ambas tienen la misma orientabilidad.} \]
+\end{teorema}
+% REVISAR: en el manuscrito no se escribe explícitamente "conexas" en el enunciado del teorema, pero la clasificación por chi y orientabilidad lo requiere.
+
+\begin{definicion}{Orientabilidad [C24.9]}{hs_orientabilidad}
+Una superficie $S$ se llama \emph{orientable} cuando existe un campo de vectores normal a $S$ definido en todo $S$ y además continuo. Diremos que dos superficies tienen la \emph{misma orientabilidad} cuando ambas son orientables o bien ambas son no orientables.
+\end{definicion}
+
+\begin{observacion}{Superficies compactas orientables y género [C24.10]}{hs_genero}
+Si $S$ es una superficie compacta orientable (conexa), entonces
+\[ S \cong S^2 \# \underbrace{\mathbb{T}^2 \# \mathbb{T}^2 \# \cdots \# \mathbb{T}^2}_{g \text{ veces}}, \]
+donde $g$ es el \emph{género} de $S$ (el número de asas/agujeros), y su característica de Euler es
+\[ \chi(S) = 2 - 2g. \]
+Por ejemplo, para $g = 3$, $\chi(S) = 2 - 2\cdot 3 = -4$.
+\end{observacion}
+
+\begin{definicion}{Triangulación de una superficie [C24.11]}{hs_triangulacion}
+Sea $S$ una superficie compacta. Una \emph{triangulación} de $S$ es una familia finita de triángulos (envolturas convexas de $3$ puntos fuera de una recta), $\mathcal{T} = \{T_1, T_2, \dots, T_n\}$, de forma que:
+\begin{enumerate}
+    \item $S$ es homeomorfa a $\bigcup_{i=1}^n T_i$;
+    \item la intersección de dos triángulos distintos debe ser $\emptyset$, un vértice o una arista común;
+    \item toda arista pertenece como máximo a dos triángulos.
+\end{enumerate}
+Diremos que $S$ es \emph{triangulable} cuando existe una triangulación de $S$.
+\end{definicion}
+
+\begin{teorema}{Teorema de Radó [C24.12]}{hs_rado}
+Toda superficie compacta es triangulable.
+\end{teorema}
+
+\begin{teorema}{Fórmula de Euler para triangulaciones [C24.13] \marcaT}{hs_euler_vac}
+Sea $S$ una superficie compacta y sea $\mathcal{T}$ una triangulación de $S$. Sean $V$ el número de vértices de $\mathcal{T}$, $A$ el número de aristas de $\mathcal{T}$ y $C$ el número de caras de $\mathcal{T}$. Entonces
+\[ \chi(S) = V - A + C. \]
+\end{teorema}
+
+\begin{observacion}{Ejemplos de cálculo de $\chi(S) = V - A + C$ [C24.14]}{hs_ejemplos_vac}
+\begin{itemize}
+    \item \emph{Tetraedro} ($\cong S^2$): $V = 4$, $A = 6$, $C = 4 \implies \chi = 4 - 6 + 4 = 2$.
+    \item \emph{Cubo} ($\cong S^2$, triangulado añadiendo una diagonal a cada una de sus $6$ caras): $V = 8$, $A = 12 + 6 = 18$, $C = 6 \cdot 2 = 12 \implies \chi = 8 - 18 + 12 = 2$.
+    \item \emph{Octaedro} ($\cong S^2$): $V = 6$, $A = 12$, $C = 8 \implies \chi = 6 - 12 + 8 = 2$.
+    \item \emph{Toro $\mathbb{T}^2$} (rectángulo $3 \times 3$ con lados opuestos identificados y cada cuadrado dividido en dos triángulos): $V = 9$, $A = 27$, $C = 18 \implies \chi = 9 - 27 + 18 = 0$.
+    \item \emph{Bitoro $\mathbb{T}^2 \# \mathbb{T}^2$} (octógono con identificación $aba^{-1}b^{-1}cdc^{-1}d^{-1}$ y triangulación): $V - A + C = -2$.
+\end{itemize}
+\end{observacion}
+% REVISAR: en la página 4 aparece también el dibujo de un cilindro (identificación de lados paralelos con la misma orientación) junto a la banda de Möbius (orientación opuesta), sin texto adicional.
+% REVISAR: en el manuscrito de la triangulación del bitoro no se anotan los valores numéricos de V, A, C, solo el resultado V - A + C = -2.
