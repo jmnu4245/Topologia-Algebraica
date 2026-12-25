@@ -961,17 +961,156 @@ Por reducción al absurdo, supongamos que $f(x) \neq x$ para todo $x \in D^n$, e
 Definimos $\rho \colon D^n \to S^{n-1} = \partial D^n$ asignando a cada $x \in D^n$ el único punto de intersección de la semirrecta $r_x$ con la esfera $S^{n-1}$. Claramente $\rho|_{S^{n-1}} = 1_{S^{n-1}}$, y la continuidad de $\rho$ queda como ejercicio (se prueba como en el caso $n = 2$, \cref{thm:teo_brouwer}). Por tanto $\rho$ sería una retracción de $D^n$ sobre $S^{n-1}$, en contradicción con el \cref{thm:hs_no_retracto}.
 \end{proof}
 
+\textbf{16/12/2026 (Clase 23)}
+
+\subsection{Homología por arco-componentes}
+
+\begin{proposicion}{Homología de un espacio por arco-componentes [C23.1] \marcaE}{hs_arcocomponentes}
+Sea $X$ un espacio topológico y sea $\{X_\lambda\}_{\lambda \in \Lambda} = \pi_0(X)$ (\cref{def:def_pi0}) el conjunto de las arco-componentes de $X$. Para todo $n \in \mathbb{Z}_{\ge 0}$,
+\[ H_n(X) \cong \bigoplus_{\lambda \in \Lambda} H_n(X_\lambda). \]
+\end{proposicion}
+
+\begin{proof}
+Por definición (\cref{def:hs_homologia}, \cref{thm:hs_dd0}), para cada $n \in \mathbb{Z}_{\ge 0}$ se tiene
+\[ S_{n+1}(X) \xrightarrow{\partial_{n+1}} S_n(X) \xrightarrow{\partial_n} S_{n-1}(X), \qquad H_n(X) = \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})}, \]
+y análogamente, para cada arco-componente $X_\lambda \in \pi_0(X)$,
+\[ S_{n+1}(X_\lambda) \xrightarrow{\partial_{n+1}^\lambda} S_n(X_\lambda) \xrightarrow{\partial_n^\lambda} S_{n-1}(X_\lambda), \qquad H_n(X_\lambda) = \frac{\ker(\partial_n^\lambda)}{\operatorname{Im}(\partial_{n+1}^\lambda)}. \]
+Si probamos que
+\[ \ker(\partial_n) = \bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda) \qquad \text{y} \qquad \operatorname{Im}(\partial_{n+1}) = \bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda), \]
+entonces, aplicando el lema algebraico que probamos a continuación, obtendremos
+\[ H_n(X) = \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})} = \frac{\bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda)}{\bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda)} \cong \bigoplus_{\lambda \in \Lambda} \frac{\ker(\partial_n^\lambda)}{\operatorname{Im}(\partial_{n+1}^\lambda)} = \bigoplus_{\lambda \in \Lambda} H_n(X_\lambda). \]
+
+\emph{Lema algebraico auxiliar.} Dada una familia $\{G_\lambda\}_{\lambda \in \Lambda}$ de grupos abelianos y una familia de subgrupos $H_\lambda \le G_\lambda$, se cumple
+\[ \frac{\bigoplus_{\lambda \in \Lambda} G_\lambda}{\bigoplus_{\lambda \in \Lambda} H_\lambda} \cong \bigoplus_{\lambda \in \Lambda} \frac{G_\lambda}{H_\lambda}. \]
+En efecto, definimos
+\[ \Psi \colon \bigoplus_{\lambda \in \Lambda} G_\lambda \longrightarrow \bigoplus_{\lambda \in \Lambda} \frac{G_\lambda}{H_\lambda}, \qquad (g_\lambda)_{\lambda \in \Lambda} \longmapsto ([g_\lambda])_{\lambda \in \Lambda}. \]
+Claramente $\Psi$ es un homomorfismo de grupos sobreyectivo y su núcleo es
+\[ \ker(\Psi) = \big\{(g_\lambda)_{\lambda \in \Lambda} : [g_\lambda] = 0 \;\forall \lambda \in \Lambda\big\} = \big\{(g_\lambda)_{\lambda \in \Lambda} : g_\lambda \in H_\lambda \;\forall \lambda \in \Lambda\big\} = \bigoplus_{\lambda \in \Lambda} H_\lambda. \]
+Por el primer teorema de isomorfía se sigue el isomorfismo buscado.
+
+\emph{Descomposición de cadenas y fronteras.} Recordemos que $S_n(X)$ es el grupo abeliano libre generado por $\Delta_n(X)$ (\cref{def:hs_cadenas}, \cref{def:hs_simplices_singulares}). Como el $n$-símplex estándar $\Delta_n$ es arco-conexo y cada $\sigma \in \Delta_n(X)$ es continua, $\sigma(\Delta_n)$ es arco-conexo, de modo que existe un único $\lambda \in \Lambda$ tal que $\operatorname{Im}(\sigma) \subseteq X_\lambda$. Por tanto,
+\[ \Delta_n(X) = \bigsqcup_{\lambda \in \Lambda} \Delta_n(X_\lambda), \]
+y como consecuencia se tiene
+\[ S_n(X) = \bigoplus_{\lambda \in \Lambda} S_n(X_\lambda). \]
+Por definición del operador frontera (\cref{def:hs_frontera}), para todo $\sigma \in \Delta_n(X)$ es $\partial_n(\sigma) = \sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)$ (y para $\sigma \in \Delta_{n+1}(X)$ es $\partial_{n+1}(\sigma) = \sum_{i=0}^{n+1} (-1)^i (\sigma \circ d_{n+1}^i)$). Si $\tau \in \Delta_n(X_\lambda)$ (es decir, $\tau \colon \Delta_n \to X_\lambda$), cada cara $\tau \circ d_n^i$ toma valores en $X_\lambda$, luego $\partial_n(\tau) \in S_{n-1}(X_\lambda)$ (y análogamente $\partial_{n+1}(\tau) \in S_n(X_\lambda)$ para $\tau \in \Delta_{n+1}(X_\lambda)$). En definitiva,
+\[ \partial_n^\lambda = \partial_n|_{S_n(X_\lambda)}. \]
+Así pues, $\partial_n$ actúa componente a componente sobre $\bigoplus_{\lambda \in \Lambda} S_n(X_\lambda)$: para $c = \sum_{\lambda \in \Lambda} c_\lambda$ (con $c_\lambda \in S_n(X_\lambda)$, casi todos nulos), se tiene $\partial_n(c) = \sum_{\lambda \in \Lambda} \partial_n^\lambda(c_\lambda) = 0$ si y solo si $\partial_n^\lambda(c_\lambda) = 0$ para todo $\lambda \in \Lambda$. De aquí se sigue directamente que $\ker(\partial_n) = \bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda)$ e $\operatorname{Im}(\partial_{n+1}) = \bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda)$.
+\end{proof}
+% REVISAR: en el manuscrito (pág. 02) se escribe "Si \tau \in \Delta_{n+1}(X_\lambda), \tau: \Delta_n -> X_\lambda, \partial_n(\tau) \in S_{n+1}(X_\lambda)" (lapsus de índices entre n, n+1 y n-1); corregido a \tau \in \Delta_n(X_\lambda) => \partial_n(\tau) \in S_{n-1}(X_\lambda).
+
+\begin{corolario}{Grupo $H_0$ de un espacio arbitrario [C23.2] \marcaC}{hs_H0_general}
+Para un espacio topológico $X$ cualquiera (no necesariamente arco-conexo) con conjunto de arco-componentes $\{X_\lambda\}_{\lambda \in \Lambda} = \pi_0(X)$, se tiene
+\[ H_0(X) \cong \bigoplus_{\lambda \in \Lambda} \mathbb{Z}, \]
+es decir, tantas copias de $\mathbb{Z}$ como arco-componentes tiene $X$.
+\end{corolario}
+
+\begin{proof}
+Consecuencia inmediata de la \cref{prop:hs_arcocomponentes} para $n = 0$ y del \cref{thm:hs_H0} aplicado a cada arco-componente $X_\lambda$.
+\end{proof}
+
+\subsection{Sucesión exacta de Mayer-Vietoris}
+
+\begin{definicion}{Sucesión exacta de grupos abelianos [C23.3] \marcaC}{hs_sucesion_exacta}
+Consideremos un diagrama (o \emph{sucesión}) de grupos abelianos:
+\[ \cdots \longrightarrow G_n \xrightarrow{\varphi_n} G_{n-1} \xrightarrow{\varphi_{n-1}} \cdots \longrightarrow G_1 \xrightarrow{\varphi_1} G_0 \xrightarrow{\varphi_0} 0 \qquad (*) \]
+Diremos que la sucesión $(*)$ es \emph{exacta} cuando
+\[ \operatorname{Im}(\varphi_{n+1}) = \ker(\varphi_n), \qquad \text{para todo } n \ge 0. \]
+Esta condición no solo indica que $(*)$ es un complejo de cadenas (\cref{def:hs_complejo}, pues $\varphi_n \circ \varphi_{n+1} = 0$), sino que además la homología de dicho complejo es cero: $\ker(\varphi_n)/\operatorname{Im}(\varphi_{n+1}) = 0$ para todo $n \ge 0$.
+\end{definicion}
+% REVISAR: en el manuscrito (pág. 02) la condición subrayada aparece como "Im(\varphi_n) = ker(\varphi_{n+1}), para todo n >= 1" (índices intercambiados respecto al diagrama G_n ->^{\varphi_n} G_{n-1} y a la línea siguiente "ker(\varphi_n)/Im(\varphi_{n+1}) = 0, \forall n >= 0"); se ha corregido a Im(\varphi_{n+1}) = ker(\varphi_n) para todo n >= 0.
+
+\begin{teorema}{Sucesión exacta de Mayer-Vietoris [C23.4] \marcaT}{hs_mayer_vietoris_teo}
+Sea $X$ un espacio topológico y sean $U, V$ abiertos de $X$ tales que $X = U \cup V$. Entonces existe una sucesión exacta larga (\cref{def:hs_sucesion_exacta}):
+\begin{align*}
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \longrightarrow \cdots \\
+\cdots \longrightarrow H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0,
+\end{align*}
+donde:
+\begin{itemize}
+    \item si $i \colon U \cap V \hookrightarrow U$ y $j \colon U \cap V \hookrightarrow V$ son las inclusiones, con homomorfismos inducidos $H_n(i) \colon H_n(U \cap V) \to H_n(U)$ y $H_n(j) \colon H_n(U \cap V) \to H_n(V)$ (\cref{def:hs_Hn_f}), entonces
+    \[ \varphi_n \colon H_n(U \cap V) \longrightarrow H_n(U) \oplus H_n(V), \qquad \bar{c} \longmapsto \big(H_n(i)(\bar{c}),\, H_n(j)(\bar{c})\big); \]
+    \item si $k \colon U \hookrightarrow X$ y $l \colon V \hookrightarrow X$ son las inclusiones, con homomorfismos inducidos $H_n(k) \colon H_n(U) \to H_n(X)$ y $H_n(l) \colon H_n(V) \to H_n(X)$, entonces
+    \[ \psi_n \colon H_n(U) \oplus H_n(V) \longrightarrow H_n(X), \qquad (\bar{c}, \bar{d}) \longmapsto H_n(k)(\bar{c}) - H_n(l)(\bar{d}); \]
+    \item los homomorfismos $c_n \colon H_n(X) \to H_{n-1}(U \cap V)$ se denominan \emph{homomorfismos conectores} (su construcción y la demostración del teorema no se ven en clase; pueden consultarse en Hatcher, Deo, Vick o Munkres).
+\end{itemize}
+\end{teorema}
+
+\begin{proposicion}{Lema sobre cocientes de $\mathbb{Z} \oplus \mathbb{Z}$ [C23.5] \marcaE}{hs_lema_Z2}
+Sea $H$ un subgrupo de $\mathbb{Z} \oplus \mathbb{Z}$ tal que $(\mathbb{Z} \oplus \mathbb{Z})/H \cong \mathbb{Z}$. Entonces $H \cong \mathbb{Z}$.
+\end{proposicion}
+
+\begin{proof}
+(En clase se dejó como ejercicio «en casa»; completamos la demostración.) Sea $p \colon \mathbb{Z} \oplus \mathbb{Z} \to (\mathbb{Z} \oplus \mathbb{Z})/H \cong \mathbb{Z}$ la composición de la proyección canónica con un isomorfismo, de modo que $p$ es un epimorfismo con $\ker(p) = H$. Sean $a = p(1,0)$ y $b = p(0,1)$, por lo que $p(x,y) = ax + by$ para todo $(x,y) \in \mathbb{Z} \oplus \mathbb{Z}$.
+
+Por la sobreyectividad de $p$, existen $u, v \in \mathbb{Z}$ tales que $au + bv = 1$, de donde $\gcd(a,b) = 1$ (en particular, $(a,b) \neq (0,0)$). Veamos que
+\[ H = \ker(p) = \{k(-b, a) : k \in \mathbb{Z}\}. \]
+La inclusión $\supseteq$ es inmediata pues $p(-kb, ka) = -akb + bka = 0$. Para la inclusión $\subseteq$, sea $(x,y) \in \mathbb{Z} \oplus \mathbb{Z}$ con $ax + by = 0$, es decir, $ax = -by$. Si $b = 0$, entonces $|a| = 1$, luego $x = 0$ y podemos escribir $y = ka$ con $k = ay \in \mathbb{Z}$, así que $(x,y) = k(-b,a)$. Si $b \neq 0$, al ser $\gcd(a,b) = 1$ se tiene que $b \mid x$; escribiendo $x = -kb$ para algún $k \in \mathbb{Z}$, resulta $-akb = -by$, de donde $y = ka$ y nuevamente $(x,y) = k(-b,a)$.
+
+Finalmente, la aplicación $\mathbb{Z} \to H$ dada por $k \mapsto k(-b, a)$ es un homomorfismo sobreyectivo e inyectivo (puesto que $(-b, a) \neq (0,0)$), luego $H \cong \mathbb{Z}$.
+\end{proof}
+
+\begin{proposicion}{Homología de $S^1$ mediante Mayer-Vietoris [C23.6] \marcaP}{hs_homologia_S1_mv}
+Se cumple
+\[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & \text{si } n \in \{0, 1\}, \\ 0 & \text{si } n \notin \{0, 1\}. \end{cases} \]
+\end{proposicion}
+
+\begin{proof}
+Como $S^1$ es arco-conexo, $H_0(S^1) \cong \mathbb{Z}$ (\cref{thm:hs_H0}). Consideremos el recubrimiento abierto $S^1 = U \cup V$ dado por
+\[ U = S^1 \setminus \{(0,1)\}, \qquad V = S^1 \setminus \{(0,-1)\}. \]
+Ambos abiertos son contráctiles, luego por el \cref{cor:hs_contractil} se tiene $H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$. Su intersección $U \cap V = I_1 \sqcup I_2$ consta de dos arco-componentes abiertas contráctiles, por lo que aplicando la \cref{prop:hs_arcocomponentes} y el \cref{cor:hs_contractil}:
+\[ H_n(U \cap V) \cong H_n(I_1) \oplus H_n(I_2) = 0 \quad (n \ge 1), \qquad H_0(U \cap V) \cong H_0(I_1) \oplus H_0(I_2) \cong \mathbb{Z} \oplus \mathbb{Z}. \]
+
+\emph{Caso $n \ge 2$.} En la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) aparece el tramo
+\[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^1) \xrightarrow{c_n} H_{n-1}(U \cap V) = 0, \]
+ya que $n - 1 \ge 1$. Por exactitud, $\ker(c_n) = \operatorname{Im}(\psi_n) = 0$ e $\operatorname{Im}(c_n) = 0$, luego $H_n(S^1) = 0$.
+
+\emph{Caso $n = 1$.} La parte final de la sucesión exacta de Mayer-Vietoris es
+\[ 0 = H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(S^1) \xrightarrow{c_1} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\varphi_0} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\psi_0} \mathbb{Z} \longrightarrow 0. \]
+Por exactitud y el primer teorema de isomorfía:
+\begin{enumerate}
+    \item $\ker(c_1) = \operatorname{Im}(\psi_1) = 0$, luego $H_1(S^1) \cong H_1(S^1)/\ker(c_1) \cong \operatorname{Im}(c_1) = \ker(\varphi_0)$.
+    \item Como $\operatorname{Im}(\psi_0) = \ker(\mathbb{Z} \to 0) = \mathbb{Z}$, se tiene $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\psi_0) \cong \operatorname{Im}(\psi_0) = \mathbb{Z}$; por la \cref{prop:hs_lema_Z2}, $\ker(\psi_0) \cong \mathbb{Z}$.
+    \item Como $\operatorname{Im}(\varphi_0) = \ker(\psi_0) \cong \mathbb{Z}$, se tiene $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\varphi_0) \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$; aplicando de nuevo la \cref{prop:hs_lema_Z2}, $\ker(\varphi_0) \cong \mathbb{Z}$.
+\end{enumerate}
+En consecuencia, $H_1(S^1) \cong \ker(\varphi_0) \cong \mathbb{Z}$.
+\end{proof}
+% REVISAR: en el manuscrito (pág. 03) junto a H_n(U \cap V) = 0 y H_0(U \cap V) = Z (+) Z se anotan "U, V contráctiles" y "U, V arcoconexos" (en realidad se refiere a las dos componentes I_1, I_2); en la pág. 04 la notación de \varphi_0 y \psi_0 en las líneas del cociente se confunde ligeramente al aplicar el lema dos veces.
+
+\begin{proposicion}{Homología de $S^2$ y de $S^k$ por inducción [C23.7] \marcaE}{hs_homologia_Sk_mv}
+Para todo $k \ge 1$,
+\[ H_n(S^k) \cong \begin{cases} \mathbb{Z} & \text{si } n \in \{0, k\}, \\ 0 & \text{si } n \notin \{0, k\}. \end{cases} \]
+En particular, $H_n(S^2) \cong \mathbb{Z}$ si $n \in \{0, 2\}$ y $0$ en otro caso.
+\end{proposicion}
+
+\begin{proof}
+En clase se planteó el caso $S^2$ con el recubrimiento abierto formado por $U = S^2 \setminus \{N\}$ y $V = S^2 \setminus \{S\}$, donde $N = (0,0,1)$ y $S = (0,0,-1)$. Ambos abiertos son contráctiles ($H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$ por el \cref{cor:hs_contractil}), y su intersección $U \cap V = S^2 \setminus \{N, S\} \simeq S^1$ verifica por invariancia homotópica (\cref{cor:hs_invariancia}) y la \cref{prop:hs_homologia_S1_mv} que $H_n(U \cap V) \cong \mathbb{Z}$ si $n \in \{0, 1\}$ y $0$ si $n \notin \{0, 1\}$.
+
+\emph{Resolución completada (deducción de $H_n(S^2)$ y generalización a $S^k$ por inducción).} Procedemos por inducción sobre $k \ge 1$. El caso base $k = 1$ es la \cref{prop:hs_homologia_S1_mv}.
+
+Sea ahora $k \ge 2$ (lo que abarca en particular $k = 2$) y supongamos el resultado cierto para $S^{k-1}$. Consideramos los abiertos $U = S^k \setminus \{N\}$ y $V = S^k \setminus \{S\}$, donde $N = (0, \dots, 0, 1)$ y $S = (0, \dots, 0, -1)$. Ambos son homeomorfos a $\mathbb{R}^k$ (mediante proyección estereográfica) y por tanto contráctiles, luego $H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$ (\cref{cor:hs_contractil}). Además, $U \cap V = S^k \setminus \{N, S\} \simeq S^{k-1}$, así que $H_n(U \cap V) \cong H_n(S^{k-1})$ para todo $n \ge 0$ (\cref{cor:hs_invariancia}).
+
+Como $S^k$ es arco-conexo, $H_0(S^k) \cong \mathbb{Z}$ (\cref{thm:hs_H0}).
+
+Para $n \ge 2$, la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) contiene el tramo
+\[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^k) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) = 0, \]
+por lo que $c_n$ es un isomorfismo: $H_n(S^k) \cong H_{n-1}(U \cap V) \cong H_{n-1}(S^{k-1})$. Puesto que $n - 1 \ge 1$, la hipótesis de inducción da $H_n(S^k) \cong \mathbb{Z}$ si $n - 1 = k - 1$ (es decir, $n = k$) y $H_n(S^k) = 0$ si $n \neq k$.
+
+Para $n = 1$, como $k \ge 2$, la esfera $S^{k-1}$ es arco-conexa y $H_0(U \cap V) \cong H_0(S^{k-1}) \cong \mathbb{Z}$. La cola de la sucesión exacta de Mayer-Vietoris es
+\[ 0 = H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(S^k) \xrightarrow{c_1} \mathbb{Z} \xrightarrow{\varphi_0} \mathbb{Z} \oplus \mathbb{Z} \xrightarrow{\psi_0} \mathbb{Z} \longrightarrow 0. \]
+Por exactitud, $\operatorname{Im}(\psi_0) = \mathbb{Z}$, luego $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\psi_0) \cong \mathbb{Z}$, y por la \cref{prop:hs_lema_Z2} se obtiene $\operatorname{Im}(\varphi_0) = \ker(\psi_0) \cong \mathbb{Z}$. Así, $\mathbb{Z}/\ker(\varphi_0) \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$. Como todo cociente de $\mathbb{Z}$ por un subgrupo no nulo es finito, necesariamente $\ker(\varphi_0) = 0$. Finalmente, $\ker(c_1) = \operatorname{Im}(\psi_1) = 0$ e $\operatorname{Im}(c_1) = \ker(\varphi_0) = 0$, de donde $H_1(S^k) = 0$.
+\end{proof}
+
 \textbf{18/12/2026 (Clase 24)}
 
-\subsection{Mayer-Vietoris, característica de Euler-Poincaré y superficies}
+\subsection{Aplicaciones de Mayer-Vietoris, característica de Euler-Poincaré y superficies}
 
 \begin{observacion}{Sucesión exacta de Mayer-Vietoris [C24.1]}{hs_mayer_vietoris}
-Sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer-Vietoris}:
+Recordemos el \cref{thm:hs_mayer_vietoris_teo}: sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer-Vietoris}:
 \begin{align*}
 \cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \xrightarrow{c_{n-1}} \cdots \\
 \cdots \xrightarrow{c_2} H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0.
 \end{align*}
-Con esta herramienta se obtienen, en particular, las homologías de las esferas (\cref{obs:hs_grado_homologico}):
+Con esta herramienta se obtienen, en particular, las homologías de las esferas (\cref{prop:hs_homologia_Sk_mv}, \cref{obs:hs_grado_homologico}):
 \[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & n \in \{0, 1\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
 H_n(S^2) \cong \begin{cases} \mathbb{Z} & n \in \{0, 2\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
 H_n(S^k) \cong \begin{cases} \mathbb{Z} & n \in \{0, k\}, \\ 0 & \text{otro caso.} \end{cases} \]
