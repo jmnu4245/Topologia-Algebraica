@@ -2,8 +2,7 @@
 \section{Homología singular}
 \indicetema{t7}
 
-% El PDF de contenidos de clase solo llega a la clase 16 (13/11, sin contenido): la estructura y los
-% nombres de este tema salen únicamente del manuscrito (papel/2026-11-18_clase17 ... 2026-12-02_clase20).
+% El PDF de contenidos de clase cubre las clases 17--20; las clases 21--24 salen del manuscrito.
 
 \subsection{El $n$-símplex estándar y sus caras}
 
@@ -16,7 +15,7 @@ numerando las coordenadas desde $0$. La base canónica de $\mathbb{R}^n$ es $e_0
 \[ x = (x_0, x_1, \dots, x_{n-1}) = x_0 e_0^n + x_1 e_1^n + \dots + x_{n-1} e_{n-1}^n. \]
 \end{definicion}
 
-\begin{definicion}{El $n$-símplex estándar [C17.2] \marcaC}{hs_simplex}
+\begin{definicion}{El $n$-símplex estándar [C17.2]}{hs_simplex}
 Si $n \in \mathbb{Z}_{\geq 0}$, el \textbf{$n$-símplex estándar} es
 \begin{align*}
 \Delta_n &:= \operatorname{Conv}\{e_0^{n+1}, \dots, e_n^{n+1}\} \\
@@ -68,7 +67,7 @@ Se define
 es decir, la dimensión del único subespacio afín minimal que contiene a $\Delta_n$ (el hiperplano $x_0 + \dots + x_n = 1$). Así, $\dim(\Delta_0) = 0$, $\dim(\Delta_1) = 1$, $\dim(\Delta_2) = 2$, \dots, $\dim(\Delta_n) = n$.
 \end{observacion}
 
-\begin{definicion}{Aplicaciones cara [C17.4] \marcaC}{hs_caras}
+\begin{definicion}{Aplicaciones cara [C17.4]}{hs_caras}
 Sea $n \in \mathbb{Z}_{\geq 1}$ y sea $i \in \{0, 1, \dots, n\}$. Definimos la \textbf{$i$-ésima aplicación cara}
 \begin{align*}
 d_n^i \colon \Delta_{n-1} &\to \Delta_n, \\
@@ -80,9 +79,6 @@ d_n^0(x_0, \dots, x_{n-1}) &= (0, x_0, \dots, x_{n-1}), \\
 d_n^n(x_0, \dots, x_{n-1}) &= (x_0, \dots, x_{n-1}, 0).
 \end{align*}
 \end{definicion}
-% REVISAR: en la primera página del manuscrito d_n^0 y d_n^n aparecen al revés
-% (d_n^0 = (x_0,...,x_{n-1},0), d_n^n = (0,x_0,...)). Se sigue la fórmula general y los ejemplos
-% de la página siguiente y de la clase 18, que dan d_n^0 = (0, x_0, ...).
 
 \begin{proposicion}{Las caras forman la frontera de $\Delta_n$ [C17.5]}{hs_frontera_simplex}
 Si $n \geq 1$, entonces $\bigcup_{i=0}^{n} \operatorname{Im}(d_n^i)$ es la frontera de $\Delta_n$ en el único subespacio afín minimal (de dimensión $n$, en $\mathbb{R}^{n+1}$) que contiene a $\Delta_n$.
@@ -133,7 +129,7 @@ Sea $X$ un espacio topológico y sea $n \geq 0$. Un \textbf{$n$-símplex singula
 \end{itemize}
 \end{observacion}
 
-\begin{definicion}{Grupo de $n$-cadenas singulares [C17.9] \marcaC}{hs_cadenas}
+\begin{definicion}{Grupo de $n$-cadenas singulares [C17.9]}{hs_cadenas}
 Sea $X$ un espacio topológico y sea $n \geq 0$. Definimos $S_n(X)$ como el grupo abeliano libre generado por $\Delta_n(X)$ (\cref{def:svk_abeliano_libre}):
 \[ S_n(X) = \left\{a_1\sigma_1 + \dots + a_r\sigma_r : \begin{array}{l} r \geq 0,\ a_1, \dots, a_r \in \mathbb{Z}, \\ \sigma_1, \dots, \sigma_r \in \Delta_n(X) \end{array}\right\}, \]
 el conjunto de $\mathbb{Z}$-combinaciones lineales finitas \emph{formales} de elementos de $\Delta_n(X)$. Sus elementos se llaman \textbf{$n$-cadenas singulares} (o $\mathbb{Z}$-cadenas singulares). Por \cref{obs:hs_delta0_delta1}, $S_0(X)$ es el grupo abeliano libre generado por los puntos de $X$, $S_0(X) \cong F_0(X)$.
@@ -149,7 +145,7 @@ Si $S$ es un conjunto cualquiera, $F(S)$ es el conjunto de palabras reducidas en
 
 \subsection{El operador frontera}
 
-\begin{definicion}{Operador frontera [C17.11] \marcaC}{hs_frontera}
+\begin{definicion}{Operador frontera [C17.11]}{hs_frontera}
 Sea $X$ un espacio topológico y sea $n \in \mathbb{Z}_{\geq 1}$. El \textbf{operador frontera} $\partial_n \colon S_n(X) \to S_{n-1}(X)$ se define así:
 \begin{enumerate}
     \item[a)] Si $\sigma \in \Delta_n(X)$, es decir, $\sigma \colon \Delta_n \to X$ continua,
@@ -197,28 +193,30 @@ Comprobemos que $\partial_1 \circ \partial_2 = 0$ sobre $\sigma$. Usando la line
 \end{align*}
 \end{observacion}
 
-\begin{proposicion}{Lema: relación entre las caras [C17.14]}{hs_lema_caras}
+\begin{proposicion}{Lema: relación entre las caras [C17.14] \marcaL}{hs_lema_caras}
 Para todo $n \geq 1$ y todos $i, j$ con $0 \leq j < i \leq n+1$,
 \[ d_{n+1}^i \circ d_n^j = d_{n+1}^j \circ d_n^{i-1} \colon \Delta_{n-1} \to \Delta_{n+1}. \]
 \end{proposicion}
 % Referencias del manuscrito: "D. Crowley, p. 170" y Hatcher.
 
 \begin{proof}
-(Completada; en clase se remitió a la bibliografía: Crowley, p.~170, y Hatcher.)\par Ambos lados insertan dos ceros en $(x_0, \dots, x_{n-1})$. El lado izquierdo inserta primero un $0$ en la posición $j$ y después otro en la posición $i > j$; como $j < i$, el primer cero queda en la posición $j$. El lado derecho inserta primero un $0$ en la posición $i-1 \geq j$ y después otro en la posición $j$, que desplaza el anterior a la posición $i$. En los dos casos el resultado tiene ceros en las posiciones $j$ e $i$ y las $x_k$ en orden en las demás.
+(Completada; en clase se remitió a Crowley, p.~170, y Hatcher.)\par Ambos lados insertan dos ceros en $(x_0, \dots, x_{n-1})$. El lado izquierdo inserta primero un $0$ en la posición $j$ y después otro en la posición $i > j$; como $j < i$, el primer cero queda en la posición $j$. El lado derecho inserta primero un $0$ en la posición $i-1 \geq j$ y después otro en la posición $j$, que desplaza el anterior a la posición $i$. En los dos casos el resultado tiene ceros en las posiciones $j$ e $i$ y las $x_k$ en orden en las demás.
 \end{proof}
 
 \begin{teorema}{$\partial \circ \partial = 0$ [C17.15] \marcaT}{hs_dd0}
-Para todo $n \geq 1$, $\partial_n \circ \partial_{n+1} = 0$. (Para $n = 0$ es trivial, pues $\partial_0 = 0$.)
+Para todo $n \in \mathbb{Z}_{\geq 0}$, $\partial_n \circ \partial_{n+1} = 0$. (Para $n = 0$ es trivial, pues $\partial_0 = 0$.)
 \end{teorema}
 
 \begin{proof}
-(No va a examen; es consecuencia del \cref{prop:hs_lema_caras}. Los detalles están completados.) Por linealidad basta comprobarlo sobre $\sigma \in \Delta_{n+1}(X)$:
+(Es consecuencia del \cref{prop:hs_lema_caras}; los detalles están completados.) Por linealidad basta comprobarlo sobre $\sigma \in \Delta_{n+1}(X)$:
 \[ (\partial_n \circ \partial_{n+1})(\sigma) = \sum_{i=0}^{n+1} \sum_{j=0}^{n} (-1)^{i+j}\, \sigma \circ d_{n+1}^i \circ d_n^j. \]
 Separamos los términos con $j < i$ y con $j \geq i$. Por el \cref{prop:hs_lema_caras}, el término $(i,j)$ con $j < i$ es igual a $(-1)^{i+j}\,\sigma \circ d_{n+1}^j \circ d_n^{i-1}$, que es el término $(i', j') = (j, i-1)$, con $j' \geq i'$, pero con el signo contrario, $(-1)^{i'+j'} = (-1)^{i+j-1}$. La correspondencia $(i,j) \mapsto (j, i-1)$ es una biyección entre los pares con $j < i$ y los pares con $j' \geq i'$, así que todos los términos se cancelan dos a dos.
 \end{proof}
 
 \begin{observacion}{Ejercicio: $\partial_2 \circ \partial_3 = 0$ [C17.16] \marcaE}{hs_ej_d2d3}
-Es el caso $n = 2$ del \cref{thm:hs_dd0}. Explícitamente, si $\sigma \in \Delta_3(X)$, $(\partial_2 \circ \partial_3)(\sigma) = \sum_{i=0}^{3}\sum_{j=0}^{2} (-1)^{i+j} \sigma \circ d_3^i \circ d_2^j$ tiene $12$ términos, que se cancelan en los $6$ pares
+Para $\sigma \in \Delta_3(X)$, la acción de $\partial_3$ es
+\[ \partial_3(\sigma) = (\sigma \circ d_3^0) - (\sigma \circ d_3^1) + (\sigma \circ d_3^2) - (\sigma \circ d_3^3). \]
+La igualdad $\partial_2 \circ \partial_3 = 0$ es el caso $n = 2$ del \cref{thm:hs_dd0}. Explícitamente, si $\sigma \in \Delta_3(X)$, $(\partial_2 \circ \partial_3)(\sigma) = \sum_{i=0}^{3}\sum_{j=0}^{2} (-1)^{i+j} \sigma \circ d_3^i \circ d_2^j$ tiene $12$ términos, que se cancelan en los $6$ pares
 \begin{gather*}
 (1,0)\leftrightarrow(0,0),\quad (2,0)\leftrightarrow(0,1),\quad (3,0)\leftrightarrow(0,2), \\
 (2,1)\leftrightarrow(1,1),\quad (3,1)\leftrightarrow(1,2),\quad (3,2)\leftrightarrow(2,2),
@@ -236,7 +234,7 @@ Por el \cref{thm:hs_dd0}, si $n \in \mathbb{Z}_{\geq 1}$, automáticamente $\ope
 \end{diagramaancho}
 si $a \in S_{n+1}(X)$, entonces $\partial_n(\partial_{n+1}(a)) = (\partial_n \circ \partial_{n+1})(a) = 0$. Como todos los grupos son abelianos, $\operatorname{Im}(\partial_{n+1})$ es un subgrupo normal de $\ker(\partial_n)$ y podemos hablar del grupo cociente.
 
-\begin{definicion}{Homología singular [C17.17] \marcaC}{hs_homologia}
+\begin{definicion}{Homología singular [C17.17]}{hs_homologia}
 Sea $X$ un espacio topológico y sea $n \geq 0$. El \textbf{$n$-ésimo grupo de homología} (singular) de $X$ es
 \[ H_n(X) := \frac{\ker(\partial_n)}{\operatorname{Im}(\partial_{n+1})}. \]
 La \textbf{homología} u \textbf{homología singular} de $X$ es la familia de grupos abelianos $H_*(X) := \{H_n(X)\}_{n \geq 0}$.
@@ -265,7 +263,7 @@ Recordemos que si $G$ es un grupo y $N \trianglelefteq G$, el cociente $G/N$ es 
 \[ a \sim b \iff a - b \in \operatorname{Im}(\partial_{n+1}) \iff \exists\, c \in S_{n+1}(X) : a - b = \partial_{n+1}(c). \]
 \end{observacion}
 
-\begin{definicion}{Ciclos y bordes [C18.3] \marcaC}{hs_ciclos_bordes}
+\begin{definicion}{Ciclos y bordes [C18.3]}{hs_ciclos_bordes}
 Sea $X$ un espacio topológico y sea $n \geq 0$.
 \begin{itemize}
     \item A los elementos de $S_n(X)$ se les llama \textbf{cadenas singulares} o $\mathbb{Z}$-cadenas singulares.
@@ -344,7 +342,7 @@ pues la suma $1 - 1 + \dots \pm 1$ de $n+1$ términos vale $1$ si $n$ es par y $
 
 \subsection{Homomorfismos inducidos en homología}
 
-\begin{definicion}{Homomorfismo inducido entre cadenas [C18.6] \marcaC}{hs_Sn_f}
+\begin{definicion}{Homomorfismo inducido entre cadenas [C18.6]}{hs_Sn_f}
 Sean $X$, $Y$ espacios topológicos, sea $f \colon X \to Y$ continua y sea $n \geq 0$. Definimos
 \[ S_n(f) \colon S_n(X) \to S_n(Y), \qquad \sum_{i=1}^r a_i \sigma_i \longmapsto \sum_{i=1}^r a_i (f \circ \sigma_i), \]
 con $a_1, \dots, a_r \in \mathbb{Z}$ y $\sigma_1, \dots, \sigma_r \in \Delta_n(X)$, $\sigma_i \colon \Delta_n \to X$. Es un homomorfismo de grupos. Obtenemos el diagrama
@@ -370,7 +368,7 @@ Si $f \colon X \to Y$ es continua, $S_n(f) \colon S_n(X) \to S_n(Y)$ lleva cada 
 \[ S_n(f)\Big(\sum_{i=1}^r \alpha_i \sigma_i\Big) = \sum_{i=1}^r \alpha_i\, S_n(f)(\sigma_i) = \sum_{i=1}^r \alpha_i\, (f \circ \sigma_i) \in S_n(Y). \]
 \end{definicion}
 
-\begin{proposicion}{$S_*(f)$ conmuta con la frontera [C19.2] \marcaE}{hs_conmuta}
+\begin{proposicion}{$S_*(f)$ conmuta con la frontera [C19.2] \marcaT \marcaE}{hs_conmuta}
 Sea $f \colon X \to Y$ continua. Para todo $n \geq 1$,
 \[ S_{n-1}(f) \circ \partial_n^X = \partial_n^Y \circ S_n(f). \]
 Es decir, todos los cuadrados del diagrama de \cref{def:hs_Sn_f} conmutan.
@@ -389,12 +387,12 @@ Por linealidad basta comprobarlo sobre $\sigma \in \Delta_n(X)$:
 Recordemos que la homología de $X$ es $\{H_n(X)\}_{n \geq 0}$, con $H_n(X) = \ker(\partial_n)/\operatorname{Im}(\partial_{n+1})$ (\cref{def:hs_homologia}). El objetivo es probar que si $X \simeq Y$, entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
 \end{observacion}
 
-\begin{definicion}{Homomorfismo inducido en homología [C19.4] \marcaC}{hs_Hn_f}
+\begin{definicion}{Homomorfismo inducido en homología [C19.4]}{hs_Hn_f}
 Sea $f \colon X \to Y$ continua y sea $n \geq 0$. Definimos
 \[ H_n(f) \colon H_n(X) \to H_n(Y), \qquad \overline{c} \longmapsto \overline{S_n(f)(c)}. \]
 \end{definicion}
 
-\begin{proposicion}{$H_n(f)$ está bien definido [C19.5]}{hs_Hn_f_bien}
+\begin{proposicion}{$H_n(f)$ está bien definido [C19.5] \marcaE}{hs_Hn_f_bien}
 Sea $f \colon X \to Y$ continua. Para todo $n \geq 0$:
 \begin{enumerate}
     \item[1)] $H_n(f)$ está bien definido;
@@ -416,7 +414,7 @@ H_n(f)(\overline{c_1} + \overline{c_2}) &= H_n(f)(\overline{c_1 + c_2}) = \overl
 \end{align*}
 \end{proof}
 
-\begin{teorema}{Funtorialidad de $H_n$ [C19.6] \marcaE}{hs_funtorial}
+\begin{teorema}{Funtorialidad de $H_n$ [C19.6] \marcaT \marcaE}{hs_funtorial}
 $H_n$ es funtorial para todo $n \geq 0$:
 \begin{enumerate}
     \item[1)] $H_n(1_X) = 1_{H_n(X)}$;
@@ -439,7 +437,7 @@ Sean $f \colon X \to Y$, $g \colon Y \to X$ continuas con $f \circ g = 1_Y$ y $g
 
 \subsection{Complejos de cadenas y homotopías de cadenas}
 
-\begin{definicion}{Complejo de cadenas [C19.8] \marcaC}{hs_complejo}
+\begin{definicion}{Complejo de cadenas [C19.8]}{hs_complejo}
 Un \textbf{complejo de cadenas} es una sucesión de grupos abelianos conectados a través de homomorfismos de forma que la composición de dos homomorfismos consecutivos es igual a $0$:
 \begin{diagramaancho}
 \begin{tikzcd}
@@ -463,7 +461,7 @@ N_n \arrow[r, "\partial_n^N"'] & N_{n-1}
 conmuta para todo $n \geq 1$, es decir, $\phi_{n-1} \circ \partial_n^M = \partial_n^N \circ \phi_n$. Por la \cref{prop:hs_conmuta}, si $f \colon X \to Y$ es continua, $S_*(f) := \{S_n(f)\}_{n \geq 0}$ es un homomorfismo de complejos $S_*(X) \to S_*(Y)$.
 \end{definicion}
 
-\begin{definicion}{Homotopía de cadenas [C19.10] \marcaC}{hs_homotopia_cadenas}
+\begin{definicion}{Homotopía de cadenas [C19.10]}{hs_homotopia_cadenas}
 Sean $\phi, \psi \colon M \to N$ dos homomorfismos de complejos de cadenas. Diremos que $\phi$ y $\psi$ son \textbf{homotópicos}, $\phi \simeq \psi$, cuando existen homomorfismos de grupos abelianos $D_n \colon M_n \to N_{n+1}$, $n \geq 0$, tales que
 \[ \phi_n - \psi_n = \partial_{n+1}^N \circ D_n + D_{n-1} \circ \partial_n^M, \qquad \forall n \geq 0, \]
 con $D_{-1} = 0$:
@@ -475,17 +473,22 @@ con $D_{-1} = 0$:
 \end{diagramaancho}
 \end{definicion}
 
-\begin{proposicion}{Homomorfismo inducido en homología por un homomorfismo de complejos [C19.11]}{hs_Hn_phi}
+\begin{proposicion}{Homomorfismo inducido en homología por un homomorfismo de complejos [C19.11] \marcaE}{hs_Hn_phi}
 Si $\phi \colon M \to N$ es un homomorfismo de complejos de cadenas, se define
 \[ H_n(\phi) \colon H_n(M) \to H_n(N), \qquad \overline{c} \longmapsto \overline{\phi_n(c)}, \qquad c \in \ker(\partial_n^M), \]
-y $H_n(\phi)$ está bien definido.
+y $H_n(\phi)$ está bien definido y es un homomorfismo de grupos.
 \end{proposicion}
 
 \begin{proof}
 Si $c \in \ker(\partial_n^M)$, entonces $\partial_n^N(\phi_n(c)) = \phi_{n-1}(\partial_n^M(c)) = 0$, luego $\phi_n(c) \in \ker(\partial_n^N)$ (paso completado). Si $c - c' \in \operatorname{Im}(\partial_{n+1}^M)$, existe $a \in M_{n+1}$ con $c - c' = \partial_{n+1}^M(a)$, y
 \begin{align*}
 \phi_n(c) - \phi_n(c') &= \phi_n(\partial_{n+1}^M(a)) = (\phi_n \circ \partial_{n+1}^M)(a) = (\partial_{n+1}^N \circ \phi_{n+1})(a) \\
-&= \partial_{n+1}^N(\phi_{n+1}(a)) \in \operatorname{Im}(\partial_{n+1}^N). \qedhere
+&= \partial_{n+1}^N(\phi_{n+1}(a)) \in \operatorname{Im}(\partial_{n+1}^N).
+\end{align*}
+Además, $H_n(\phi)$ es homomorfismo de grupos pues
+\begin{align*}
+H_n(\phi)(\overline{c_1} + \overline{c_2}) &= \overline{\phi_n(c_1 + c_2)} = \overline{\phi_n(c_1) + \phi_n(c_2)} \\
+&= \overline{\phi_n(c_1)} + \overline{\phi_n(c_2)} = H_n(\phi)(\overline{c_1}) + H_n(\phi)(\overline{c_2}). \qedhere
 \end{align*}
 \end{proof}
 
@@ -503,14 +506,14 @@ Supongamos $\phi \simeq \psi$ y sea $n \geq 0$. Los homomorfismos $H_n(\phi)$ y 
 
 \subsection{Invariancia homotópica de la homología}
 
-\begin{teorema}{Lema del prisma [C19.13] \marcaC}{hs_prisma}
+\begin{teorema}{Lema del prisma [C19.13] \marcaT}{hs_prisma}
 Sea $X$ un espacio topológico y sean
 \[ i_0 \colon X \to X \times I, \ x \mapsto (x, 0), \qquad i_1 \colon X \to X \times I, \ x \mapsto (x, 1). \]
 Entonces los homomorfismos de complejos $S_*(i_0) = \{S_n(i_0)\}_{n \geq 0}$ y $S_*(i_1) = \{S_n(i_1)\}_{n \geq 0}$ de $S_*(X)$ en $S_*(X \times I)$ son homotópicos: $S_*(i_0) \simeq S_*(i_1)$.
 \begin{diagramaancho}
-\begin{tikzcd}[column sep=normal]
-\cdots \arrow[r] & S_{n+1}(X) \arrow[r] \arrow[d, shift right, "S_{n+1}(i_0)"'] \arrow[d, shift left, "S_{n+1}(i_1)"] & S_n(X) \arrow[r] \arrow[d, shift right] \arrow[d, shift left] & S_{n-1}(X) \arrow[r] \arrow[d, shift right] \arrow[d, shift left] & \cdots \\
-\cdots \arrow[r] & S_{n+1}(X \times I) \arrow[r] & S_n(X \times I) \arrow[r] & S_{n-1}(X \times I) \arrow[r] & \cdots
+\begin{tikzcd}[column sep=large, row sep=large]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] \arrow[d, shift right, "S_{n+1}(i_0)"'] \arrow[d, shift left, "S_{n+1}(i_1)"] & S_n(X) \arrow[r, "\partial_n^X"] \arrow[d, shift right, "S_n(i_0)"'] \arrow[d, shift left, "S_n(i_1)"] \arrow[dl, "D_n"'] & S_{n-1}(X) \arrow[r] \arrow[d, shift right, "S_{n-1}(i_0)"'] \arrow[d, shift left, "S_{n-1}(i_1)"] \arrow[dl, "D_{n-1}"'] & \cdots \\
+\cdots \arrow[r] & S_{n+1}(X \times I) \arrow[r, "\partial_{n+1}^{X \times I}"'] & S_n(X \times I) \arrow[r, "\partial_n^{X \times I}"'] & S_{n-1}(X \times I) \arrow[r] & \cdots
 \end{tikzcd}
 \end{diagramaancho}
 Como consecuencia (\cref{thm:hs_homotopia_cadenas_Hn}), $H_n(S_*(i_0)) = H_n(S_*(i_1))$ para todo $n \geq 0$.
@@ -538,12 +541,12 @@ H_n(f) &= H_n(F \circ i_0) = H_n(F) \circ H_n(i_0) \\
 \end{align*}
 \end{proof}
 
-\begin{corolario}{Invariancia homotópica de la homología [C19.16] \marcaC}{hs_invariancia}
-Si $X \simeq Y$ (\cref{def:def_eq_homotopica}), entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
+\begin{corolario}{Invariancia homotópica de la homología [C19.16] \marcaT}{hs_invariancia}
+Si $f \colon X \to Y$ es una equivalencia homotópica (\cref{def:def_eq_homotopica}), entonces $H_n(f) \colon H_n(X) \to H_n(Y)$ es un isomorfismo para todo $n \geq 0$. En particular, si $X \simeq Y$, entonces $H_n(X) \cong H_n(Y)$ para todo $n \geq 0$.
 \end{corolario}
 
 \begin{proof}
-Sean $f \colon X \to Y$ y $g \colon Y \to X$ continuas con $f \circ g \simeq 1_Y$ y $g \circ f \simeq 1_X$. Por el \cref{thm:hs_homotopas} y la funtorialidad,
+Sea $g \colon Y \to X$ continua con $f \circ g \simeq 1_Y$ y $g \circ f \simeq 1_X$. Por el \cref{thm:hs_homotopas} y la funtorialidad,
 \[ H_n(f) \circ H_n(g) = H_n(f \circ g) = H_n(1_Y) = 1_{H_n(Y)}, \]
 y análogamente $H_n(g) \circ H_n(f) = 1_{H_n(X)}$. Luego $H_n(f) \colon H_n(X) \to H_n(Y)$ es un isomorfismo con inverso $H_n(g)$.
 \end{proof}
@@ -564,7 +567,7 @@ Si $f \colon X \to Y$ es continua tenemos $S_n(f) \colon S_n(X) \to S_n(Y)$ y $H
 \end{observacion}
 % En el manuscrito de la clase 20 pone "Ker(d_n)/Im(d_n)": se entiende Im(d_{n+1}).
 
-\begin{proposicion}{Aplicaciones homótopas inducen homomorfismos de complejos homotópicos [C20.2] \marcaP}{hs_homotopas_cadenas}
+\begin{proposicion}{Aplicaciones homótopas inducen homomorfismos de complejos homotópicos [C20.2] \marcaC}{hs_homotopas_cadenas}
 Sean $f, g \colon X \to Y$ continuas. Si $f \simeq g$, entonces $S_*(f) \simeq S_*(g)$.
 \end{proposicion}
 
@@ -578,9 +581,10 @@ Sea $\{D_n \colon S_n(X) \to S_{n+1}(X \times I)\}_{n \geq 0}$ la homotopía ent
 \[ E_n := S_{n+1}(F) \circ D_n \colon S_n(X) \to S_{n+1}(Y), \qquad \forall n \geq 0. \]
 Solo queda comprobar que $S_n(f) - S_n(g) = \partial_{n+1}^Y \circ E_n + E_{n-1} \circ \partial_n^X$:
 \begin{diagramaancho}
-\begin{tikzcd}[column sep=large]
-S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] \arrow[d, shift right] \arrow[d, shift left] & S_n(X) \arrow[r, "\partial_n^X"] \arrow[d, shift right, "S_n(f)"'] \arrow[d, shift left, "S_n(g)"] \arrow[dl, "E_n"'] & S_{n-1}(X) \arrow[d, shift right] \arrow[d, shift left] \arrow[dl, "E_{n-1}"'] \\
-S_{n+1}(Y) \arrow[r, "\partial_{n+1}^Y"'] & S_n(Y) \arrow[r, "\partial_n^Y"'] & S_{n-1}(Y)
+\begin{tikzcd}[column sep=large, row sep=large]
+\cdots \arrow[r] & S_{n+1}(X) \arrow[r, "\partial_{n+1}^X"] \arrow[d, shift right, "S_{n+1}(i_0)"'] \arrow[d, shift left, "S_{n+1}(i_1)"] & S_n(X) \arrow[r, "\partial_n^X"] \arrow[d, shift right, "S_n(i_0)"'] \arrow[d, shift left, "S_n(i_1)"] \arrow[dl, "D_n"'] & S_{n-1}(X) \arrow[r] \arrow[d, shift right, "S_{n-1}(i_0)"'] \arrow[d, shift left, "S_{n-1}(i_1)"] \arrow[dl, "D_{n-1}"'] & \cdots \\
+\cdots \arrow[r] & S_{n+1}(X \times I) \arrow[r, "\partial_{n+1}^{X \times I}"'] \arrow[d, "S_{n+1}(F)"'] & S_n(X \times I) \arrow[r, "\partial_n^{X \times I}"'] \arrow[d, "S_n(F)"'] & S_{n-1}(X \times I) \arrow[r] \arrow[d, "S_{n-1}(F)"'] & \cdots \\
+\cdots \arrow[r] & S_{n+1}(Y) \arrow[r, "\partial_{n+1}^Y"'] & S_n(Y) \arrow[r, "\partial_n^Y"'] & S_{n-1}(Y) \arrow[r] & \cdots
 \end{tikzcd}
 \end{diagramaancho}
 En efecto, usando la \cref{prop:hs_conmuta} para $F$,
@@ -606,7 +610,7 @@ Veamos que
 \[ \operatorname{Im}(\partial_1) = A := \left\{\sum_{i=1}^r n_i x_i : \begin{array}{l} \sum_{i=1}^r n_i = 0,\ r \geq 0, \\ n_1, \dots, n_r \in \mathbb{Z},\ x_1, \dots, x_r \in X \end{array}\right\}. \]
 \begin{itemize}
     \item $\operatorname{Im}(\partial_1) \subseteq A$, claramente: cada $\partial_1(\sigma) = \sigma(0,1) - \sigma(1,0)$ tiene suma de coeficientes $0$, y $A$ es un subgrupo.
-    \item $\operatorname{Im}(\partial_1) \supseteq A$. Sea $\sum_{i=1}^r n_i x_i$ un elemento de $A$ y sea $x_0$ un elemento cualquiera de $X$. Puesto que $X$ es arco-conexo, cada $x_i$ está conectado con $x_0$ a través de un arco: existe $\alpha_i \colon I \to X$ continua con $\alpha_i(0) = x_i$ y $\alpha_i(1) = x_0$, y por \cref{obs:hs_delta0_delta1} existe $\omega_i \in \Delta_1(X)$, $\omega_i \colon \Delta_1 \to X$, con $\omega_i(0,1) = x_i$ y $\omega_i(1,0) = x_0$. Sea $c$ la $1$-cadena $c = \sum_{i=1}^r n_i \omega_i$. Entonces
+    \item $\operatorname{Im}(\partial_1) \supseteq A$. Sea $\sigma = \sum_{i=1}^r n_i x_i \in A$. Si $\sigma = 0$, basta tomar $c = 0$. En otro caso, fijemos $x_0 \in X$; puesto que $X$ es arco-conexo, cada $x_i$ está conectado con $x_0$ a través de un arco: existe $\alpha_i \colon I \to X$ continua con $\alpha_i(0) = x_0$ y $\alpha_i(1) = x_i$, y por \cref{obs:hs_delta0_delta1} existe $\omega_i \in \Delta_1(X)$, $\omega_i \colon \Delta_1 \to X$, con $\omega_i(1,0) = x_0$ y $\omega_i(0,1) = x_i$. Sea $c$ la $1$-cadena $c = \sum_{i=1}^r n_i \omega_i$. Entonces
     \begin{align*}
 \partial_1(c) &= \sum_{i=1}^r n_i\, \partial_1(\omega_i) = \sum_{i=1}^r n_i \big(\omega_i(0,1) - \omega_i(1,0)\big) = \sum_{i=1}^r n_i x_i - \sum_{i=1}^r n_i x_0 \\
 &= \sum_{i=1}^r n_i x_i - x_0 \underbrace{\sum_{i=1}^r n_i}_{0} = \sum_{i=1}^r n_i x_i.
@@ -631,7 +635,7 @@ donde $H_1(X) = \ker(\partial_1)/\operatorname{Im}(\partial_2)$.
 % X contráctil => H_n(X) = Z (n=0) / 0 (n>=1), X arco-conexo => H_0(X) ~= Z, y S_*(i_0) ~= S_*(i_1).
 % También se escribe por errata en el manuscrito "alpha^0(x,y) = alpha(y)" con "sigma(0,1) - sigma(1,0) = 0 <=> sigma(0,1) = sigma(1,0)".
 
-\begin{teorema}{Teorema de Hurewicz [C20.5] \marcaT}{hs_hurewicz}
+\begin{teorema}{Teorema de Hurewicz [C20.5]}{hs_hurewicz}
 Sea $X$ un espacio arco-conexo y $x_0 \in X$. El homomorfismo de Hurewicz $\phi \colon \pi_1(X, x_0) \to H_1(X)$ (\cref{def:hs_hurewicz_def}) cumple:
 \begin{enumerate}
     \item $\phi$ está bien definido;
@@ -656,6 +660,8 @@ Si $X$ es arco-conexo, entonces
 \begin{proof}
 Consecuencia inmediata del \cref{thm:hs_hurewicz} y del primer teorema de isomorfía.
 \end{proof}
+
+El teorema de Hurewicz se generaliza (no de manera inmediata) a los grupos $H_n(X)$ para $n \geq 2$, estableciendo así una conexión entre los grupos de homotopía de orden superior y los grupos de homología (véase Hatcher, p.~366).
 
 \begin{observacion}{De $\pi_1(X,x_0)$ a $H_1(X)$: buena definición [C20.8]}{hs_pi1_H1}
 Sea $x_0 \in X$. A cada lazo $\alpha$ en $x_0$ le asociamos el $1$-símplex singular $\alpha^0 \in \Delta_1(X)$, $\alpha^0(x_0', x_1') = \alpha(x_1')$ (el lazo visto sobre $\Delta_1 \cong I$; con este convenio $\partial_1(\alpha^0) = \alpha(1) - \alpha(0) = x_0 - x_0 = 0$, así que $\alpha^0$ es un $1$-ciclo). Se considera
@@ -701,8 +707,6 @@ Llamando $\delta := F \circ (x_1, x_1)$ a la imagen de la diagonal,
 \[ \partial_2(\tau_1 - \tau_2) = \big(c_{x_0} - \delta + \alpha^0\big) - \big((\alpha')^0 - \delta + c_{x_0}\big) = \alpha^0 - (\alpha')^0, \]
 pues $F(1, \cdot)$ y $F(0, \cdot)$ son el mismo $1$-símplex constante $c_{x_0}$, y $F(\cdot, 0) = \alpha$, $F(\cdot, 1) = \alpha'$.
 \end{observacion}
-% REVISAR: la última línea del manuscrito ("... = alpha^0 - (alpha')^0 (Probadlo)") se ha leído como «probadlo»;
-% podría ser «probable». La comprobación es propia, con el convenio alpha^0(x_0,x_1) = alpha(x_1).
 
 \textbf{04/12/2026 (Clase 21)}
 
@@ -792,8 +796,11 @@ Para aplicaciones continuas entre esferas $S^n$ ($n \ge 1$) se cumplen:
     \end{tikzcd}
     \end{center}
     Como $S^n \setminus \{x_0\} \cong \mathbb{R}^n$ es contráctil y $n \ge 1$, $H_n(S^n \setminus \{x_0\}) = 0$ (\cref{cor:hs_contractil}). Así, $H_n(f) = H_n(i) \circ H_n(\tilde{f}) = 0$, luego $H_n(f)(\bar{c}) = 0 = 0\cdot\bar{c}$ y $\deg_h(f) = 0$.
-    \item Sean $d = \deg_h(g)$ y $e = \deg_h(f)$, de modo que $H_n(f)(\bar{c}) = e\,\bar{c}$ y $H_n(g)(\bar{c}) = d\,\bar{c}$ para todo $\bar{c} \in H_n(S^n)$. Por funtorialidad,
-    \[ H_n(g \circ f)(\bar{c}) = \big(H_n(g) \circ H_n(f)\big)(\bar{c}) = H_n(g)(e\,\bar{c}) = e\,H_n(g)(\bar{c}) = ed\,\bar{c}, \qquad \forall \bar{c} \in H_n(S^n), \]
+    \item Sean $d = \deg_h(g)$ y $e = \deg_h(f)$, de modo que $H_n(f)(\bar{c}) = e\,\bar{c}$ y $H_n(g)(\bar{c}) = d\,\bar{c}$ para todo $\bar{c} \in H_n(S^n)$. Por funtorialidad, para todo $\bar{c} \in H_n(S^n)$,
+    \begin{align*}
+    H_n(g \circ f)(\bar{c}) &= \big(H_n(g) \circ H_n(f)\big)(\bar{c}) = H_n(g)(e\,\bar{c}) \\
+    &= e\,H_n(g)(\bar{c}) = ed\,\bar{c},
+    \end{align*}
     luego $\deg_h(g \circ f) = \deg_h(g)\cdot\deg_h(f)$.
     \item Si $f \colon S^n \to S^n$ es equivalencia homotópica, existe $g \colon S^n \to S^n$ continua con $f \circ g \simeq 1_{S^n}$ y $g \circ f \simeq 1_{S^n}$. Por (1), (3) y el \cref{thm:hs_hopf},
     \[ \deg_h(f)\cdot\deg_h(g) = \deg_h(f \circ g) = \deg_h(1_{S^n}) = 1. \]
@@ -816,7 +823,7 @@ Sea $n \ge 1$. Existe un campo de vectores tangente a $S^n$ continuo y no nulo e
 \end{teorema}
 
 \begin{proof}
-($\implies$) Por reducción al absurdo, supongamos que existe $\sigma \colon S^n \to \mathbb{R}^{n+1}$ continua tal que $\sigma(x) \neq 0$ y $\sigma(x) \cdot x = 0$ (producto escalar) para todo $x \in S^n$. Sin pérdida de generalidad podemos suponer $\|\sigma(x)\| = 1$ para todo $x \in S^n$ (dividiendo por $\|\sigma(x)\|$). Definimos la aplicación continua
+($\implies$) Por reducción al absurdo, supongamos que existe $\sigma \colon S^n \to \mathbb{R}^{n+1}$ continua con $\sigma(x) \neq 0$ y $\sigma(x) \cdot x = 0$ (producto escalar) para todo $x \in S^n$. Dividiendo por $\|\sigma(x)\|$, podemos suponer $\|\sigma(x)\| = 1$ para todo $x \in S^n$. Definimos la aplicación continua
 \[ F \colon S^n \times I \longrightarrow S^n, \qquad F(x, t) = \cos(t\pi)\,x + \sin(t\pi)\,\sigma(x). \]
 (Como $\|x\| = \|\sigma(x)\| = 1$ y $x \cdot \sigma(x) = 0$, se cumple $\|F(x,t)\|^2 = \cos^2(t\pi) + \sin^2(t\pi) = 1$, así que $F(x,t) \in S^n$.) Puesto que $F_0(x) = x$ y $F_1(x) = -x$, $F$ es una homotopía $1_{S^n} \simeq -1_{S^n}$. Por el \cref{thm:hs_hopf}, la \cref{prop:hs_prop_grado_h} y el \cref{cor:hs_grado_antipodal},
 \[ 1 = \deg_h(1_{S^n}) = \deg_h(-1_{S^n}) = (-1)^{n+1}, \]
@@ -833,7 +840,7 @@ verifica $\sigma(x) \cdot x = 0$ y $\|\sigma(x)\| = \|x\| = 1 \neq 0$ para todo 
 \subsection{Grado homológico y aplicaciones}
 
 \begin{observacion}{Homología de las esferas y grado homológico [C22.1]}{hs_grado_homologico}
-Para la esfera $n$-dimensional $S^n = \{x \in \mathbb{R}^{n+1} : \|x\| = 1\}$ se tiene (mediante homología relativa y la sucesión exacta de Mayer-Vietoris, aún por ver):
+(Recordatorio de \cref{thm:hs_homologia_esferas,def:hs_grado_homologico_def,thm:hs_milnor}.) Para la esfera $n$-dimensional $S^n = \{x \in \mathbb{R}^{n+1} : \|x\| = 1\}$ se tiene (mediante homología relativa y la sucesión exacta de Mayer--Vietoris, aún por ver):
 \[ H_k(S^n) \cong \begin{cases} \mathbb{Z} & \text{si } k \in \{0, n\}, \\ 0 & \text{en caso contrario.} \end{cases} \]
 Sea $f \colon S^n \to S^n$ una aplicación continua, con $n \geq 1$. El homomorfismo inducido
 \[ H_n(f) \colon H_n(S^n) \longrightarrow H_n(S^n) \]
@@ -861,11 +868,10 @@ S^1 \arrow[ur, "\widehat{\alpha}"'] &
 \end{center}
 La condición $\widehat{\alpha} \circ q = \alpha$ equivale a $\widehat{\alpha}(e^{2\pi i t}) = \alpha(t)$ para todo $t \in I$. Para cada $z \in S^1$, si $z = q(t)$ con $t \in I$, definimos $\widehat{\alpha}(z) = \alpha(t)$. Esta aplicación está bien definida porque $\alpha(0) = \alpha(1)$, y es la única aplicación $S^1 \to S^1$ tal que $\widehat{\alpha} \circ q = \alpha$.
 
-Para ver que $\widehat{\alpha}$ es continua, podemos usar la rama del logaritmo $\log_\alpha(z) = \log|z| + i \arg_\alpha(z)$ en $\mathbb{C} \setminus H_\alpha$ (donde $\arg_\alpha(z) \in (\alpha - \pi, \alpha + \pi)$ y $H_\alpha$ es la semirrecta de ángulo $\alpha - \pi$). En particular, con $\log_\pi \colon \mathbb{C} \setminus (-\infty, 0] \to \mathbb{C}$ (aunque en el dibujo del manuscrito se toma el corte en la semirrecta positiva para $z \neq 1$), si $z = e^{2\pi i t}$ se tiene $\log_\pi(z) = 2\pi i t$, luego $t = \frac{\log_\pi(z)}{2\pi i}$, y
+Para ver que $\widehat{\alpha}$ es continua, podemos usar la rama del logaritmo $\log_\alpha(z) = \log|z| + i \arg_\alpha(z)$ en $\mathbb{C} \setminus H_\alpha$ (donde $\arg_\alpha(z) \in (\alpha - \pi, \alpha + \pi)$ y $H_\alpha$ es la semirrecta de ángulo $\alpha - \pi$). En particular, con $\log_\pi \colon \mathbb{C} \setminus [0, +\infty) \to \mathbb{C}$ (con $\arg_\pi(z) \in (0, 2\pi)$ y corte en la semirrecta positiva $H_\pi = [0, +\infty)$), si $z = e^{2\pi i t}$ con $t \in (0,1)$ se tiene $\log_\pi(z) = 2\pi i t$, luego $t = \frac{\log_\pi(z)}{2\pi i}$, y
 \[ \widehat{\alpha}(z) = \begin{cases} \alpha\!\left(\dfrac{\log_\pi(z)}{2\pi i}\right) & \text{si } z \neq 1, \\[2ex] x_0 & \text{si } z = 1. \end{cases} \]
 Como $\alpha(0) = \alpha(1) = x_0$, los límites laterales cuando $z \to 1$ coinciden con $x_0$, luego $\widehat{\alpha}$ es continua.
 \end{observacion}
-% REVISAR: en el manuscrito se escribe "log_pi(e^{2 pi i t}) = 2 pi t" (falta la "i" en el lado derecho, luego sí divide por "2 pi i" correctamente) y se usa el nombre log_pi aunque para evitar el salto en z = 1 la rama ha de tomar argumento en (0, 2pi), no en (0, 2pi) U ... (es decir, alpha = pi da arg en (0, 2pi), con corte en H_pi = [0, +infty), lo cual sí coincide!).
 
 \begin{definicion}{Identificación [C22.3]}{hs_identificacion}
 Alternativamente, la continuidad de $\widehat{\alpha}$ se obtiene mediante el concepto de identificación. Una aplicación continua y sobreyectiva $f \colon X \to Y$ se dice una \emph{identificación} (o aplicación cociente) cuando la topología en $Y$ es
@@ -985,14 +991,17 @@ entonces, aplicando el lema algebraico que probamos a continuación, obtendremos
 En efecto, definimos
 \[ \Psi \colon \bigoplus_{\lambda \in \Lambda} G_\lambda \longrightarrow \bigoplus_{\lambda \in \Lambda} \frac{G_\lambda}{H_\lambda}, \qquad (g_\lambda)_{\lambda \in \Lambda} \longmapsto ([g_\lambda])_{\lambda \in \Lambda}. \]
 Claramente $\Psi$ es un homomorfismo de grupos sobreyectivo y su núcleo es
-\[ \ker(\Psi) = \big\{(g_\lambda)_{\lambda \in \Lambda} : [g_\lambda] = 0 \;\forall \lambda \in \Lambda\big\} = \big\{(g_\lambda)_{\lambda \in \Lambda} : g_\lambda \in H_\lambda \;\forall \lambda \in \Lambda\big\} = \bigoplus_{\lambda \in \Lambda} H_\lambda. \]
+\begin{align*}
+\ker(\Psi) &= \big\{(g_\lambda)_{\lambda \in \Lambda} : [g_\lambda] = 0 \;\forall \lambda \in \Lambda\big\} \\
+&= \big\{(g_\lambda)_{\lambda \in \Lambda} : g_\lambda \in H_\lambda \;\forall \lambda \in \Lambda\big\} = \bigoplus_{\lambda \in \Lambda} H_\lambda.
+\end{align*}
 Por el primer teorema de isomorfía se sigue el isomorfismo buscado.
 
 \emph{Descomposición de cadenas y fronteras.} Recordemos que $S_n(X)$ es el grupo abeliano libre generado por $\Delta_n(X)$ (\cref{def:hs_cadenas}, \cref{def:hs_simplices_singulares}). Como el $n$-símplex estándar $\Delta_n$ es arco-conexo y cada $\sigma \in \Delta_n(X)$ es continua, $\sigma(\Delta_n)$ es arco-conexo, de modo que existe un único $\lambda \in \Lambda$ tal que $\operatorname{Im}(\sigma) \subseteq X_\lambda$. Por tanto,
 \[ \Delta_n(X) = \bigsqcup_{\lambda \in \Lambda} \Delta_n(X_\lambda), \]
 y como consecuencia se tiene
 \[ S_n(X) = \bigoplus_{\lambda \in \Lambda} S_n(X_\lambda). \]
-Por definición del operador frontera (\cref{def:hs_frontera}), para todo $\sigma \in \Delta_n(X)$ es $\partial_n(\sigma) = \sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)$ (y para $\sigma \in \Delta_{n+1}(X)$ es $\partial_{n+1}(\sigma) = \sum_{i=0}^{n+1} (-1)^i (\sigma \circ d_{n+1}^i)$). Si $\tau \in \Delta_n(X_\lambda)$ (es decir, $\tau \colon \Delta_n \to X_\lambda$), cada cara $\tau \circ d_n^i$ toma valores en $X_\lambda$, luego $\partial_n(\tau) \in S_{n-1}(X_\lambda)$ (y análogamente $\partial_{n+1}(\tau) \in S_n(X_\lambda)$ para $\tau \in \Delta_{n+1}(X_\lambda)$). En definitiva,
+Por definición del operador frontera (\cref{def:hs_frontera}), para todo $\sigma \in \Delta_n(X)$ (con $n \ge 1$) es $\partial_n(\sigma) = \sum_{i=0}^n (-1)^i (\sigma \circ d_n^i)$ (y para $\sigma \in \Delta_{n+1}(X)$ es $\partial_{n+1}(\sigma) = \sum_{i=0}^{n+1} (-1)^i (\sigma \circ d_{n+1}^i)$). Si $\tau \in \Delta_n(X_\lambda)$ (es decir, $\tau \colon \Delta_n \to X_\lambda$), cada cara $\tau \circ d_n^i$ toma valores en $X_\lambda$, luego $\partial_n(\tau) \in S_{n-1}(X_\lambda)$ (y análogamente $\partial_{n+1}(\tau) \in S_n(X_\lambda)$ para $\tau \in \Delta_{n+1}(X_\lambda)$). Para $n = 0$, $\partial_0 = 0$, de modo que también trivialmente $\partial_0^\lambda = \partial_0|_{S_0(X_\lambda)}$. En definitiva,
 \[ \partial_n^\lambda = \partial_n|_{S_n(X_\lambda)}. \]
 Así pues, $\partial_n$ actúa componente a componente sobre $\bigoplus_{\lambda \in \Lambda} S_n(X_\lambda)$: para $c = \sum_{\lambda \in \Lambda} c_\lambda$ (con $c_\lambda \in S_n(X_\lambda)$, casi todos nulos), se tiene $\partial_n(c) = \sum_{\lambda \in \Lambda} \partial_n^\lambda(c_\lambda) = 0$ si y solo si $\partial_n^\lambda(c_\lambda) = 0$ para todo $\lambda \in \Lambda$. De aquí se sigue directamente que $\ker(\partial_n) = \bigoplus_{\lambda \in \Lambda} \ker(\partial_n^\lambda)$ e $\operatorname{Im}(\partial_{n+1}) = \bigoplus_{\lambda \in \Lambda} \operatorname{Im}(\partial_{n+1}^\lambda)$.
 \end{proof}
@@ -1008,9 +1017,9 @@ es decir, tantas copias de $\mathbb{Z}$ como arco-componentes tiene $X$.
 Consecuencia inmediata de la \cref{prop:hs_arcocomponentes} para $n = 0$ y del \cref{thm:hs_H0} aplicado a cada arco-componente $X_\lambda$.
 \end{proof}
 
-\subsection{Sucesión exacta de Mayer-Vietoris}
+\subsection{Sucesión exacta de Mayer--Vietoris}
 
-\begin{definicion}{Sucesión exacta de grupos abelianos [C23.3] \marcaC}{hs_sucesion_exacta}
+\begin{definicion}{Sucesión exacta de grupos abelianos [C23.3]}{hs_sucesion_exacta}
 Consideremos un diagrama (o \emph{sucesión}) de grupos abelianos:
 \[ \cdots \longrightarrow G_n \xrightarrow{\varphi_n} G_{n-1} \xrightarrow{\varphi_{n-1}} \cdots \longrightarrow G_1 \xrightarrow{\varphi_1} G_0 \xrightarrow{\varphi_0} 0 \qquad (*) \]
 Diremos que la sucesión $(*)$ es \emph{exacta} cuando
@@ -1019,18 +1028,27 @@ Esta condición no solo indica que $(*)$ es un complejo de cadenas (\cref{def:hs
 \end{definicion}
 % REVISAR: en el manuscrito (pág. 02) la condición subrayada aparece como "Im(\varphi_n) = ker(\varphi_{n+1}), para todo n >= 1" (índices intercambiados respecto al diagrama G_n ->^{\varphi_n} G_{n-1} y a la línea siguiente "ker(\varphi_n)/Im(\varphi_{n+1}) = 0, \forall n >= 0"); se ha corregido a Im(\varphi_{n+1}) = ker(\varphi_n) para todo n >= 0.
 
-\begin{teorema}{Sucesión exacta de Mayer-Vietoris [C23.4] \marcaT}{hs_mayer_vietoris_teo}
+\begin{teorema}{Sucesión exacta de Mayer--Vietoris [C23.4] \marcaT}{hs_mayer_vietoris_teo}
 Sea $X$ un espacio topológico y sean $U, V$ abiertos de $X$ tales que $X = U \cup V$. Entonces existe una sucesión exacta larga (\cref{def:hs_sucesion_exacta}):
 \begin{align*}
-\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \longrightarrow \cdots \\
-\cdots \longrightarrow H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0,
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \\
+&\xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \\
+&\xrightarrow{\psi_{n-1}} \cdots \xrightarrow{c_2} H_1(U \cap V) \xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \\
+&\xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \\
+&\xrightarrow{\psi_0} H_0(X) \longrightarrow 0,
 \end{align*}
 donde:
 \begin{itemize}
     \item si $i \colon U \cap V \hookrightarrow U$ y $j \colon U \cap V \hookrightarrow V$ son las inclusiones, con homomorfismos inducidos $H_n(i) \colon H_n(U \cap V) \to H_n(U)$ y $H_n(j) \colon H_n(U \cap V) \to H_n(V)$ (\cref{def:hs_Hn_f}), entonces
-    \[ \varphi_n \colon H_n(U \cap V) \longrightarrow H_n(U) \oplus H_n(V), \qquad \bar{c} \longmapsto \big(H_n(i)(\bar{c}),\, H_n(j)(\bar{c})\big); \]
+    \begin{align*}
+    \varphi_n \colon H_n(U \cap V) &\longrightarrow H_n(U) \oplus H_n(V), \\
+    \bar{c} &\longmapsto \big(H_n(i)(\bar{c}),\, H_n(j)(\bar{c})\big);
+    \end{align*}
     \item si $k \colon U \hookrightarrow X$ y $l \colon V \hookrightarrow X$ son las inclusiones, con homomorfismos inducidos $H_n(k) \colon H_n(U) \to H_n(X)$ y $H_n(l) \colon H_n(V) \to H_n(X)$, entonces
-    \[ \psi_n \colon H_n(U) \oplus H_n(V) \longrightarrow H_n(X), \qquad (\bar{c}, \bar{d}) \longmapsto H_n(k)(\bar{c}) - H_n(l)(\bar{d}); \]
+    \begin{align*}
+    \psi_n \colon H_n(U) \oplus H_n(V) &\longrightarrow H_n(X), \\
+    (\bar{c}, \bar{d}) &\longmapsto H_n(k)(\bar{c}) - H_n(l)(\bar{d});
+    \end{align*}
     \item los homomorfismos $c_n \colon H_n(X) \to H_{n-1}(U \cap V)$ se denominan \emph{homomorfismos conectores} (su construcción y la demostración del teorema no se ven en clase; pueden consultarse en Hatcher, Deo, Vick o Munkres).
 \end{itemize}
 \end{teorema}
@@ -1049,7 +1067,7 @@ La inclusión $\supseteq$ es inmediata pues $p(-kb, ka) = -akb + bka = 0$. Para 
 Finalmente, la aplicación $\mathbb{Z} \to H$ dada por $k \mapsto k(-b, a)$ es un homomorfismo sobreyectivo e inyectivo (puesto que $(-b, a) \neq (0,0)$), luego $H \cong \mathbb{Z}$.
 \end{proof}
 
-\begin{proposicion}{Homología de $S^1$ mediante Mayer-Vietoris [C23.6] \marcaP}{hs_homologia_S1_mv}
+\begin{proposicion}{Homología de $S^1$ mediante Mayer--Vietoris [C23.6] \marcaP}{hs_homologia_S1_mv}
 Se cumple
 \[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & \text{si } n \in \{0, 1\}, \\ 0 & \text{si } n \notin \{0, 1\}. \end{cases} \]
 \end{proposicion}
@@ -1058,7 +1076,10 @@ Se cumple
 Como $S^1$ es arco-conexo, $H_0(S^1) \cong \mathbb{Z}$ (\cref{thm:hs_H0}). Consideremos el recubrimiento abierto $S^1 = U \cup V$ dado por
 \[ U = S^1 \setminus \{(0,1)\}, \qquad V = S^1 \setminus \{(0,-1)\}. \]
 Ambos abiertos son contráctiles, luego por el \cref{cor:hs_contractil} se tiene $H_0(U) \cong H_0(V) \cong \mathbb{Z}$ y $H_n(U) = H_n(V) = 0$ para todo $n \ge 1$. Su intersección $U \cap V = I_1 \sqcup I_2$ consta de dos arco-componentes abiertas contráctiles, por lo que aplicando la \cref{prop:hs_arcocomponentes} y el \cref{cor:hs_contractil}:
-\[ H_n(U \cap V) \cong H_n(I_1) \oplus H_n(I_2) = 0 \quad (n \ge 1), \qquad H_0(U \cap V) \cong H_0(I_1) \oplus H_0(I_2) \cong \mathbb{Z} \oplus \mathbb{Z}. \]
+\begin{align*}
+H_n(U \cap V) &\cong H_n(I_1) \oplus H_n(I_2) = 0 \quad (n \ge 1), \\
+H_0(U \cap V) &\cong H_0(I_1) \oplus H_0(I_2) \cong \mathbb{Z} \oplus \mathbb{Z}.
+\end{align*}
 
 \emph{Caso $n \ge 2$.} En la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) aparece el tramo
 \[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^1) \xrightarrow{c_n} H_{n-1}(U \cap V) = 0, \]
@@ -1091,8 +1112,11 @@ Sea ahora $k \ge 2$ (lo que abarca en particular $k = 2$) y supongamos el result
 
 Como $S^k$ es arco-conexo, $H_0(S^k) \cong \mathbb{Z}$ (\cref{thm:hs_H0}).
 
-Para $n \ge 2$, la sucesión exacta de Mayer-Vietoris (\cref{thm:hs_mayer_vietoris_teo}) contiene el tramo
-\[ 0 = H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(S^k) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) = 0, \]
+Para $n \ge 2$, la sucesión exacta de Mayer--Vietoris (\cref{thm:hs_mayer_vietoris_teo}) contiene el tramo
+\begin{align*}
+0 = H_n(U) \oplus H_n(V) &\xrightarrow{\psi_n} H_n(S^k) \\
+&\xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) = 0,
+\end{align*}
 por lo que $c_n$ es un isomorfismo: $H_n(S^k) \cong H_{n-1}(U \cap V) \cong H_{n-1}(S^{k-1})$. Puesto que $n - 1 \ge 1$, la hipótesis de inducción da $H_n(S^k) \cong \mathbb{Z}$ si $n - 1 = k - 1$ (es decir, $n = k$) y $H_n(S^k) = 0$ si $n \neq k$.
 
 Para $n = 1$, como $k \ge 2$, la esfera $S^{k-1}$ es arco-conexa y $H_0(U \cap V) \cong H_0(S^{k-1}) \cong \mathbb{Z}$. La cola de la sucesión exacta de Mayer-Vietoris es
@@ -1100,22 +1124,27 @@ Para $n = 1$, como $k \ge 2$, la esfera $S^{k-1}$ es arco-conexa y $H_0(U \cap V
 Por exactitud, $\operatorname{Im}(\psi_0) = \mathbb{Z}$, luego $(\mathbb{Z} \oplus \mathbb{Z})/\ker(\psi_0) \cong \mathbb{Z}$, y por la \cref{prop:hs_lema_Z2} se obtiene $\operatorname{Im}(\varphi_0) = \ker(\psi_0) \cong \mathbb{Z}$. Así, $\mathbb{Z}/\ker(\varphi_0) \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$. Como todo cociente de $\mathbb{Z}$ por un subgrupo no nulo es finito, necesariamente $\ker(\varphi_0) = 0$. Finalmente, $\ker(c_1) = \operatorname{Im}(\psi_1) = 0$ e $\operatorname{Im}(c_1) = \ker(\varphi_0) = 0$, de donde $H_1(S^k) = 0$.
 \end{proof}
 
-\textbf{18/12/2026 (Clase 24)}
+\bigskip
+\noindent\textbf{18/12/2026 (Clase 24)}\par\nopagebreak
 
-\subsection{Aplicaciones de Mayer-Vietoris, característica de Euler-Poincaré y superficies}
+\subsection{Mayer--Vietoris, característica de Euler--Poincaré y superficies}
 
-\begin{observacion}{Sucesión exacta de Mayer-Vietoris [C24.1]}{hs_mayer_vietoris}
-Recordemos el \cref{thm:hs_mayer_vietoris_teo}: sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer-Vietoris}:
+\begin{observacion}{Sucesión exacta de Mayer--Vietoris [C24.1]}{hs_mayer_vietoris}
+Recordemos el \cref{thm:hs_mayer_vietoris_teo}: sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$. Existe una sucesión exacta larga, la \emph{sucesión exacta de Mayer--Vietoris}:
 \begin{align*}
-\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \xrightarrow{c_{n-1}} \cdots \\
-\cdots \xrightarrow{c_2} H_1(U \cap V) &\xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \xrightarrow{\psi_0} H_0(X) \longrightarrow 0.
+\cdots \longrightarrow H_n(U \cap V) &\xrightarrow{\varphi_n} H_n(U) \oplus H_n(V) \xrightarrow{\psi_n} H_n(X) \\
+&\xrightarrow{c_n} H_{n-1}(U \cap V) \xrightarrow{\varphi_{n-1}} H_{n-1}(U) \oplus H_{n-1}(V) \\
+&\xrightarrow{\psi_{n-1}} \cdots \xrightarrow{c_2} H_1(U \cap V) \xrightarrow{\varphi_1} H_1(U) \oplus H_1(V) \\
+&\xrightarrow{\psi_1} H_1(X) \xrightarrow{c_1} H_0(U \cap V) \xrightarrow{\varphi_0} H_0(U) \oplus H_0(V) \\
+&\xrightarrow{\psi_0} H_0(X) \longrightarrow 0.
 \end{align*}
 Con esta herramienta se obtienen, en particular, las homologías de las esferas (\cref{prop:hs_homologia_Sk_mv}, \cref{obs:hs_grado_homologico}):
-\[ H_n(S^1) \cong \begin{cases} \mathbb{Z} & n \in \{0, 1\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
-H_n(S^2) \cong \begin{cases} \mathbb{Z} & n \in \{0, 2\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
-H_n(S^k) \cong \begin{cases} \mathbb{Z} & n \in \{0, k\}, \\ 0 & \text{otro caso.} \end{cases} \]
+\begin{gather*}
+H_n(S^1) \cong \begin{cases} \mathbb{Z} & n \in \{0, 1\}, \\ 0 & \text{otro caso,} \end{cases} \qquad
+H_n(S^2) \cong \begin{cases} \mathbb{Z} & n \in \{0, 2\}, \\ 0 & \text{otro caso,} \end{cases} \\
+H_n(S^k) \cong \begin{cases} \mathbb{Z} & n \in \{0, k\}, \\ 0 & \text{otro caso.} \end{cases}
+\end{gather*}
 \end{observacion}
-% REVISAR: en el manuscrito las flechas saliendo de H_k(U) (+) H_k(V) se etiquetan psi_n, c_{n-1}, c_2, psi_1, psi_0 (notación no del todo uniforme en los índices del manuscrito; se conserva la estructura exacta).
 % En el manuscrito también se propone: "Calcula la homología de S^1 v S^1".
 
 \begin{observacion}{Cálculo de la homología del toro $\mathbb{T}^2$ [C24.2]}{hs_homologia_toro}
@@ -1123,13 +1152,17 @@ Consideremos el toro $X = \mathbb{T}^2$ y el recubrimiento abierto formado por
 \[ U = \mathbb{T}^2 \setminus N \simeq S^1, \qquad V = \mathbb{T}^2 \setminus S \simeq S^1, \]
 donde $N$ y $S$ son dos meridianos/paralelos disjuntos (las curvas superior e inferior dibujadas en clase), de modo que $U \cap V \simeq S^1 \sqcup S^1$ (unión disjunta de dos circunferencias). Así, $H_1(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$ y $H_0(U \cap V) \cong \mathbb{Z} \oplus \mathbb{Z}$.
 
-Para todo $n \ge 3$, la sucesión exacta de Mayer-Vietoris (\cref{obs:hs_mayer_vietoris}) da
+Para todo $n \ge 3$, la sucesión exacta de Mayer--Vietoris (\cref{obs:hs_mayer_vietoris}) da
 \[ \underbrace{H_n(U) \oplus H_n(V)}_{0 \oplus 0} \longrightarrow H_n(X) \longrightarrow \underbrace{H_{n-1}(U \cap V)}_{0}, \]
 de donde $H_n(\mathbb{T}^2) = 0$ para todo $n \ge 3$.
 
 En grado $2$:
-\[ \underbrace{H_2(U) \oplus H_2(V)}_{0 \oplus 0} \longrightarrow H_2(X) \xrightarrow{c_2} \underbrace{H_1(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_1} \underbrace{H_1(U) \oplus H_1(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_1} \underbrace{H_1(X)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{c_1} \underbrace{H_0(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_0} \underbrace{H_0(U) \oplus H_0(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_0} \underbrace{H_0(X)}_{\mathbb{Z}} \longrightarrow 0, \]
-donde $H_1(\mathbb{T}^2) \cong \pi_1(\mathbb{T}^2)/[\pi_1(\mathbb{T}^2), \pi_1(\mathbb{T}^2)] \cong \mathbb{Z} \oplus \mathbb{Z}$ por el \cref{cor:hs_hurewicz_cor}. Por exactitud y el primer teorema de isomorfía:
+\begin{align*}
+\underbrace{H_2(U) \oplus H_2(V)}_{0 \oplus 0} &\longrightarrow H_2(X) \xrightarrow{c_2} \underbrace{H_1(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\varphi_1} \underbrace{H_1(U) \oplus H_1(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \\
+&\xrightarrow{\psi_1} \underbrace{H_1(X)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{c_1} \underbrace{H_0(U \cap V)}_{\mathbb{Z} \oplus \mathbb{Z}} \\
+&\xrightarrow{\varphi_0} \underbrace{H_0(U) \oplus H_0(V)}_{\mathbb{Z} \oplus \mathbb{Z}} \xrightarrow{\psi_0} \underbrace{H_0(X)}_{\mathbb{Z}} \longrightarrow 0,
+\end{align*}
+donde $H_1(\mathbb{T}^2) \cong \pi_1(\mathbb{T}^2)/[\pi_1(\mathbb{T}^2), \pi_1(\mathbb{T}^2)] \cong \mathbb{Z} \oplus \mathbb{Z}$ por el \cref{cor:hs_hurewicz_cor}. Por exactitud, el primer teorema de isomorfía y la \cref{prop:hs_lema_Z2}:
 \begin{itemize}
     \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\psi_0)} \cong \operatorname{Im}(\psi_0) = \mathbb{Z} \implies \ker(\psi_0) = \operatorname{Im}(\varphi_0) \cong \mathbb{Z}$;
     \item $\frac{\mathbb{Z} \oplus \mathbb{Z}}{\ker(\varphi_0)} \cong \operatorname{Im}(\varphi_0) \cong \mathbb{Z} \implies \ker(\varphi_0) = \operatorname{Im}(c_1) \cong \mathbb{Z}$;
@@ -1141,8 +1174,6 @@ donde $H_1(\mathbb{T}^2) \cong \pi_1(\mathbb{T}^2)/[\pi_1(\mathbb{T}^2), \pi_1(\
 En resumen:
 \[ H_n(\mathbb{T}^2) \cong \begin{cases} \mathbb{Z} & n = 0, \\ \mathbb{Z} \oplus \mathbb{Z} & n = 1, \\ \mathbb{Z} & n = 2, \\ 0 & n \ge 3. \end{cases} \]
 \end{observacion}
-% REVISAR: en el manuscrito las deducciones del tipo (Z+Z)/K ~= Z => K ~= Z se usan sin justificar que K es un sumando directo (en este caso cierto porque Z es libre y la sucesión corta 0 -> K -> Z^2 -> Z -> 0 escinde, dando rango(K) = 1 y sin torsión).
-% También se indica "H_3(X) -> 0 -> 0 (+) 0 -> H_2(X)" con un pequeño recuadro "Im(0)=0 = N(H_2(U n V)) = H_3(X)" (esbozo informal del paso exacto).
 
 \begin{observacion}{Homología del bitoro ($2$-toro) [C24.3]}{hs_homologia_bitoro}
 Para el bitoro ($2$-toro) $X = \mathbb{T}^2 \# \mathbb{T}^2$, tomamos dos abiertos $U$ y $V$ que se solapan en una franja central con $U \simeq S^1 \vee S^1 \simeq V$ y $U \cap V \simeq S^1$. Sabiendo que
@@ -1161,13 +1192,13 @@ Al entero $r$ se le llama el \emph{rango} (o \emph{número de Betti}) de $G$, de
 \end{teorema}
 % REVISAR: en el manuscrito se escribe "n_1, ..., n_q >= 0" (la forma habitual exige n_1 >= 2).
 
-\begin{definicion}{Números de Betti y característica de Euler-Poincaré [C24.5]}{hs_euler_poincare}
+\begin{definicion}{Números de Betti y característica de Euler--Poincaré [C24.5]}{hs_euler_poincare}
 Sea $X$ un espacio topológico tal que $H_n(X)$ es finitamente generado para todo $n \ge 0$.
 \begin{itemize}
     \item Denotamos por $b_n(X) = \operatorname{rank}(H_n(X))$ el \emph{$n$-ésimo número de Betti} de $X$.
-    \item Definimos la \emph{característica de Euler-Poincaré} de $X$ como
+    \item Definimos la \emph{característica de Euler--Poincaré} de $X$ como
     \[ \chi(X) = \sum_{i=0}^{\infty} (-1)^i b_i(X), \]
-    bien definida si es una sucesión finita (es decir, $b_i(X) = 0$, o $H_n(X) = 0$, para $n$ suficientemente grande).
+    bien definida si es una sucesión finita (es decir, $b_i(X) = 0$, o $H_i(X) = 0$, para $i$ suficientemente grande).
 \end{itemize}
 Por ejemplo:
 \[ \chi(S^2) = 2, \qquad \chi(\mathbb{T}^2) = 0, \qquad \chi(\mathbb{T}^2 \# \mathbb{T}^2) = 1 - 4 + 1 = -2. \]
@@ -1187,7 +1218,10 @@ Sea $X$ un espacio topológico Hausdorff que cumple el segundo axioma de numerab
 
 \begin{teorema}{Clasificación de superficies compactas [C24.8]}{hs_clasificacion_superficies}
 Sean $S_1$ y $S_2$ superficies compactas (y conexas). Entonces:
-\[ S_1 \text{ y } S_2 \text{ son homeomorfas} \iff \chi(S_1) = \chi(S_2) \text{ y ambas tienen la misma orientabilidad.} \]
+\begin{align*}
+S_1 \text{ y } S_2 \text{ son homeomorfas} &\iff \chi(S_1) = \chi(S_2) \\
+&\quad \text{y ambas tienen la misma orientabilidad.}
+\end{align*}
 \end{teorema}
 % REVISAR: en el manuscrito no se escribe explícitamente "conexas" en el enunciado del teorema, pero la clasificación por chi y orientabilidad lo requiere.
 

@@ -88,7 +88,7 @@ $\Rightarrow)$ Sean $h \in H$ y $g \in G$. Como $h \cdot 1^{-1} = h \in H$, se t
 \end{proof}
 
 \begin{definicion}{Conmutador de un grupo [C14.7]}{svk_conmutador}
-El \textbf{conmutador} de $G$ es el subgrupo generado por los conmutadores de sus elementos:
+El \textbf{conmutador} de $G$ (también llamado \textbf{subgrupo derivado} de $G$) es el subgrupo generado por los conmutadores de sus elementos:
 \[ [G,G] := \big\langle \{ g_1 g_2 g_1^{-1} g_2^{-1} : g_1, g_2 \in G \} \big\rangle. \]
 \end{definicion}
 
@@ -96,7 +96,7 @@ El \textbf{conmutador} de $G$ es el subgrupo generado por los conmutadores de su
 $G$ es abeliano si y solo si $[G,G] = 1$, porque $g_1 g_2 g_1^{-1} g_2^{-1} = 1 \iff g_1 g_2 = g_2 g_1$.
 \end{observacion}
 
-\begin{teorema}{Abelianizado [C14.9] \marcaE}{svk_abelianizado}
+\begin{teorema}{Abelianizado [C14.9] \marcaT \marcaE}{svk_abelianizado}
 Sea $G$ un grupo. Entonces:
 \begin{enumerate}
     \item[a)] $[G,G] \trianglelefteq G$, así que podemos hablar del grupo $G/[G,G]$.
@@ -107,7 +107,15 @@ Equivalentemente, $[G,G]$ es el menor subgrupo normal de $G$ cuyo cociente es ab
 \end{teorema}
 
 \begin{proof}
-(En clase se enunciaron a) y b) sin demostración y c) se propuso como ejercicio; la demostración de c) está completada.)
+(En clase se enunciaron a) y b) sin demostración y c) se propuso como ejercicio; las demostraciones de a), b) y c) están completadas.)
+
+a) Para cualesquiera $x, g_1, g_2 \in G$,
+\[ x(g_1 g_2 g_1^{-1} g_2^{-1})x^{-1} = (x g_1 x^{-1})(x g_2 x^{-1})(x g_1 x^{-1})^{-1}(x g_2 x^{-1})^{-1} \in [G,G]. \]
+Como la conjugación $g \mapsto xgx^{-1}$ es un homomorfismo de grupos y manda cada generador de $[G,G]$ en $[G,G]$, envía todo producto de generadores y sus inversos a $[G,G]$. Así $[G,G] \trianglelefteq G$.
+
+b) Sean $[g_1], [g_2] \in G/[G,G]$. Como $g_1 g_2 g_1^{-1} g_2^{-1} \in [G,G]$, se tiene
+\[ [g_1][g_2][g_1]^{-1}[g_2]^{-1} = [g_1 g_2 g_1^{-1} g_2^{-1}] = [1], \]
+y por tanto $[g_1][g_2] = [g_2][g_1]$.
 
 c) Sean $g_1, g_2 \in G$. Como $G/N$ es abeliano, $[g_1][g_2] = [g_2][g_1]$, es decir, $[g_1 g_2 g_1^{-1} g_2^{-1}] = [1]$, luego $g_1 g_2 g_1^{-1} g_2^{-1} \in N$. Así $N$ es un subgrupo que contiene a todos los conmutadores, y por tanto contiene al subgrupo que generan: $[G,G] \subseteq N$.
 \end{proof}
@@ -144,7 +152,7 @@ Sea $S$ un conjunto cualquiera.
 \end{definicion}
 
 \begin{definicion}{Grupo libre [C14.13]}{svk_grupo_libre}
-Sea $S \neq \emptyset$. $F(S)$ es el conjunto de las palabras reducidas formadas con los elementos de $S$, con la operación de yuxtaponer y reducir. Es el \textbf{grupo libre generado por $S$}. Si $S$ es finito, se dice que $F(S)$ tiene \textbf{rango} $|S| = \#S$; escribimos $F_n$ para el grupo libre de rango $n$. A los grupos $F(S)$ se les llama \textbf{grupos libres}.
+Sea $S \neq \emptyset$. $F(S)$ es el conjunto de las palabras reducidas formadas con los elementos de $S$, con la operación de yuxtaponer y reducir. Es el \textbf{grupo libre generado por $S$}. Si $S$ es finito, se dice que $F(S)$ tiene \textbf{rango} $|S| = \#S$; escribimos $F_n$ para el grupo libre de rango $n$. A los grupos $F(S)$ se les llama \textbf{grupos libres}. Se define además $F(\emptyset) = 1$ (el grupo trivial, grupo libre de rango $0$).
 \end{definicion}
 
 \begin{observacion}{Ejemplos de grupos libres [C14.14]}{svk_ej_libres}
@@ -185,20 +193,20 @@ donde la última igualdad es la \cref{prop:ej_pi1_producto}. En particular, la f
 Sea $S \neq \emptyset$. Entonces $F_0(S) \cong F(S)/[F(S), F(S)]$.
 \end{proposicion}
 
-\begin{teorema}{Rango de un grupo libre [C14.18]}{svk_rango}
-Sean $n, m \in \mathbb{Z}_{\geq 1}$. Entonces $F_n \cong F_m \iff n = m$.
+\begin{teorema}{Rango de un grupo libre [C14.18] \marcaT}{svk_rango}
+Sean $n, m \in \mathbb{Z}_{\geq 0}$. Entonces $F_n \cong F_m \iff n = m$.
 \end{teorema}
 
 \begin{proof}
-$\Leftarrow)$ Claro. $\Rightarrow)$ Un isomorfismo $F_n \cong F_m$ lleva conmutadores en conmutadores, luego lleva $[F_n,F_n]$ en $[F_m,F_m]$ e induce un isomorfismo entre los abelianizados. Por el \cref{prop:svk_lema_F0},
+$\Leftarrow)$ Claro. $\Rightarrow)$ Si $n = 0$ o $m = 0$, como $F_0 = 1$ es finito y $F_k$ es infinito para todo $k \geq 1$, necesariamente $n = m = 0$ (también vale el argumento de dimensiones de abajo con $(\mathbb{Z}/2\mathbb{Z})^0 = \{0\}$). Para $n, m \geq 1$, un isomorfismo $F_n \cong F_m$ lleva conmutadores en conmutadores, luego lleva $[F_n,F_n]$ en $[F_m,F_m]$ e induce un isomorfismo entre los abelianizados. Por el \cref{prop:svk_lema_F0},
 \[ \mathbb{Z}^n \cong F_0(S_n) \cong \frac{F_n}{[F_n,F_n]} \cong \frac{F_m}{[F_m,F_m]} \cong F_0(S_m) \cong \mathbb{Z}^m. \]
 Un isomorfismo $\mathbb{Z}^n \cong \mathbb{Z}^m$ lleva $2\mathbb{Z}^n$ en $2\mathbb{Z}^m$, así que
 \[ \Big(\frac{\mathbb{Z}}{2\mathbb{Z}}\Big)^n \cong \frac{\mathbb{Z}^n}{2\mathbb{Z}^n} \cong \frac{\mathbb{Z}^m}{2\mathbb{Z}^m} \cong \Big(\frac{\mathbb{Z}}{2\mathbb{Z}}\Big)^m. \]
 Ambos son espacios vectoriales sobre el cuerpo $\mathbb{Z}/2\mathbb{Z}$, de dimensiones $n$ y $m$, y son isomorfos, luego $n = m$.
 \end{proof}
 
-\begin{teorema}{Todo grupo es imagen epimorfa de un grupo libre [C14.19]}{svk_epimorfismo}
-Sea $G$ un grupo. Entonces existen un grupo libre $F$ y un epimorfismo $\varphi \colon F \to G$. Además, $F$ puede tomarse como $F(S)$ para cualquier sistema generador $S$ de $G$.
+\begin{teorema}{Todo grupo es imagen epimorfa de un grupo libre [C14.19] \marcaT}{svk_epimorfismo}
+Sea $G$ un grupo. Entonces existen un grupo libre $F$ y un epimorfismo $\varphi \colon F \to G$. Además, $F$ puede tomarse como $F(S)$ para cualquier sistema generador $S$ de $G$ (en particular, incluso podría tomarse $S = G$).
 \end{teorema}
 
 \begin{proof}
@@ -225,21 +233,22 @@ Como consecuencia de la \cref{obs:svk_nucleo_normal}: si disponemos de un sistem
 \[ G \cong F(S) / \langle\langle R \rangle\rangle. \]
 
 \begin{definicion}{Presentación de un grupo [C15.1]}{svk_presentacion}
-Con la notación anterior se escribe $G = \langle S ; R \rangle$, y se dice que $G$ está \textbf{presentado por generadores y relaciones}. Recordemos que $\varphi \colon F(S) \to G$ manda la yuxtaposición $g_1^{r_1} \cdots g_m^{r_m}$ ($g_i \in S$, $r_i \in \mathbb{Z}$) al producto $g_1^{r_1} \cdots g_m^{r_m}$ en $G$.
+Con la notación anterior se escribe $G = \langle S ; R \rangle$, y se dice que $G$ está \textbf{presentado por generadores y relaciones}. Otra notación habitual es $G = \langle S \mid R \rangle$. Recordemos que $\varphi \colon F(S) \to G$ manda la yuxtaposición $g_1^{r_1} \cdots g_m^{r_m}$ ($g_i \in S$, $r_i \in \mathbb{Z}$) al producto $g_1^{r_1} \cdots g_m^{r_m}$ en $G$.
 \end{definicion}
 
 \begin{observacion}{Ejemplos de presentaciones [C15.2]}{svk_ej_presentaciones}
 \begin{enumerate}
     \item[1)] $F_1 = \mathbb{Z} = \langle a ; \ \rangle$ (sin relaciones).
     \item[2)] $\mathbb{Z}^2 = \mathbb{Z} \times \mathbb{Z} = \langle a, b ; aba^{-1}b^{-1} \rangle$.
-    \item[3)] $\mathbb{Z}/5\mathbb{Z} = \langle a ; a^5 \rangle$.
+    \item[3)] $G = \langle a, b, c ; aba^{-1}b^{-1}, aca^{-1}c^{-1}, bcb^{-1}c^{-1} \rangle$: es abeliano y $G \cong \mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}$.
+    \item[4)] (Ejercicio.) $\mathbb{Z}/5\mathbb{Z} \cong \langle a ; a^5 \rangle$.
 \end{enumerate}
 \end{observacion}
 
 \begin{definicion}{Producto libre de grupos [C15.3]}{svk_producto_libre}
 Sean $G_1 = \langle S_1 ; R_1 \rangle$ y $G_2 = \langle S_2 ; R_2 \rangle$. Su \textbf{producto libre} es
 \[ G_1 * G_2 := \langle S_1 \cup S_2 ; R_1 \cup R_2 \rangle, \]
-donde los generadores de $G_1$ y los de $G_2$ se consideran símbolos distintos aunque coincida su nombre. Si $S_1 = \{g_1, g_2, \dots\}$ y $S_2 = \{h_1, h_2, \dots\}$, los elementos de $G_1 * G_2$ son palabras como $g_1^5 g_4^{-1} h_1 g_2 h_2 h_3^7 g_5 h_7$: los símbolos consecutivos de $G_1$ se operan en $G_1$, los de $G_2$ en $G_2$, y entre unos y otros se concatena.
+donde los generadores de $G_1$ y los de $G_2$ se consideran símbolos distintos aunque coincida su nombre. Tanto $G_1$ como $G_2$ están incluidos naturalmente en $G_1 * G_2$. Si $S_1 = \{g_1, g_2, \dots\}$ y $S_2 = \{h_1, h_2, \dots\}$, los elementos de $G_1 * G_2$ son palabras como $g_1^5 g_4^{-1} h_1 g_2 h_2 h_3^7 g_5 h_7$: los símbolos consecutivos de $G_1$ se operan en $G_1$, los de $G_2$ en $G_2$, y entre unos y otros se concatena.
 \end{definicion}
 
 \begin{observacion}{Ejemplos de productos libres [C15.4]}{svk_ej_producto_libre}
@@ -252,32 +261,32 @@ donde los generadores de $G_1$ y los de $G_2$ se consideran símbolos distintos 
 
 \subsection{Push-out de grupos y el teorema de Seifert--van Kampen}
 
-\begin{teorema}{Push-out de grupos [C15.5]}{svk_pushout}
-Consideremos un diagrama de homomorfismos de grupos $\varphi_1 \colon H \to G_1$, $\varphi_2 \colon H \to G_2$. Entonces existe una \textbf{completación} de este diagrama, un grupo $\mathcal{G}$ con homomorfismos $\psi_1 \colon G_1 \to \mathcal{G}$ y $\psi_2 \colon G_2 \to \mathcal{G}$ tales que $\psi_1 \circ \varphi_1 = \psi_2 \circ \varphi_2$, de forma que: para todo grupo $G$ y todos los homomorfismos $s_1 \colon G_1 \to G$, $s_2 \colon G_2 \to G$ con $s_1 \circ \varphi_1 = s_2 \circ \varphi_2$, existe un único homomorfismo $f \colon \mathcal{G} \to G$ con
-\[ s_1 = f \circ \psi_1 \qquad \text{y} \qquad s_2 = f \circ \psi_2. \]
+\begin{teorema}{Push-out de grupos [C15.5] \marcaT}{svk_pushout}
+Consideremos un diagrama de homomorfismos de grupos $\varphi_1 \colon H \to G_1$, $\varphi_2 \colon H \to G_2$. Entonces existe una \textbf{completación} de este diagrama, un grupo $\mathbb{G}$ con homomorfismos $\psi_1 \colon G_1 \to \mathbb{G}$ y $\psi_2 \colon G_2 \to \mathbb{G}$ tales que $\psi_1 \circ \varphi_1 = \psi_2 \circ \varphi_2$, de forma que: para todo grupo $G$ y todos los homomorfismos $\delta_1 \colon G_1 \to G$, $\delta_2 \colon G_2 \to G$ con $\delta_1 \circ \varphi_1 = \delta_2 \circ \varphi_2$, existe un único homomorfismo $f \colon \mathbb{G} \to G$ con
+\[ \delta_1 = f \circ \psi_1 \qquad \text{y} \qquad \delta_2 = f \circ \psi_2. \]
 \begin{center}
 \begin{tikzpicture}
 \node (H) at (0,2) {$H$};
 \node (G1) at (2.5,2) {$G_1$};
 \node (G2) at (0,0) {$G_2$};
-\node (P) at (2.5,0) {$\mathcal{G}$};
+\node (P) at (2.5,0) {$\mathbb{G}$};
 \node (G) at (4.5,-1.5) {$G$};
 \draw[->] (H) -- (G1) node[midway, above] {$\varphi_1$};
 \draw[->] (H) -- (G2) node[midway, left] {$\varphi_2$};
 \draw[->, dashed] (G1) -- (P) node[midway, right] {$\psi_1$};
 \draw[->, dashed] (G2) -- (P) node[midway, above] {$\psi_2$};
-\draw[->] (G1) to[bend left=30] node[midway, right] {$s_1$} (G);
-\draw[->] (G2) to[bend right=30] node[midway, below] {$s_2$} (G);
+\draw[->] (G1) to[bend left=30] node[midway, right] {$\delta_1$} (G);
+\draw[->] (G2) to[bend right=30] node[midway, below] {$\delta_2$} (G);
 \draw[->, dotted] (P) -- (G) node[midway, above right] {$\exists!\, f$};
 \end{tikzpicture}
 \end{center}
-En la prueba de este resultado se ve que $\mathcal{G}$ es único salvo isomorfismo: es el \textbf{push-out} de $\varphi_1$ y $\varphi_2$. Además, si $G_1 = \langle S_1 ; R_1 \rangle$, $G_2 = \langle S_2 ; R_2 \rangle$ y $H = \langle S ; R \rangle$, entonces
-\[ \mathcal{G} \cong \frac{G_1 * G_2}{N} \cong \langle S_1 \cup S_2 ; R_1 \cup R_2 \cup R_0 \rangle, \]
-con $R_0 = \{ \varphi_1(h)\varphi_2(h)^{-1} : h \in S \}$, donde $N$ es el subgrupo normal de $G_1 * G_2$ generado por $R_0$.
+En la prueba de este resultado se ve que $\mathbb{G}$ es único salvo isomorfismo: es el \textbf{push-out} de $\varphi_1$ y $\varphi_2$. Además, si $G_1 = \langle S_1 ; R_1 \rangle$, $G_2 = \langle S_2 ; R_2 \rangle$ y $H = \langle S ; R \rangle$, entonces
+\[ \mathbb{G} \cong \frac{G_1 * G_2}{\langle\langle R_0 \rangle\rangle} \cong \langle S_1 \cup S_2 ; R_1 \cup R_2 \cup R_0 \rangle, \]
+con $R_0 = \{ \varphi_1(h)\varphi_2(h)^{-1} : h \in S \}$. Obsérvese que $\mathbb{G}$ no depende del conjunto de relaciones $R$ de $H$. Además, tomando $\mathbb{G} = (G_1 * G_2)/\langle\langle R_0 \rangle\rangle$, los homomorfismos $\psi_1 \colon G_1 \to \mathbb{G}$ y $\psi_2 \colon G_2 \to \mathbb{G}$ son las proyecciones naturales obtenidas al componer las inclusiones $G_i \hookrightarrow G_1 * G_2$ con la proyección al cociente.
 \end{teorema}
 % En el manuscrito psi_1 y psi_2 aparecen cruzados; se sigue el PDF de contenidos (15.1.s): psi_1: G_1 -> G, psi_2: G_2 -> G.
 
-\begin{teorema}{de Seifert--van Kampen [C15.6]}{svk_teorema}
+\begin{teorema}{de Seifert--van Kampen [C15.6] \marcaT}{svk_teorema}
 Sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$ con $U \cap V \neq \emptyset$. Supongamos que $U$, $V$ y $U \cap V$ son arco-conexos (en particular, $X$ también es arco-conexo) y sea $x_0 \in U \cap V$. Sean $i_1 \colon U \cap V \to U$, $i_2 \colon U \cap V \to V$, $j_1 \colon U \to X$ y $j_2 \colon V \to X$ las inclusiones, que forman un diagrama conmutativo ($j_1 \circ i_1 = j_2 \circ i_2$). Entonces el diagrama inducido
 \begin{center}
 \begin{tikzpicture}
@@ -291,12 +300,20 @@ Sea $X$ un espacio topológico y sea $\{U, V\}$ un recubrimiento abierto de $X$ 
 \draw[->] (C) -- (D) node[midway, below] {$(j_2)_{*,x_0}$};
 \end{tikzpicture}
 \end{center}
-también conmuta y es un diagrama push-out. Por el \cref{thm:svk_pushout}, si $\pi_1(U,x_0) = \langle S_1 ; R_1 \rangle$, $\pi_1(V,x_0) = \langle S_2 ; R_2 \rangle$ y $\pi_1(U \cap V, x_0) = \langle S ; R \rangle$, entonces
-\[ \pi_1(X, x_0) \cong \langle S_1 \cup S_2 ; R_1 \cup R_2 \cup R_0 \rangle, \]
-con $R_0 = \{ (i_1)_*(h)\,\big((i_2)_*(h)\big)^{-1} : h \in S \}$.
+también conmuta y es un diagrama push-out.
 \end{teorema}
 % Hipótesis según el PDF de contenidos (15.2); en el manuscrito pone "U ∩ X" y "x_0 ∈ U ∪ V" por U ∩ V.
 % La conmutatividad del diagrama inducido sale de la funtorialidad de los homomorfismos inducidos (\cref{thm:teo_hom_ind}).
+
+\begin{corolario}{Presentación de $\pi_1(X, x_0)$ por Seifert--van Kampen [C15.6b] \marcaC}{svk_corolario}
+Bajo las hipótesis del \cref{thm:svk_teorema}, si $\pi_1(U,x_0) = \langle S_1 ; R_1 \rangle$, $\pi_1(V,x_0) = \langle S_2 ; R_2 \rangle$ y $\pi_1(U \cap V, x_0) = \langle S ; R \rangle$, entonces
+\[ \pi_1(X, x_0) = \langle S_1 \cup S_2 ; R_1 \cup R_2 \cup R_0 \rangle \cong \frac{\pi_1(U, x_0) * \pi_1(V, x_0)}{\langle\langle R_0 \rangle\rangle}, \]
+con $R_0 = \{ (i_1)_{*,x_0}(h)\,\big((i_2)_{*,x_0}(h)\big)^{-1} : h \in S \}$.
+\end{corolario}
+
+\begin{proof}
+Consecuencia directa del \cref{thm:svk_teorema} y del \cref{thm:svk_pushout}.
+\end{proof}
 
 \begin{observacion}{La figura ocho y la rosa de $n$ pétalos [C15.7]}{svk_ej_ocho_toro}
 Sea $X = S^1 \vee S^1$ la figura ocho y $x_0$ el punto de unión. Tomamos $U$ = $X$ menos un punto de la circunferencia de la derecha y $V$ = $X$ menos un punto de la de la izquierda. Entonces $U \simeq S^1$, $V \simeq S^1$ y $U \cap V$ es una cruz, contráctil, así que
@@ -408,7 +425,7 @@ Como $(i_1)_*(a) = 1$, la única relación nueva es $\big((i_2)_*(a)\big)^{-1}$,
 \begin{center}
 \begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[thick, every node/.style={font=\small},
+\begin{tikzpicture}[thick, scale=0.84, every node/.style={font=\small},
   flecha/.style={postaction={decorate}, decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}}]
   % toro con p y U
   \draw[fill=orange!8] (0,0) ellipse (2 and 1.1);
@@ -450,7 +467,7 @@ En clase se dibujaron además, sin cálculos: una esfera con $7$ agujeros ($3$ a
 \begin{center}
 \begin{minipage}{\linewidth}
 \centering
-\begin{tikzpicture}[thick, every node/.style={font=\small},
+\begin{tikzpicture}[thick, scale=0.94, every node/.style={font=\small},
   agujero/.pic={\draw (-0.35,0.05) .. controls (-0.15,-0.12) and (0.15,-0.12) .. (0.35,0.05);
                 \draw (-0.25,-0.02) .. controls (-0.1,0.08) and (0.1,0.08) .. (0.25,-0.02);}]
   % esfera con 7 agujeros
@@ -488,10 +505,32 @@ En clase se dibujaron además, sin cálculos: una esfera con $7$ agujeros ($3$ a
 \end{center}
 \end{observacion}
 
-% Complemento de la clase 16 (13/11/2026): no hay fotos de esa clase; esto está apuntado al final de la
-% clase 17 (papel/2026-11-18_clase17/05) con el título "(Puntos sobre las íes) (Completo clase nº 16)".
+\begin{observacion}{Observaciones prácticas para aplicar Seifert--van Kampen [C15.12]}{svk_observaciones_aplicacion}
+\begin{enumerate}
+    \item En muchos casos, los abiertos de la forma $U = X \setminus \{p\}$ y $V = B(p, \varepsilon) \cap X$, con $\varepsilon > 0$ suficientemente pequeño y $p \in X$ elegido convenientemente, dan lugar a un recubrimiento que satisface las hipótesis del \cref{thm:svk_teorema} (donde $B(p,\varepsilon)$ denota la bola abierta en $\mathbb{R}^n$ de centro $p$ y radio $\varepsilon$).
+    \item La elección del recubrimiento $\{U, V\}$ no es unívoca (distintos recubrimientos conducen al mismo resultado), y está condicionada por tres factores esenciales:
+    \begin{itemize}
+        \item $U$, $V$ y $U \cap V$ deben ser arco-conexos;
+        \item los grupos fundamentales de $U$, $V$ y $U \cap V$ deben poder obtenerse mediante su tipo de homotopía (espacios homotópicamente equivalentes con grupo fundamental conocido);
+        \item debe conseguirse expresar cada generador de $\pi_1(U \cap V, x_0)$ en términos de los generadores de $\pi_1(U, x_0)$ y de $\pi_1(V, x_0)$.
+    \end{itemize}
+    \item Los homomorfismos $(i_1)_{*,x_0}$ y $(i_2)_{*,x_0}$ codifican información esencial en la construcción de $\pi_1(X, x_0)$ a partir de $\{U, V\}$, pues intervienen en la escritura de las relaciones $R_0$.
+    \item Como $\deg \colon \pi_1(S^1, (1,0)) \to \mathbb{Z} = \langle 1 \rangle$ es un isomorfismo (\cref{thm:teo_pi1_s1}), la clase del lazo $\alpha(t) = e^{2\pi i t}$ ($t \in I$) genera $\pi_1(S^1, (1,0))$, al igual que cualquier otro lazo basado en $(1,0)$ de grado $1$; análogamente, la clase de $\beta(t) = e^{-2\pi i t}$ (grado $-1$) también es generador de $\pi_1(S^1, (1,0))$.
+    \item Tanto $\emptyset$ como $\{1\}$ generan el subgrupo trivial de un grupo $G$. En notación multiplicativa, $1$ denota el elemento neutro; no debe confundirse con que $\{1\}$ y $\{-1\}$ son sistemas generadores de $(\mathbb{Z}, +)$, cuyo elemento neutro es $0$.
+\end{enumerate}
+\end{observacion}
+
+\bigskip
+\noindent\textbf{13/11/2026 (Clase 16)}\par\nopagebreak
+
+\subsection{Superficies por polígonos y simplificación del push-out}
+
+% Complemento de la clase 16 (13/11/2026): no hay fotos de esa clase; las observaciones geométricas
+% están apuntadas al final de la clase 17 (papel/2026-11-18_clase17/05) con el título
+% "(Puntos sobre las íes) (Completo clase nº 16)", y los resultados teóricos salen del PDF de contenidos.
 \begin{observacion}{Complementos a los ejemplos de Seifert--van Kampen [C16]}{svk_complemento_c16}
 \begin{itemize}
+    \item La aplicación del \cref{thm:svk_teorema} se sistematiza cuando el espacio es una superficie expresada mediante la identificación de pares de lados en un polígono de $2n$ lados.
     \item La esfera con el polo norte y el polo sur unidos se obtiene como superficie de revolución, girando alrededor del eje $z$ la circunferencia del plano $yz$ de centro $(0,1,0)$ y radio $1$.
     \item Se dibujaron esferas con $2$, $3$ y $4$ «radios» desde un punto central, $S^2_{(2)}$, $S^2_{(3)}$ y $S^2_{(4)}$, observando que la última \emph{no} es una superficie de revolución, y una semiesfera con una cruz que da una flor de cuatro pétalos, que \emph{no} tiene el mismo grupo fundamental que la figura de revolución correspondiente.
     \item El bitoro (toro de género $2$) $X$ se obtiene de un octógono con los lados identificados según $a\,b\,a^{-1}b^{-1}\,c\,d\,c^{-1}d^{-1}$, y
@@ -499,4 +538,63 @@ En clase se dibujaron además, sin cálculos: una esfera con $7$ agujeros ($3$ a
 \end{itemize}
 \end{observacion}
 % REVISAR: los dibujos de S^2_(2), S^2_(3), S^2_(4) y de la semiesfera con la cruz son esquemáticos y sin
-% explicación en el manuscrito; la interpretación del segundo punto es dudosa.
+% explicación en el manuscrito; la interpretación del tercer punto es dudosa.
+
+\begin{teorema}{Push-out cuando una flecha es epimorfismo [C16.3] \marcaT}{svk_pushout_epi}
+Consideremos el siguiente diagrama push-out de grupos y homomorfismos de grupos:
+\begin{center}
+\begin{tikzcd}[column sep=large, row sep=large]
+H \arrow[r, "\varphi_1"] \arrow[d, "\varphi_2"'] & G_1 \arrow[d, "\psi_1"] \\
+G_2 \arrow[r, "\psi_2"'] & \mathbb{G}
+\end{tikzcd}
+\end{center}
+Si $\varphi_2$ es epimorfismo, entonces $\psi_1$ es epimorfismo y además $\ker(\psi_1) = \langle\langle \varphi_1(\ker(\varphi_2)) \rangle\rangle$. En consecuencia,
+\[ \mathbb{G} \cong \frac{G_1}{\ker(\psi_1)} \cong \frac{G_1}{\langle\langle \varphi_1(\ker(\varphi_2)) \rangle\rangle}. \]
+En particular, si $\varphi_2$ es isomorfismo, entonces $\psi_1$ es isomorfismo.
+\end{teorema}
+
+\begin{proof}
+(No va para el examen.)
+
+\begin{enumerate}
+    \item[(a)] Dado que el diagrama es push-out, si lo ampliamos con un homomorfismo de grupos $\theta \colon \mathbb{G} \to \mathbb{G}$ tal que $\theta \circ \psi_1 = \psi_1$ y $\theta \circ \psi_2 = \psi_2$, por la unicidad de la propiedad universal necesariamente $\theta = \mathrm{Id}_{\mathbb{G}}$ (pues $\mathrm{Id}_{\mathbb{G}}$ satisface las mismas igualdades).
+    \item[(b)] Denotemos por $N = \langle\langle \varphi_1(\ker(\varphi_2)) \rangle\rangle \trianglelefteq G_1$ y sea $h \colon G_1 \to G_1/N$ la proyección canónica. Definimos $k \colon G_2 \to G_1/N$ como sigue: dado $a \in G_2$, como $\varphi_2$ es epimorfismo, existe $x \in H$ con $\varphi_2(x) = a$, y ponemos $k(a) = h(\varphi_1(x))$.
+
+    Veamos que $k$ está bien definido. Si $x_1, x_2 \in \varphi_2^{-1}(a)$, entonces
+    \[ \varphi_2(x_1) = a = \varphi_2(x_2) \implies 1 = \varphi_2(x_1)\big(\varphi_2(x_2)\big)^{-1} = \varphi_2(x_1 x_2^{-1}), \]
+    luego $x_1 x_2^{-1} \in \ker(\varphi_2)$. Por tanto,
+    \[ \varphi_1(x_1)\big(\varphi_1(x_2)\big)^{-1} = \varphi_1(x_1 x_2^{-1}) \in \varphi_1(\ker(\varphi_2)) \subseteq N, \]
+    lo que implica $h(\varphi_1(x_1)) = h(\varphi_1(x_2))$. Es inmediato comprobar que $k$ es homomorfismo de grupos.
+    \item[(c)] Para todo $x \in H$, $(k \circ \varphi_2)(x) = h(\varphi_1(x)) = (h \circ \varphi_1)(x)$, es decir, $k \circ \varphi_2 = h \circ \varphi_1$. Como el diagrama inicial es push-out, existe un único homomorfismo $f \colon \mathbb{G} \to G_1/N$ tal que
+    \[ h = f \circ \psi_1 \qquad \text{y} \qquad k = f \circ \psi_2. \]
+    \item[(d)] Veamos que $f$ es biyectiva (con lo que la igualdad $h = f \circ \psi_1$ implicará $\psi_1 = f^{-1} \circ h$, y como $h$ es sobreyectiva, también $\psi_1$ lo será). Definimos $g \colon G_1/N \to \mathbb{G}$ mediante $g(\overline{a}) = \psi_1(a)$ para todo $a \in G_1$.
+
+    Para ver que $g$ está bien definida, nótese que la igualdad $\psi_1 \circ \varphi_1 = \psi_2 \circ \varphi_2$ implica $\varphi_1(\ker(\varphi_2)) \subseteq \ker(\psi_1)$. Como $\ker(\psi_1) \trianglelefteq G_1$, concluimos que
+    \[ N = \langle\langle \varphi_1(\ker(\varphi_2)) \rangle\rangle \subseteq \ker(\psi_1). \]
+    Si $\overline{a} = \overline{b}$ en $G_1/N$, entonces $ab^{-1} \in N \subseteq \ker(\psi_1)$, de modo que $\psi_1(ab^{-1}) = 1$ y $\psi_1(a) = \psi_1(b)$.
+    \item[(e)] Para todo $a \in G_1$, $g(h(a)) = g(\overline{a}) = \psi_1(a)$, es decir, $g \circ h = \psi_1$. De $k \circ \varphi_2 = h \circ \varphi_1$ se sigue
+    \[ g \circ k \circ \varphi_2 = g \circ h \circ \varphi_1 = \psi_1 \circ \varphi_1 = \psi_2 \circ \varphi_2. \]
+    Como $\varphi_2$ es sobreyectiva, esto implica $g \circ k = \psi_2$. Así pues,
+    \[ \psi_1 = g \circ h = g \circ f \circ \psi_1 \qquad \text{y} \qquad \psi_2 = g \circ k = g \circ f \circ \psi_2. \]
+    \item[(f)] Por el apartado (a), concluimos que $g \circ f = \mathrm{Id}_{\mathbb{G}}$, de modo que $f$ es inyectiva y $g$ es sobreyectiva. Como $h$ es sobreyectiva y $h = f \circ \psi_1$, $f$ también es sobreyectiva. Luego $f$ es un isomorfismo (y $g = f^{-1}$ también lo es). En particular, $\psi_1 = f^{-1} \circ h$ es epimorfismo.
+
+    Finalmente, para todo $a \in G_1$,
+    \begin{align*}
+    a \in \ker(\psi_1) &\iff \psi_1(a) = 1 \iff g(h(a)) = 1 \\
+    &\iff h(a) = 1 \iff a \in N,
+    \end{align*}
+    por lo que $\ker(\psi_1) = N = \langle\langle \varphi_1(\ker(\varphi_2)) \rangle\rangle$, y se sigue $\mathbb{G} \cong G_1/\ker(\psi_1) \cong G_1/N$.
+
+    Para el caso particular, si $\varphi_2$ es isomorfismo, entonces $\ker(\varphi_2) = 1$, luego $\ker(\psi_1) = \langle\langle \varphi_1(1) \rangle\rangle = 1$, y $\psi_1$ es isomorfismo. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{corolario}{Seifert--van Kampen cuando $V$ es simplemente conexo [C16.4]}{svk_V_simp_conexo}
+Bajo las hipótesis del \cref{thm:svk_teorema}, si además $V$ es simplemente conexo, entonces $(j_1)_{*,x_0} \colon \pi_1(U, x_0) \to \pi_1(X, x_0)$ es epimorfismo y
+\[ \pi_1(X, x_0) \cong \frac{\pi_1(U, x_0)}{\ker((j_1)_{*,x_0})} \cong \frac{\pi_1(U, x_0)}{\langle\langle \operatorname{Im}((i_1)_{*,x_0}) \rangle\rangle}. \]
+\end{corolario}
+
+\begin{proof}
+Al ser $V$ simplemente conexo, $\pi_1(V, x_0) = 1$, por lo que $(i_2)_{*,x_0}$ es automáticamente un epimorfismo con $\ker((i_2)_{*,x_0}) = \pi_1(U \cap V, x_0)$. Aplicando el \cref{thm:svk_pushout_epi} al diagrama push-out del \cref{thm:svk_teorema}, $(j_1)_{*,x_0}$ es epimorfismo y
+\[ \ker((j_1)_{*,x_0}) = \big\langle\big\langle (i_1)_{*,x_0}\big(\pi_1(U \cap V, x_0)\big) \big\rangle\big\rangle = \big\langle\big\langle \operatorname{Im}\big((i_1)_{*,x_0}\big) \big\rangle\big\rangle. \qedhere \]
+\end{proof}

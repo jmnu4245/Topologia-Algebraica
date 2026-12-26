@@ -168,7 +168,10 @@ Para cerrar cada tramo en $x_0$ usamos que $V_j \cap V_{j+1}$ es arco-conexo (po
 \end{center}
 
 Insertando entonces $\rho_j^{-1} * \rho_j \simeq_{\{0,1\}} c_{\alpha(t_j)}$ entre $\alpha_j$ y $\alpha_{j+1}$, la clase no cambia y se reagrupa como
-\[ [\alpha] = [\alpha_1 * \rho_1^{-1} * \rho_1 * \alpha_2 * \dots * \rho_{n-1}^{-1} * \rho_{n-1} * \alpha_n] = [\beta_1] \cdots [\beta_n], \qquad \beta_j = \rho_{j-1} * \alpha_j * \rho_j^{-1}. \]
+\begin{align*}
+[\alpha] &= [\alpha_1 * \rho_1^{-1} * \rho_1 * \alpha_2 * \dots * \rho_{n-1}^{-1} * \rho_{n-1} * \alpha_n] \\
+&= [\beta_1] \cdots [\beta_n], \qquad \beta_j = \rho_{j-1} * \alpha_j * \rho_j^{-1}.
+\end{align*}
 Pero cada $\beta_j$ es un lazo en $x_0$ contenido en $V_j$, pues $\rho_{j-1}$, $\alpha_j$ y $\rho_j$ lo están, y como $V_j$ es simplemente conexo, $\beta_j \simeq_{\{0,1\}} c_{x_0}$ en $V_j$ y, por tanto, en $X$. Así $[\alpha] = [c_{x_0}]$.
 \end{proof}
 
@@ -275,7 +278,10 @@ Sea $X$ conexo. Sea $f: X \to S^1$ continua. Sean $f_1, f_2 : X \to \mathbb{R}$ 
 
 \begin{proof}
 Usamos que $p$ es un homomorfismo de $(\mathbb{R},+)$ en $(S^1,\cdot)$ con $p^{-1}(1) = \ker p = \mathbb{Z}$ (\cref{obs:obs_p_homomorfismo}). Consideremos $g = f_1 - f_2$, que es continua.
-\[ (p \circ g)(x) = p(f_1(x) - f_2(x)) = e^{2\pi i (f_1(x)-f_2(x))} = \frac{e^{2\pi i f_1(x)}}{e^{2\pi i f_2(x)}} = \frac{p(f_1(x))}{p(f_2(x))} = \frac{f(x)}{f(x)} = 1 \]
+\begin{align*}
+(p \circ g)(x) &= p(f_1(x) - f_2(x)) = e^{2\pi i (f_1(x)-f_2(x))} \\
+&= \frac{e^{2\pi i f_1(x)}}{e^{2\pi i f_2(x)}} = \frac{p(f_1(x))}{p(f_2(x))} = \frac{f(x)}{f(x)} = 1.
+\end{align*}
 Por tanto, $\text{Img}(g) \subseteq p^{-1}(1) = \mathbb{Z}$.
 
 Como $X$ es conexo y $g$ continua $\implies g(X)$ es conexo.
@@ -306,7 +312,10 @@ Veamos que $\delta$ funciona:
 Sea $x,x' \in X$ con $\|x-x'\| < \delta$. Veamos que $\|f(x)-f(x')\| < \varepsilon$.
 Dado que $x \in X$, $\exists j \in \{1,\dots,r\}$ tal que $x \in B(x_j, \delta_{x_j}/2)$, por tanto, $\|x-x_j\| < \delta_{x_j}/2$.
 Observamos que:
-\[ \|x'-x_j\| \leq \|x'-x\| + \|x-x_j\| < \delta + \frac{\delta_{x_j}}{2} \leq \frac{\delta_{x_j}}{2} + \frac{\delta_{x_j}}{2} = \delta_{x_j} \implies \|f(x')-f(x_j)\| < \frac{\varepsilon}{2} \]
+\begin{align*}
+\|x'-x_j\| &\leq \|x'-x\| + \|x-x_j\| < \delta + \frac{\delta_{x_j}}{2} \leq \frac{\delta_{x_j}}{2} + \frac{\delta_{x_j}}{2} = \delta_{x_j} \\
+&\implies \|f(x')-f(x_j)\| < \frac{\varepsilon}{2}.
+\end{align*}
 Finalmente:
 \[ \|f(x)-f(x')\| \leq \|f(x)-f(x_j)\| + \|f(x_j)-f(x')\| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon. \]
 \end{proof}
@@ -437,11 +446,11 @@ La aplicación $\deg \colon \pi_1(S^1,(1,0)) \to \mathbb{Z}$, $[\alpha] \mapsto 
 \begin{proof}
 \begin{enumerate}
     \item \textbf{Está bien definida.} Sean $\alpha, \beta \in C_{(1,0)}(S^1)$ con $\alpha \simeq_{\{0,1\}} \beta$ mediante $F \colon I \times I \to S^1$:
-    \[ F(s,0) = \alpha(s), \quad F(s,1) = \beta(s), \quad F(0,t) = F(1,t) = (1,0) \quad \forall s,t \in I. \]
+    \[ F(s,0) = \alpha(s), \;\; F(s,1) = \beta(s), \;\; F(0,t) = F(1,t) = (1,0) \;\; \forall s,t \in I. \]
     Sea $\tilde{F}$ la elevación de $F$ con $\tilde{F}(0,0) = 0$. Entonces $s \mapsto \tilde{F}(s,0)$ es la elevación de $\alpha$ que vale $0$ en $0$, es decir $\tilde{\alpha}$, y $s \mapsto \tilde{F}(s,1)$ es la elevación de $\beta$ que vale $0$ en $0$ (pues $\tilde{F}(0,t)\in p^{-1}(1,0)=\mathbb{Z}$ es constante por conexión y vale $\tilde{F}(0,0)=0$). Por otro lado, $\tilde{F}(\{1\} \times I) \subseteq p^{-1}(1,0) = \mathbb{Z}$ es conexo, luego $\tilde{F}(1,t) = k$ para cierto $k \in \mathbb{Z}$ y todo $t$. Así
     \[ \deg(\alpha) = \tilde{\alpha}(1) = \tilde{F}(1,0) = k = \tilde{F}(1,1) = \tilde{\beta}(1) = \deg(\beta). \]
     \begin{center}
-    \begin{tikzpicture}[scale=0.95, every node/.style={font=\small},
+    \begin{tikzpicture}[scale=0.9, every node/.style={font=\small},
       marca/.style={postaction={decorate}, decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}}]
     \colorlet{cA}{blue!75!black}\colorlet{cB}{red!75!black}\colorlet{cS}{green!50!black}
     % --- dominio I x I ---
@@ -532,10 +541,13 @@ En particular, si $X$ e $Y$ son arco-conexos, $\pi_1(X \times Y) \cong \pi_1(X) 
 
 \begin{proof}
 Sean $p_X \colon X \times Y \to X$ y $p_Y \colon X \times Y \to Y$ las proyecciones. Definimos
-\[ \varphi \colon \pi_1(X \times Y,(x_0,y_0)) \to \pi_1(X,x_0) \times \pi_1(Y,y_0), \qquad \varphi([\gamma]) = \big((p_X)_*[\gamma],\, (p_Y)_*[\gamma]\big) = \big([p_X \circ \gamma],\, [p_Y \circ \gamma]\big). \]
+\begin{align*}
+\varphi \colon \pi_1(X \times Y,(x_0,y_0)) &\to \pi_1(X,x_0) \times \pi_1(Y,y_0), \\
+\varphi([\gamma]) &= \big((p_X)_*[\gamma],\, (p_Y)_*[\gamma]\big) = \big([p_X \circ \gamma],\, [p_Y \circ \gamma]\big).
+\end{align*}
 Está bien definida y es un homomorfismo, porque sus dos componentes son homomorfismos inducidos (\cref{thm:teo_hom_ind}).
 
-Para la inversa, dados $\alpha \in C_{x_0}(X)$ y $\beta \in C_{y_0}(Y)$, sea $(\alpha,\beta)(s) = (\alpha(s),\beta(s))$, que es un lazo en $(x_0,y_0)$, y sea $\psi([\alpha],[\beta]) = [(\alpha,\beta)]$. Está bien definida: si $H_1 \colon \alpha \simeq_{\{0,1\}} \alpha'$ y $H_2 \colon \beta \simeq_{\{0,1\}} \beta'$, entonces $(H_1,H_2) \colon (\alpha,\beta) \simeq_{\{0,1\}} (\alpha',\beta')$, que es continua por serlo sus componentes y fija los extremos.
+Para la inversa, dados $\alpha \in C_{x_0}(X)$ y $\beta \in C_{y_0}(Y)$, sea $(\alpha,\beta)(s) = (\alpha(s),\beta(s))$, que es un lazo en $(x_0,y_0)$, y definimos $\psi([\alpha],[\beta]) = [(\alpha,\beta)]$. Está bien definida: si $H_1 \colon \alpha \simeq_{\{0,1\}} \alpha'$ y $H_2 \colon \beta \simeq_{\{0,1\}} \beta'$, entonces la aplicación $(H_1,H_2)$ es una homotopía relativa entre $(\alpha,\beta)$ y $(\alpha',\beta')$, continua por serlo sus componentes y que fija los extremos.
 
 Se tiene $\varphi \circ \psi = 1$, porque $p_X \circ (\alpha,\beta) = \alpha$ y $p_Y \circ (\alpha,\beta) = \beta$; y $\psi \circ \varphi = 1$, porque $\gamma = (p_X \circ \gamma,\, p_Y \circ \gamma)$. Luego $\varphi$ es un homomorfismo biyectivo, es decir, un isomorfismo. Si $X$ e $Y$ son arco-conexos, también lo es $X \times Y$, y no depende del punto base (\cref{prop:cor_arco}).
 \end{proof}

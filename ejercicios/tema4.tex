@@ -77,8 +77,8 @@ $H_0 = 1_X$ (porque $\|(x,y)\| = \sqrt{9-z^2}$) y $H_1 = f \circ g$. Así $\pi_1
 \textbf{i)} Cilindro $\mathbb{R} \times S^1$. $g(x,u,v) = (u,v)$ y $f(u,v) = (0,u,v)$, con $g \circ f = 1$. $H((x,u,v),t) = ((1-t)x,u,v)$ va de $1_X$ a $f \circ g$. Así $\pi_1(X) \cong \mathbb{Z}$ (o, por \textbf{T3.7}, $\pi_1(\mathbb{R}) \times \pi_1(S^1) \cong \mathbb{Z}$).
 
 \textbf{j)} Forma de ``H'': las rectas $x = 0$ y $x = 1$ unidas por el segmento $[0,1] \times \{0\}$. Contráctil:
-\[ F((x,y),t) = \begin{cases} (x,(1-2t)y) & \text{si } t \in [0,\frac12] \quad \text{(bajar las rectas al segmento)}, \\ ((2-2t)x,0) & \text{si } t \in [\frac12,1] \quad \text{(encoger el segmento)}. \end{cases} \]
-No sale de $X$ (las rectas son verticales y el segmento está en $y = 0$), y en $t = \frac12$ ambas valen $(x,0)$. $F_0 = 1$ y $F_1 = c_{(0,0)}$. Así $\pi_1(X) = 1$.
+\[ F((x,y),t) = \begin{cases} (x,(1-2t)y) & \text{si } t \in [0,\frac12], \\ ((2-2t)x,0) & \text{si } t \in [\frac12,1]. \end{cases} \]
+Primero baja las rectas al segmento ($t \in [0,\frac12]$) y luego encoge el segmento ($t \in [\frac12,1]$). No sale de $X$ (las rectas son verticales y el segmento está en $y = 0$), y en $t = \frac12$ ambas valen $(x,0)$. $F_0 = 1$ y $F_1 = c_{(0,0)}$. Así $\pi_1(X) = 1$.
 
 \textbf{k)} Exterior abierto del disco unidad. $S^1 \not\subseteq X$, así que se usa la circunferencia $C_2$ de radio $2$: $g(v) = \frac{2v}{\|v\|}$ y
 \[ H(v,t) = \big((1-t)\|v\| + 2t\big)\frac{v}{\|v\|}, \]
@@ -125,7 +125,11 @@ Supongamos que $U \cap V$ tiene una sola componente arco-conexa. Obviamente $U \
 Contradicción; luego $U \cap V$ tiene al menos dos componentes.
 
 \textbf{b) Falsa.} Que falle la hipótesis $\bigcap V_i \neq \emptyset$ no basta para justificarlo: hace falta un contraejemplo. Sea $X = S^1$, $\epsilon \in \left]0,\frac{1}{100}\right[$ y
-\[ V_1 = \{e^{2\pi i\theta} : \theta \in \left]-\epsilon,\tfrac13+\epsilon\right[\},\quad V_2 = \{e^{2\pi i\theta} : \theta \in \left]\tfrac13-\epsilon,\tfrac23+\epsilon\right[\},\quad V_3 = \{e^{2\pi i\theta} : \theta \in \left]\tfrac23-\epsilon,1+\epsilon\right[\}. \]
+\begin{align*}
+V_1 &= \{e^{2\pi i\theta} : \theta \in \left]-\epsilon,\tfrac13+\epsilon\right[\}, \\
+V_2 &= \{e^{2\pi i\theta} : \theta \in \left]\tfrac13-\epsilon,\tfrac23+\epsilon\right[\}, \\
+V_3 &= \{e^{2\pi i\theta} : \theta \in \left]\tfrac23-\epsilon,1+\epsilon\right[\}.
+\end{align*}
 Cada $V_i$ es abierto en $S^1$ y homeomorfo a un intervalo abierto, luego simplemente conexo. Las intersecciones $V_1 \cap V_2$, $V_1 \cap V_3$ y $V_2 \cap V_3$ son arcos (arco-conexas) y $V_1 \cap V_2 \cap V_3 = \emptyset$. Sin embargo, $\pi_1(S^1) \cong \mathbb{Z}$.
 
 \emph{Observación del profesor:} con las mismas hipótesis también hay ejemplos simplemente conexos (por ejemplo $S^2$ con un recubrimiento análogo), así que sin la hipótesis no se puede concluir nada.

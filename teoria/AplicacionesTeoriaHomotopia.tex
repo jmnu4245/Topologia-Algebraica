@@ -35,8 +35,8 @@ Sea $f \colon D^2 \to D^2$ continua. Entonces existe $x_0 \in D^2$ tal que $f(x_
 \begin{proof}
 Supongamos que $f(x) \neq x$ para todo $x \in D^2$, es decir, $f(x) - x \neq 0$. Para cada $x \in D^2$ sea $r_x$ la semirrecta que parte de $f(x)$ con vector director $x - f(x)$, y sea $\varphi(x)$ el punto de intersección de $r_x$ con $S^1$ (el punto de salida del disco).
 
-Escribimos $r_x = \{ f(x) + \lambda (x - f(x)) : \lambda \in [0,+\infty[ \}$. Un punto de $r_x$ tiene módulo $1$ cuando $\lambda$ vale
-\[ \lambda = \frac{-f(x) \cdot (x - f(x)) + \sqrt{\big(f(x) \cdot (x - f(x))\big)^2 + \|x - f(x)\|^2 \big(1 - \|f(x)\|^2\big)}}{\|x - f(x)\|^2}. \]
+Escribiendo $v = x - f(x)$ y $r_x = \{ f(x) + \lambda v : \lambda \in [0,+\infty[ \}$, un punto de $r_x$ tiene módulo $1$ cuando $\lambda$ vale
+\[ \lambda = \frac{-f(x) \cdot v + \sqrt{\big(f(x) \cdot v\big)^2 + \|v\|^2 \big(1 - \|f(x)\|^2\big)}}{\|v\|^2}. \]
 Esta expresión analítica muestra que $\lambda$, y por tanto $\varphi$, es continua. Además, si $x \in S^1$ entonces $\varphi(x) = x$ (para $x \in S^1$ se tiene $f(x)\cdot(x-f(x)) \le 0$, y el valor $\lambda = 1$ es la raíz mayor). Luego $\varphi \colon D^2 \to S^1$ es continua y $\varphi|_{S^1} = 1_{S^1}$, lo que contradice el teorema anterior.
 \end{proof}
 
@@ -56,7 +56,10 @@ Si $z_0 \in \mathbb{C}$ cumple $P(z_0) = 0$, entonces $|z_0| < 1 + |a_1| + |a_2|
 Si $a_1 = \dots = a_k = 0$, la desigualdad es trivial ($0 < 1$). Supongamos que no todos los coeficientes son nulos y distingamos casos. Si $|z_0| \leq 1$, entonces $|z_0| \leq 1 < 1 + |a_1| + \dots + |a_k|$. Si $|z_0| > 1$:
 \[ |z_0^k| = |-a_1 z_0^{k-1} - a_2 z_0^{k-2} - \dots - a_k| \leq |a_1||z_0|^{k-1} + \dots + |a_k|. \]
 Dividiendo por $|z_0|^{k-1}$:
-\[ |z_0| \leq |a_1| + |a_2|\frac{1}{|z_0|} + \dots + |a_k| \frac{1}{|z_0|^{k-1}} \leq |a_1| + |a_2| + \dots + |a_k| < 1 + |a_1| + \dots + |a_k|, \]
+\begin{align*}
+|z_0| &\leq |a_1| + |a_2|\frac{1}{|z_0|} + \dots + |a_k| \frac{1}{|z_0|^{k-1}} \\
+&\leq |a_1| + |a_2| + \dots + |a_k| < 1 + |a_1| + \dots + |a_k|,
+\end{align*}
 pues $\frac{1}{|z_0|^j} < 1$ para $j \geq 1$.
 \end{proof}
 
@@ -178,7 +181,11 @@ que es par.
 \textbf{b)} Supongamos que $f$ es impar. Entonces $z(\frac12 + t) = f(-\sigma(t)) = -f(\sigma(t)) = -z(t)$. Definimos $g \colon [0,\frac12] \to \mathbb{R}$, $g(t) = \tilde{z}(\frac12 + t) - \tilde{z}(t) - \frac12$. Entonces
 \[ (p \circ g)(t) = \frac{z(\frac12 + t)}{z(t)} \cdot e^{-\pi i} = (-1)(-1) = 1, \]
 luego $g$ toma valores en $\mathbb{Z}$ y, por conexión, es constante igual a un $k \in \mathbb{Z}$. Así
-\[ \deg(z) = \tilde{z}(1) - \tilde{z}(0) = \big(\tilde{z}(1) - \tilde{z}(\tfrac12) - \tfrac12\big) + \big(\tilde{z}(\tfrac12) - \tilde{z}(0) - \tfrac12\big) + 1 = g(\tfrac12) + g(0) + 1 = 2k + 1, \]
+\begin{align*}
+\deg(z) &= \tilde{z}(1) - \tilde{z}(0) \\
+&= \big(\tilde{z}(1) - \tilde{z}(\tfrac12) - \tfrac12\big) + \big(\tilde{z}(\tfrac12) - \tilde{z}(0) - \tfrac12\big) + 1 \\
+&= g(\tfrac12) + g(0) + 1 = 2k + 1,
+\end{align*}
 que es impar.
 \end{proof}
 
@@ -193,7 +200,7 @@ Supongamos que existe $g \colon S^2 \to S^1$ continua con $g(-x) = -g(x)$ para t
 \[ f(-p) = g(j(-p)) = g(-p,0) = g(-(p,0)) = -g(p,0) = -f(p). \]
 Por el \cref{thm:teo_paridad}, $\deg(f \circ \sigma)$ es impar.
 
-Por otro lado, $j \circ \sigma$ es un lazo en $S^2$ basado en $(1,0,0)$, pues $j(\sigma(0)) = j(\sigma(1)) = (1,0,0)$. Como $S^2$ es simplemente conexo (\cref{prop:corolario_sn}), $\pi_1(S^2,(1,0,0)) = 1$, así que existe una homotopía $H \colon I \times I \to S^2$ con $H \colon j \circ \sigma \simeq_{\{0,1\}} c_{(1,0,0)}$. Componiendo con $g$, la aplicación $g \circ H$ es una homotopía relativa (componer una homotopía relativa con una aplicación continua da otra homotopía relativa: es lo que se prueba al ver que $g_*$ está bien definido en el \cref{thm:teo_hom_ind}; véase también la \cref{prop:resumen_composicion}) entre
+Por otro lado, $j \circ \sigma$ es un lazo en $S^2$ basado en $(1,0,0)$, pues $j(\sigma(0)) = (1,0,0)$ y $j(\sigma(1)) = (1,0,0)$. Como $S^2$ es simplemente conexo (\cref{prop:corolario_sn}), $\pi_1(S^2,(1,0,0)) = 1$, así que existe una homotopía relativa $H \colon I \times I \to S^2$ entre $j \circ \sigma$ y el lazo constante $c_{(1,0,0)}$. Componiendo con $g$, la aplicación $g \circ H$ es una homotopía relativa (como en la buena definición de $g_*$ en el \cref{thm:teo_hom_ind}; véase también la \cref{prop:resumen_composicion}) entre
 \[ g \circ j \circ \sigma = f \circ \sigma \qquad\text{y}\qquad g \circ c_{(1,0,0)} = c_{g(1,0,0)}. \]
 Por la \cref{obs:obs_grado_clase}, $\deg(f \circ \sigma) = \deg(c_{g(1,0,0)}) = 0$, que es par. Contradicción.
 \end{proof}
@@ -281,7 +288,7 @@ Para $f \colon X \to Y$ continua y $C \in \pi_0(X)$: $C$ arco-conexo $\implies$ 
 Para $X \xrightarrow{f} Y \xrightarrow{g} Z$ y $f' \colon X \to Y$ continuas se cumple:
 \begin{enumerate}
     \item $\pi_0(g \circ f) = \pi_0(g) \circ \pi_0(f)$. Hay que ver que ambos lados mandan $C$ a la misma arco-componente de $Z$. Por definición, el lado derecho es
-    \[ D := \pi_0(f)(C), \quad\text{con } f(C) \subseteq D, \qquad E := \pi_0(g)(D), \quad\text{con } g(D) \subseteq E, \]
+    \[ D := \pi_0(f)(C), \;\text{con } f(C) \subseteq D, \qquad E := \pi_0(g)(D), \;\text{con } g(D) \subseteq E, \]
     es decir, $\big(\pi_0(g) \circ \pi_0(f)\big)(C) = E$. Aplicando $g$ a $f(C) \subseteq D$:
     \[ (g \circ f)(C) = g\big(f(C)\big) \subseteq g(D) \subseteq E. \]
     Así $E$ es una arco-componente de $Z$ que contiene a $(g \circ f)(C)$, y como solo hay una, $\pi_0(g \circ f)(C) = E$.

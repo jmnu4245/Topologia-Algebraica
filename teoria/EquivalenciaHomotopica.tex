@@ -124,8 +124,12 @@ Sean $X \xrightarrow{f_1, f_2} Y \xrightarrow{g_1, g_2} Z$. Si suponemos que $f_
 Tenemos $F \colon X \times I \to Y$ continua con $F_0=f_1, F_1=f_2$.
 Tenemos $G \colon Y \times I \to Z$ continua con $G_0=g_1, G_1=g_2$.
 Definimos la aplicación $H \colon X \times I \to Z$, $(x,t) \mapsto G(F(x,t), t)$. Evaluamos en los extremos:
-\[ H_0(x) = H(x,0) = G(F(x,0), 0) = G(f_1(x), 0) = G_0(f_1(x)) = g_1(f_1(x)), \forall x \in X. \]
-\[ H_1(x) = H(x,1) = G(F(x,1), 1) = G(f_2(x), 1) = G_1(f_2(x)) = g_2(f_2(x)), \forall x \in X. \]
+\begin{align*}
+H_0(x) &= H(x,0) = G(F(x,0), 0) = G(f_1(x), 0) \\
+&= G_0(f_1(x)) = g_1(f_1(x)), \qquad \forall x \in X, \\
+H_1(x) &= H(x,1) = G(F(x,1), 1) = G(f_2(x), 1) \\
+&= G_1(f_2(x)) = g_2(f_2(x)), \qquad \forall x \in X.
+\end{align*}
 Como $H$ es continua, queda probado que $g_1 \circ f_1 \simeq g_2 \circ f_2$.
 \end{proof}
 
@@ -188,7 +192,10 @@ Más ejemplos de espacios del mismo tipo de homotopía:
     \item $\mathbb{R}^2 \setminus \{(0,0)\} \simeq S^1$.
 
     Sean $i \colon S^1 \hookrightarrow \mathbb{R}^2 \setminus \{0\}$ la inclusión y $r \colon \mathbb{R}^2 \setminus \{0\} \to S^1$, $r(x) = x/|x|$. Ambas son continuas y $r \circ i = 1_{S^1}$. Definimos
-    \[ F \colon (\mathbb{R}^2 \setminus \{0\}) \times I \to \mathbb{R}^2 \setminus \{0\}, \qquad F(x,t) = (1-t)\,x + t\,\frac{x}{|x|} = \left( (1-t) + \frac{t}{|x|} \right) x. \]
+    \begin{align*}
+    F \colon (\mathbb{R}^2 \setminus \{0\}) \times I &\to \mathbb{R}^2 \setminus \{0\}, \\
+    F(x,t) &= (1-t)\,x + t\,\frac{x}{|x|} = \left( (1-t) + \frac{t}{|x|} \right) x.
+    \end{align*}
     El coeficiente de $x$ es positivo, luego $F(x,t) \neq 0$ y $F$ está bien definida y es continua. Además $F_0 = 1_{\mathbb{R}^2 \setminus \{0\}}$ y $F_1 = i \circ r$. Por tanto $i \circ r \simeq 1$ y $\mathbb{R}^2 \setminus \{0\} \simeq S^1$.
 
     \item $\mathbb{R}^2 \setminus \{p_1, \dots, p_k\} \simeq \bigvee_k S^1$ (con $p_1, \dots, p_k$ distintos).

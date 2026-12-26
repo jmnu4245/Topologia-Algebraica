@@ -11,6 +11,9 @@
 % --- Tipografía sans-serif ---
 \usepackage{lmodern}
 \renewcommand{\familydefault}{\sfdefault}
+\ifdefined\HCode\else
+  \usepackage{microtype}
+\fi
  
 % Gráficos 2D y 3D
 \usepackage{tikz}
@@ -193,7 +196,7 @@
 
 % --- Cabecera/pie de página ---
 \usepackage{fancyhdr}
-\setlength{\headheight}{12.5pt}
+\setlength{\headheight}{25pt}
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
